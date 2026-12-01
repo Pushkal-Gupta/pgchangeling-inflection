@@ -166,7 +166,14 @@ pub struct PyRe {
 
 impl PyRe {
     pub fn new(pattern: &str) -> PyRe {
-        PyRe { re: Regex::new(&translate(pattern)).expect("pattern compiles") }
+        PyRe::try_new(pattern).expect("pattern compiles")
+    }
+
+    /// Compile a pattern that may not be valid, as Python's `re.compile` would refuse.
+    pub fn try_new(pattern: &str) -> Result<PyRe, PyError> {
+        Regex::new(&translate(pattern))
+            .map(|re| PyRe { re })
+            .map_err(|_| PyError::PatternError)
     }
 
     /// `re.search(pattern, s) is not None`
@@ -425,10 +432,51 @@ fn irregular(singular: &str, plural: &str, plurals: &mut Vec<(String, String)>,
     }
 }
 
+/// A set of uncountable words, the module-level `UNCOUNTABLES` of the original, with the
+/// patterns `singularize` builds from it (`r'(?i)\b(%s)\Z' % word`). The built-in set is
+/// [`Uncountables::builtin`]; a caller whose Python state changed the set passes its own.
+pub struct Uncountables {
+    words: Vec<String>,
+    res: Vec<PyRe>,
+}
+
+impl Uncountables {
+    /// Build the set from words. As in Python, each word is used as a regular expression
+    /// by `singularize`; a word that is not a valid pattern gives `PatternError`.
+    pub fn new<I, S>(words: I) -> Result<Uncountables, PyError>
+    where
+        I: IntoIterator<Item = S>,
+        S: Into<String>,
+    {
+        let mut words: Vec<String> = words.into_iter().map(Into::into).collect();
+        words.sort();
+        words.dedup();
+        let res = words
+            .iter()
+            .map(|u| PyRe::try_new(&format!(r"(?i){}\Z", u)))
+            .collect::<Result<Vec<_>, _>>()?;
+        Ok(Uncountables { words, res })
+    }
+
+    /// The set the original module starts with.
+    pub fn builtin() -> &'static Uncountables {
+        &inflector().uncountables
+    }
+
+    /// The words in the set, sorted.
+    pub fn words(&self) -> &[String] {
+        &self.words
+    }
+
+    fn contains(&self, word: &str) -> bool {
+        self.words.iter().any(|w| w == word)
+    }
+}
+
 struct Inflector {
     plurals: Vec<Rule>,
     singulars: Vec<Rule>,
-    uncountable_res: Vec<PyRe>,
+    uncountables: Uncountables,
 }
 
 fn inflector() -> &'static Inflector {
@@ -450,10 +498,8 @@ fn inflector() -> &'static Inflector {
         Inflector {
             plurals: compile(plurals),
             singulars: compile(singulars),
-            uncountable_res: UNCOUNTABLES
-                .iter()
-                .map(|u| PyRe::new(&format!(r"(?i){}\Z", u)))
-                .collect(),
+            uncountables: Uncountables::new(UNCOUNTABLES.iter().copied())
+                .expect("built-in uncountables compile"),
         }
     })
 }
@@ -671,7 +717,12 @@ pub fn parameterize(string: &str, separator: &str) -> Result<String, PyError> {
 
 /// The plural form of a word.
 pub fn pluralize(word: &str) -> String {
-    if word.is_empty() || UNCOUNTABLES.contains(&word.to_lowercase().as_str()) {
+    pluralize_with(word, Uncountables::builtin())
+}
+
+/// `pluralize` with the given uncountable set in place of the built-in one.
+pub fn pluralize_with(word: &str, uncountables: &Uncountables) -> String {
+    if word.is_empty() || uncountables.contains(&word.to_lowercase()) {
         return word.to_string();
     }
     apply_rules(&inflector().plurals, word)
@@ -679,8 +730,13 @@ pub fn pluralize(word: &str) -> String {
 
 /// The singular form of a word.
 pub fn singularize(word: &str) -> String {
+    singularize_with(word, Uncountables::builtin())
+}
+
+/// `singularize` with the given uncountable set in place of the built-in one.
+pub fn singularize_with(word: &str, uncountables: &Uncountables) -> String {
     let inf = inflector();
-    for re in &inf.uncountable_res {
+    for re in &uncountables.res {
         // r'(?i)\b(%s)\Z': the match must start at a word boundary.
         if let Some(m) = re.re.find(word) {
             let before = word[..m.start()].chars().next_back();
@@ -694,7 +750,12 @@ pub fn singularize(word: &str) -> String {
 
 /// The table name for a model name.
 pub fn tableize(word: &str) -> String {
-    pluralize(&underscore(word))
+    tableize_with(word, Uncountables::builtin())
+}
+
+/// `tableize` with the given uncountable set in place of the built-in one.
+pub fn tableize_with(word: &str, uncountables: &Uncountables) -> String {
+    pluralize_with(&underscore(word), uncountables)
 }
 
 /// Capitalize all the words to make a nicer looking title.

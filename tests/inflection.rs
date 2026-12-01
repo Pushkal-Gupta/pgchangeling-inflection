@@ -50,3 +50,26 @@ fn ordinals() {
     assert_eq!(ordinalize(1003), "1003rd");
     assert_eq!(ordinalize(-11), "-11th");
 }
+
+#[test]
+fn custom_uncountable_set_replaces_the_builtin_one() {
+    let mut words: Vec<String> = Uncountables::builtin().words().to_vec();
+    words.push("ors".into());
+    let with_ors = Uncountables::new(words).unwrap();
+    assert_eq!(singularize_with("ors", &with_ors), "ors");
+    assert_eq!(singularize_with("Ors", &with_ors), "Ors");
+    assert_eq!(singularize_with("doors", &with_ors), "door");
+    assert_eq!(pluralize_with("ors", &with_ors), "ors");
+    assert_eq!(tableize_with("Ors", &with_ors), "ors");
+    // The built-in set is unchanged.
+    assert_eq!(singularize("ors"), "or");
+
+    // A set without "sheep" no longer protects it.
+    let no_sheep = Uncountables::new(["fish"]).unwrap();
+    assert_eq!(pluralize_with("sheep", &no_sheep), "sheeps");
+    assert_eq!(singularize_with("fish", &no_sheep), "fish");
+    assert_eq!(pluralize_with("fish", &no_sheep), "fish");
+
+    // Words are patterns in the original; an invalid one is a PatternError.
+    assert_eq!(Uncountables::new(["("]).err(), Some(PyError::PatternError));
+}

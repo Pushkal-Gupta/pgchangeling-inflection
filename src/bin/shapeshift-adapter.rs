@@ -1,6 +1,10 @@
 //! Shadow-replay adapter: one JSON request per line on stdin, one JSON answer per line on
 //! stdout. Requests look like {"fn": "inflection:<name>", "args": [...], "kwargs": {...}}.
 //! Answers are {"result": ...}, {"error": "<Python exception type>"} or {"unsupported": true}.
+//!
+//! A request may carry the module globals as they stood before the call:
+//! {"state": {"inflection:UNCOUNTABLES": [words]}}. When it does, pluralize, singularize and
+//! tableize use exactly that uncountable set instead of the built-in one.
 
 use inflection_rs as inf;
 use inf::PyError;
@@ -140,8 +144,21 @@ fn need_str(v: &Value) -> Result<&str, PyError> {
     v.as_str().ok_or(PyError::TypeError)
 }
 
-fn call(name: &str, args: &[Value], kwargs: &Map<String, Value>)
-        -> Option<Result<Value, PyError>> {
+/// The uncountable set named by the request's state, if it carries one.
+fn uncountables_from_state(req: &Value) -> Option<Result<inf::Uncountables, PyError>> {
+    let words = req.get("state")?.get("inflection:UNCOUNTABLES")?;
+    Some(match words.as_array() {
+        Some(list) => list
+            .iter()
+            .map(|w| w.as_str().map(str::to_string).ok_or(PyError::TypeError))
+            .collect::<Result<Vec<_>, _>>()
+            .and_then(inf::Uncountables::new),
+        None => Err(PyError::TypeError),
+    })
+}
+
+fn call(name: &str, args: &[Value], kwargs: &Map<String, Value>,
+        uncountables: &inf::Uncountables) -> Option<Result<Value, PyError>> {
     let one = |p: &str| bind(&[(p, None)], args, kwargs).map(|mut v| v.remove(0));
     let s = |r: String| Ok(Value::String(r));
     let res = match name {
@@ -178,12 +195,12 @@ fn call(name: &str, args: &[Value], kwargs: &Map<String, Value>)
             s(inf::parameterize(st, sep)?)
         })(),
         "pluralize" => one("word").and_then(|w| match w {
-            Value::String(w) => s(inf::pluralize(&w)),
+            Value::String(w) => s(inf::pluralize_with(&w, uncountables)),
             ref other if !truthy(other) => Ok(other.clone()),
             _ => Err(PyError::AttributeError),
         }),
-        "singularize" => one("word").and_then(|w| s(inf::singularize(need_str(&w)?))),
-        "tableize" => one("word").and_then(|w| s(inf::tableize(need_str(&w)?))),
+        "singularize" => one("word").and_then(|w| s(inf::singularize_with(need_str(&w)?, uncountables))),
+        "tableize" => one("word").and_then(|w| s(inf::tableize_with(need_str(&w)?, uncountables))),
         "titleize" => one("word").and_then(|w| s(inf::titleize(need_str(&w)?))),
         "transliterate" => one("string").and_then(|w| s(inf::transliterate(need_str(&w)?))),
         "underscore" => one("word").and_then(|w| s(inf::underscore(need_str(&w)?))),
@@ -204,7 +221,15 @@ fn answer(line: &str) -> Value {
     let empty_kwargs = Map::new();
     let args = req.get("args").and_then(Value::as_array).unwrap_or(&empty_args);
     let kwargs = req.get("kwargs").and_then(Value::as_object).unwrap_or(&empty_kwargs);
-    match call(name, args, kwargs) {
+    // Only these functions read UNCOUNTABLES in the original.
+    let reads_set = matches!(name, "pluralize" | "singularize" | "tableize");
+    let custom = match uncountables_from_state(&req).filter(|_| reads_set) {
+        None => None,
+        Some(Ok(u)) => Some(u),
+        Some(Err(e)) => return json!({"error": e.name()}),
+    };
+    let uncountables = custom.as_ref().unwrap_or_else(|| inf::Uncountables::builtin());
+    match call(name, args, kwargs, uncountables) {
         None => json!({"unsupported": true}),
         Some(Ok(v)) => json!({"result": v}),
         Some(Err(e)) => json!({"error": e.name()}),
