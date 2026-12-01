@@ -1,0 +1,10 @@
+[package]
+name = "inflection-rs"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+regex = "1.13.2"
+serde_json = { version = "1.0.154", features = ["arbitrary_precision"] }
+unicode-normalization = "0.1.26"
