@@ -21,8 +21,8 @@ cargo clippy --all-targets
 
 Add no new clippy warnings (there is one today, in the adapter). The existing code is not
 formatted with rustfmt, so do not run `cargo fmt` over the whole tree; keep the
-surrounding style instead. `cargo test` runs the unit tests in `tests/inflection.rs`; the
-tapes are replayed with PGoblin, as below.
+surrounding style instead. `cargo test` runs the unit tests in `src/lib.rs` and
+`tests/inflection.rs`; the tapes are replayed with PGoblin, as below.
 
 Replay every tape before you call a change finished (needs PGoblin):
 
