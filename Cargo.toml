@@ -1,8 +1,16 @@
 [package]
-name = "inflection-rs"
+name = "shapeshift-inflection"
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
+description = "Rust port of the Python inflection library (pluralize, singularize, camelize, underscore and more), proved by replaying 4,736 calls recorded from the Python original"
+repository = "https://github.com/Pushkal-Gupta/shapeshift-inflection"
+homepage = "https://shapeshift.pgremlin.com/ports/inflection"
+documentation = "https://docs.rs/shapeshift-inflection"
+readme = "README.md"
+keywords = ["inflection", "pluralize", "singularize", "camelcase", "snake-case"]
+categories = ["text-processing"]
+exclude = ["/shadow", "/.github", "/target"]
 
 [dependencies]
 regex = "1.13.2"

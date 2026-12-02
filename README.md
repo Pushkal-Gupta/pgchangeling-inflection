@@ -2,7 +2,7 @@
 
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
-A Rust port (crate `inflection-rs`) of the Python package
+A Rust port (crate `shapeshift-inflection`) of the Python package
 [inflection](https://pypi.org/project/inflection/) 0.5.1: `camelize`, `dasherize`,
 `humanize`, `ordinal`, `ordinalize`, `parameterize`, `pluralize`, `singularize`,
 `tableize`, `titleize`, `transliterate` and `underscore`. It is proved by replaying 4,736
@@ -13,9 +13,34 @@ examples are [shapeshift-humanize-go](https://github.com/Pushkal-Gupta/shapeshif
 (Python to Go) and [shapeshift-semver-ts](https://github.com/Pushkal-Gupta/shapeshift-semver-ts)
 (Python to TypeScript).
 
+## Use it
+
+The crate is `shapeshift-inflection`. It is not on crates.io yet; until it is, add it from
+the `v0.1.0` tag of this repository:
+
+```sh
+cargo add shapeshift-inflection --git https://github.com/Pushkal-Gupta/shapeshift-inflection --tag v0.1.0
+```
+
+```rust
+use shapeshift_inflection::{camelize, ordinalize, parameterize, pluralize, singularize, underscore};
+
+assert_eq!(pluralize("octopus"), "octopi");
+assert_eq!(singularize("people"), "person");
+assert_eq!(camelize("device_type", true).unwrap(), "DeviceType");
+assert_eq!(underscore("HTMLTidyGenerator"), "html_tidy_generator");
+assert_eq!(parameterize("Donald E. Knuth", "-").unwrap(), "donald-e-knuth");
+assert_eq!(ordinalize(1003), "1003rd");
+```
+
+This example is the crate's doctest, so `cargo test` checks it. Functions that can raise in
+Python return `Result<_, PyError>`, where `PyError` names the Python exception type. The
+port's page on the Shapeshift site, with its match rate and how to replay the tapes, is
+<https://shapeshift.pgremlin.com/ports/inflection>.
+
 ## Quick start
 
-You need a stable Rust toolchain with Cargo (edition 2021).
+To work on the port, you need a stable Rust toolchain with Cargo (edition 2021).
 
 ```sh
 git clone https://github.com/Pushkal-Gupta/shapeshift-inflection

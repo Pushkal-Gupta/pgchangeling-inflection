@@ -6,7 +6,7 @@
 //! {"state": {"inflection:UNCOUNTABLES": [words]}}. When it does, pluralize, singularize and
 //! tableize use exactly that uncountable set instead of the built-in one.
 
-use inflection_rs as inf;
+use shapeshift_inflection as inf;
 use inf::PyError;
 use serde_json::{json, Map, Value};
 use std::io::{self, BufRead, Write};

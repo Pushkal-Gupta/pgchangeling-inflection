@@ -7,6 +7,19 @@
 //! * `\w` and `\b` use Python's definition of a word character (letters, numbers, `_`);
 //! * `str.title()` and `str.capitalize()` use titlecase, not uppercase, for the first letter.
 //!
+//! # Example
+//!
+//! ```
+//! use shapeshift_inflection::{camelize, ordinalize, parameterize, pluralize, singularize, underscore};
+//!
+//! assert_eq!(pluralize("octopus"), "octopi");
+//! assert_eq!(singularize("people"), "person");
+//! assert_eq!(camelize("device_type", true).unwrap(), "DeviceType");
+//! assert_eq!(underscore("HTMLTidyGenerator"), "html_tidy_generator");
+//! assert_eq!(parameterize("Donald E. Knuth", "-").unwrap(), "donald-e-knuth");
+//! assert_eq!(ordinalize(1003), "1003rd");
+//! ```
+//!
 //! Original Python code: Copyright (C) 2012-2020 Janne Vanhala, MIT licence.
 
 mod tables;

@@ -1,4 +1,4 @@
-use inflection_rs::*;
+use shapeshift_inflection::*;
 
 #[test]
 fn pluralize_rules_irregulars_and_uncountables() {
