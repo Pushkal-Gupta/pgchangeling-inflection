@@ -36,3 +36,10 @@ Replayed through `shapeshift-adapter`, all 736 calls of the state tape match, an
 random calls match. The plain suite tape, which has no state, matches 734 of 736: the two
 calls that differ come from a test that adds a word to the original's uncountable list
 before calling `singularize`, and without the recorded state the port uses its built-in list.
+
+## Contributing
+
+[CONTRIBUTING.md](CONTRIBUTING.md) has the setup, the replay and the counts a change must
+keep, [AGENTS.md](AGENTS.md) the instructions and AI policy for coding agents,
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) the code of conduct, and
+[SECURITY.md](SECURITY.md) how to report a vulnerability.
