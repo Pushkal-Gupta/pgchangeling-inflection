@@ -15,11 +15,11 @@ examples are [shapeshift-humanize-go](https://github.com/Pushkal-Gupta/shapeshif
 
 ## Use it
 
-The crate is [`shapeshift-inflection`](https://crates.io/crates/shapeshift-inflection) on
-crates.io:
+The crate is `shapeshift-inflection`. It is not on crates.io yet; add it from the v0.1.0
+tag:
 
 ```sh
-cargo add shapeshift-inflection
+cargo add shapeshift-inflection --git https://github.com/Pushkal-Gupta/shapeshift-inflection --tag v0.1.0
 ```
 
 ```rust
