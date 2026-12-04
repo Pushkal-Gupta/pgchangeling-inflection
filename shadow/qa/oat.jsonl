@@ -1,0 +1,18 @@
+{"fn":"inflection:camelize","args":["device_type",true],"kwargs":{},"result":"DeviceType","error":null,"state":null}
+{"fn":"inflection:camelize","args":["DeviceType",1],"kwargs":{},"result":"DeviceType","error":null,"state":null}
+{"fn":"inflection:camelize","args":["active_record/errors",false],"kwargs":{},"result":"activeRecord/errors","error":null,"state":null}
+{"fn":"inflection:camelize","args":["DeviceType",false],"kwargs":{},"result":"deviceType","error":null,"state":null}
+{"fn":"inflection:camelize","args":["active_record/errors",true],"kwargs":{},"result":"ActiveRecord/errors","error":null,"state":null}
+{"fn":"inflection:camelize","args":["device_type",1],"kwargs":{},"result":"DeviceType","error":null,"state":null}
+{"fn":"inflection:camelize","args":["active_record/errors",1],"kwargs":{},"result":"ActiveRecord/errors","error":null,"state":null}
+{"fn":"inflection:camelize","args":["device_type",false],"kwargs":{},"result":"deviceType","error":null,"state":null}
+{"fn":"inflection:camelize","args":["DeviceType",true],"kwargs":{},"result":"DeviceType","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","-"],"kwargs":{},"result":"donald-e-knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Élève d'école",""],"kwargs":{},"result":"elevedecole","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["--a--b--","_"],"kwargs":{},"result":"--a--b--","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Élève d'école","_"],"kwargs":{},"result":"eleve_d_ecole","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["--a--b--","-"],"kwargs":{},"result":"a-b","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth",""],"kwargs":{},"result":"donaldeknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["--a--b--",""],"kwargs":{},"result":"--a--b--","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","_"],"kwargs":{},"result":"donald_e_knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Élève d'école","-"],"kwargs":{},"result":"eleve-d-ecole","error":null,"state":null}

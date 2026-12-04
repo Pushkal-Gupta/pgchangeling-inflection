@@ -1,0 +1,17 @@
+[package]
+name = "shapeshift-inflection"
+version = "0.1.1"
+edition = "2021"
+license = "MIT"
+description = "Moved to pgchangeling-inflection. This last release only re-exports pgchangeling-inflection 0.2."
+repository = "https://github.com/Pushkal-Gupta/pgchangeling-inflection"
+homepage = "https://changeling.pgremlin.com/ports/inflection"
+documentation = "https://docs.rs/pgchangeling-inflection"
+readme = "README.md"
+keywords = ["inflection", "pluralize", "singularize", "camelcase", "snake-case"]
+categories = ["text-processing"]
+
+[dependencies]
+# The path is for building here; `cargo publish` keeps only the version, so publish
+# pgchangeling-inflection 0.2.0 first.
+pgchangeling-inflection = { version = "0.2.0", path = "../.." }

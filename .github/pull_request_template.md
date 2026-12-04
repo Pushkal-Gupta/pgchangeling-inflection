@@ -9,7 +9,7 @@ Closes #
 
 - [ ] A new test (or a recorded call) fails before this change and passes after it.
 - [ ] `cargo test` passes.
-- [ ] `cargo clippy --all-targets` shows no new warnings.
+- [ ] `cargo clippy --all-targets --all-features` shows no new warnings.
 - [ ] Every tape still matches as CONTRIBUTING.md lists, and no tape was edited.
 - [ ] AI use is disclosed below, and I have read and run every line of this change.
 - [ ] The description says `Closes #N` for the issue I claimed.

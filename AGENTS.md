@@ -8,29 +8,33 @@ them.
 This is a Rust port of the Python package inflection 0.5.1. The port is proved by
 replaying calls recorded from the original: the tapes in `shadow/` are the specification.
 `src/lib.rs` holds the port, `src/tables.rs` the titlecase table generated from Python,
-`src/bin/shapeshift-adapter.rs` the JSON-lines program the replay talks to,
+`src/bin/pgchangeling-adapter.rs` the JSON-lines program the replay talks to,
 `src/bin/bench.rs` the speed check, `tests/inflection.rs` the unit tests and `shadow/` the
-recorded tapes with `gen_random_tape.py`, the generator of the random one.
+recorded tapes with their generators (`gen_random_tape.py`, `gen_edge_tape.py`), their
+coverage reports, `verification.json` and the fault check `faults.py`.
 
 ## Commands
 
 ```sh
 cargo test
-cargo clippy --all-targets
+cargo clippy --all-targets --all-features
 ```
 
-Add no new clippy warnings (there is one today, in the adapter). The existing code is not
+Clippy reports no warnings today; keep it that way. The existing code is not
 formatted with rustfmt, so do not run `cargo fmt` over the whole tree; keep the
 surrounding style instead. `cargo test` runs the unit tests in `src/lib.rs` and
-`tests/inflection.rs`; the tapes are replayed with PGoblin, as below.
+`tests/inflection.rs`; the tapes are replayed with PGchangeling
+(`pip install pgchangeling`), as below.
 
-Replay every tape before you call a change finished (needs PGoblin):
+Replay every tape before you call a change finished (needs PGchangeling:
+`pip install pgchangeling`), or run `./verify.sh`, which does it and checks the hashes:
 
 ```sh
-cargo build --release --bin shapeshift-adapter
-goblin shapeshift replay shadow/suite-state-tape.jsonl -- ./target/release/shapeshift-adapter
-goblin shapeshift replay shadow/random-tape.jsonl -- ./target/release/shapeshift-adapter
-goblin shapeshift replay shadow/suite-tape.jsonl -- ./target/release/shapeshift-adapter
+cargo build --release --features adapter --bin pgchangeling-adapter
+pgchangeling replay shadow/suite-state-tape.jsonl -- ./target/release/pgchangeling-adapter
+pgchangeling replay shadow/random-tape.jsonl -- ./target/release/pgchangeling-adapter
+pgchangeling replay shadow/edge-tape.jsonl -- ./target/release/pgchangeling-adapter
+pgchangeling replay shadow/superseded/suite-tape.jsonl -- ./target/release/pgchangeling-adapter
 ```
 
 ## What a change must keep
@@ -39,12 +43,13 @@ goblin shapeshift replay shadow/suite-tape.jsonl -- ./target/release/shapeshift-
 |---|---|
 | `shadow/suite-state-tape.jsonl` | 736 of 736 |
 | `shadow/random-tape.jsonl` | 4,000 of 4,000 |
-| `shadow/suite-tape.jsonl` | 734 of 736 |
+| `shadow/edge-tape.jsonl` | 8,903 of 8,903 |
+| `shadow/superseded/suite-tape.jsonl` | 734 of 736 |
 
-The two calls of `shadow/suite-tape.jsonl` that differ are expected: they come from a test
+The two calls of `shadow/superseded/suite-tape.jsonl` that differ are expected: they come from a test
 that adds a word to the original's uncountable list, and that tape does not record the
 list. `shadow/suite-state-tape.jsonl` holds the same calls with the list and matches in
-full. A change must keep all three counts, and must not raise the plain suite tape to 736
+full. A change must keep all four counts, and must not raise the plain suite tape to 736
 by special-casing those two calls.
 
 ## Conventions

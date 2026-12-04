@@ -1,0 +1,727 @@
+{
+  "defs": [
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:camelize:string@entry",
+      "var": "string"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:camelize:uppercase_first_letter@entry",
+      "var": "uppercase_first_letter"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:dasherize:word@entry",
+      "var": "word"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:humanize:word@entry",
+      "var": "word"
+    },
+    {
+      "def": "L200",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:humanize:word@L200",
+      "var": "word"
+    },
+    {
+      "def": "L199",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:humanize:word@L199",
+      "var": "word"
+    },
+    {
+      "def": "L198",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:humanize:word@L198",
+      "var": "word"
+    },
+    {
+      "def": "L197",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:humanize:word@L197",
+      "var": "word"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:ordinal:number@entry",
+      "var": "number"
+    },
+    {
+      "def": "L225",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:ordinal:number@L225",
+      "var": "number"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:ordinalize:number@entry",
+      "var": "number"
+    },
+    {
+      "def": "L275",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:parameterize:re_sep@L275",
+      "var": "re_sep"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:parameterize:separator@entry",
+      "var": "separator"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:parameterize:string@entry",
+      "var": "string"
+    },
+    {
+      "def": "L279",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:parameterize:string@L279",
+      "var": "string"
+    },
+    {
+      "def": "L277",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:parameterize:string@L277",
+      "var": "string"
+    },
+    {
+      "def": "L273",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:parameterize:string@L273",
+      "var": "string"
+    },
+    {
+      "def": "L271",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:parameterize:string@L271",
+      "var": "string"
+    },
+    {
+      "def": "L303",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:pluralize:replacement@L303",
+      "var": "replacement"
+    },
+    {
+      "def": "L303",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:pluralize:rule@L303",
+      "var": "rule"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:pluralize:word@entry",
+      "var": "word"
+    },
+    {
+      "def": "L327",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:singularize:inflection@L327",
+      "var": "inflection"
+    },
+    {
+      "def": "L331",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:singularize:replacement@L331",
+      "var": "replacement"
+    },
+    {
+      "def": "L331",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:singularize:rule@L331",
+      "var": "rule"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:singularize:word@entry",
+      "var": "word"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:tableize:word@entry",
+      "var": "word"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:titleize:word@entry",
+      "var": "word"
+    },
+    {
+      "def": "L393",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:transliterate:normalized@L393",
+      "var": "normalized"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:transliterate:string@entry",
+      "var": "string"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:underscore:word@entry",
+      "var": "word"
+    },
+    {
+      "def": "L415",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:underscore:word@L415",
+      "var": "word"
+    },
+    {
+      "def": "L414",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:underscore:word@L414",
+      "var": "word"
+    },
+    {
+      "def": "L413",
+      "has_use": true,
+      "hit": true,
+      "id": "inflection:underscore:word@L413",
+      "var": "word"
+    }
+  ],
+  "pairs": [
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "inflection:camelize:string@entry->L166",
+      "kind": "c-use",
+      "use": "L166",
+      "var": "string"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "inflection:camelize:string@entry->L168",
+      "kind": "c-use",
+      "use": "L168",
+      "var": "string"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "inflection:camelize:uppercase_first_letter@entry->L165->L166",
+      "kind": "p-use",
+      "use": "L165->L166",
+      "var": "uppercase_first_letter"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "inflection:camelize:uppercase_first_letter@entry->L165->L168",
+      "kind": "p-use",
+      "use": "L165->L168",
+      "var": "uppercase_first_letter"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "inflection:dasherize:word@entry->L180",
+      "kind": "c-use",
+      "use": "L180",
+      "var": "word"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "inflection:humanize:word@entry->L197",
+      "kind": "c-use",
+      "use": "L197",
+      "var": "word"
+    },
+    {
+      "def": "L200",
+      "hit": true,
+      "id": "inflection:humanize:word@L200->L201",
+      "kind": "c-use",
+      "use": "L201",
+      "var": "word"
+    },
+    {
+      "def": "L199",
+      "hit": true,
+      "id": "inflection:humanize:word@L199->L200",
+      "kind": "c-use",
+      "use": "L200",
+      "var": "word"
+    },
+    {
+      "def": "L198",
+      "hit": true,
+      "id": "inflection:humanize:word@L198->L199",
+      "kind": "c-use",
+      "use": "L199",
+      "var": "word"
+    },
+    {
+      "def": "L197",
+      "hit": true,
+      "id": "inflection:humanize:word@L197->L198",
+      "kind": "c-use",
+      "use": "L198",
+      "var": "word"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "inflection:ordinal:number@entry->L225",
+      "kind": "c-use",
+      "use": "L225",
+      "var": "number"
+    },
+    {
+      "def": "L225",
+      "hit": true,
+      "id": "inflection:ordinal:number@L225->L226->L227",
+      "kind": "p-use",
+      "use": "L226->L227",
+      "var": "number"
+    },
+    {
+      "def": "L225",
+      "hit": true,
+      "id": "inflection:ordinal:number@L225->L226->L229",
+      "kind": "p-use",
+      "use": "L226->L229",
+      "var": "number"
+    },
+    {
+      "def": "L225",
+      "hit": true,
+      "id": "inflection:ordinal:number@L225->L229",
+      "kind": "c-use",
+      "use": "L229",
+      "var": "number"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "inflection:ordinalize:number@entry->L257",
+      "kind": "c-use",
+      "use": "L257",
+      "var": "number"
+    },
+    {
+      "def": "L275",
+      "hit": true,
+      "id": "inflection:parameterize:re_sep@L275->L279",
+      "kind": "c-use",
+      "use": "L279",
+      "var": "re_sep"
+    },
+    {
+      "def": "L275",
+      "hit": true,
+      "id": "inflection:parameterize:re_sep@L275->L277",
+      "kind": "c-use",
+      "use": "L277",
+      "var": "re_sep"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "inflection:parameterize:separator@entry->L274->L281",
+      "kind": "p-use",
+      "use": "L274->L281",
+      "var": "separator"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "inflection:parameterize:separator@entry->L274->L275",
+      "kind": "p-use",
+      "use": "L274->L275",
+      "var": "separator"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "inflection:parameterize:separator@entry->L277",
+      "kind": "c-use",
+      "use": "L277",
+      "var": "separator"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "inflection:parameterize:separator@entry->L275",
+      "kind": "c-use",
+      "use": "L275",
+      "var": "separator"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "inflection:parameterize:separator@entry->L273",
+      "kind": "c-use",
+      "use": "L273",
+      "var": "separator"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "inflection:parameterize:string@entry->L271",
+      "kind": "c-use",
+      "use": "L271",
+      "var": "string"
+    },
+    {
+      "def": "L279",
+      "hit": true,
+      "id": "inflection:parameterize:string@L279->L281",
+      "kind": "c-use",
+      "use": "L281",
+      "var": "string"
+    },
+    {
+      "def": "L277",
+      "hit": true,
+      "id": "inflection:parameterize:string@L277->L279",
+      "kind": "c-use",
+      "use": "L279",
+      "var": "string"
+    },
+    {
+      "def": "L273",
+      "hit": true,
+      "id": "inflection:parameterize:string@L273->L281",
+      "kind": "c-use",
+      "use": "L281",
+      "var": "string"
+    },
+    {
+      "def": "L273",
+      "hit": true,
+      "id": "inflection:parameterize:string@L273->L277",
+      "kind": "c-use",
+      "use": "L277",
+      "var": "string"
+    },
+    {
+      "def": "L271",
+      "hit": true,
+      "id": "inflection:parameterize:string@L271->L273",
+      "kind": "c-use",
+      "use": "L273",
+      "var": "string"
+    },
+    {
+      "def": "L303",
+      "hit": true,
+      "id": "inflection:pluralize:replacement@L303->L305",
+      "kind": "c-use",
+      "use": "L305",
+      "var": "replacement"
+    },
+    {
+      "def": "L303",
+      "hit": true,
+      "id": "inflection:pluralize:rule@L303->L304->L303",
+      "kind": "p-use",
+      "use": "L304->L303",
+      "var": "rule"
+    },
+    {
+      "def": "L303",
+      "hit": true,
+      "id": "inflection:pluralize:rule@L303->L304->L305",
+      "kind": "p-use",
+      "use": "L304->L305",
+      "var": "rule"
+    },
+    {
+      "def": "L303",
+      "hit": true,
+      "id": "inflection:pluralize:rule@L303->L305",
+      "kind": "c-use",
+      "use": "L305",
+      "var": "rule"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "inflection:pluralize:word@entry->L300->L301",
+      "kind": "p-use",
+      "use": "L300->L301",
+      "var": "word"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "inflection:pluralize:word@entry->L300->L303",
+      "kind": "p-use",
+      "use": "L300->L303",
+      "var": "word"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "inflection:pluralize:word@entry->L301",
+      "kind": "c-use",
+      "use": "L301",
+      "var": "word"
+    },
+    {
+      "def": "entry",
+      "hit": false,
+      "id": "inflection:pluralize:word@entry->L306",
+      "kind": "c-use",
+      "use": "L306",
+      "var": "word"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "inflection:pluralize:word@entry->L304->L303",
+      "kind": "p-use",
+      "use": "L304->L303",
+      "var": "word"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "inflection:pluralize:word@entry->L304->L305",
+      "kind": "p-use",
+      "use": "L304->L305",
+      "var": "word"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "inflection:pluralize:word@entry->L305",
+      "kind": "c-use",
+      "use": "L305",
+      "var": "word"
+    },
+    {
+      "def": "L327",
+      "hit": true,
+      "id": "inflection:singularize:inflection@L327->L328->L327",
+      "kind": "p-use",
+      "use": "L328->L327",
+      "var": "inflection"
+    },
+    {
+      "def": "L327",
+      "hit": true,
+      "id": "inflection:singularize:inflection@L327->L328->L329",
+      "kind": "p-use",
+      "use": "L328->L329",
+      "var": "inflection"
+    },
+    {
+      "def": "L331",
+      "hit": true,
+      "id": "inflection:singularize:replacement@L331->L333",
+      "kind": "c-use",
+      "use": "L333",
+      "var": "replacement"
+    },
+    {
+      "def": "L331",
+      "hit": true,
+      "id": "inflection:singularize:rule@L331->L332->L331",
+      "kind": "p-use",
+      "use": "L332->L331",
+      "var": "rule"
+    },
+    {
+      "def": "L331",
+      "hit": true,
+      "id": "inflection:singularize:rule@L331->L332->L333",
+      "kind": "p-use",
+      "use": "L332->L333",
+      "var": "rule"
+    },
+    {
+      "def": "L331",
+      "hit": true,
+      "id": "inflection:singularize:rule@L331->L333",
+      "kind": "c-use",
+      "use": "L333",
+      "var": "rule"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "inflection:singularize:word@entry->L334",
+      "kind": "c-use",
+      "use": "L334",
+      "var": "word"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "inflection:singularize:word@entry->L332->L331",
+      "kind": "p-use",
+      "use": "L332->L331",
+      "var": "word"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "inflection:singularize:word@entry->L332->L333",
+      "kind": "p-use",
+      "use": "L332->L333",
+      "var": "word"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "inflection:singularize:word@entry->L333",
+      "kind": "c-use",
+      "use": "L333",
+      "var": "word"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "inflection:singularize:word@entry->L328->L327",
+      "kind": "p-use",
+      "use": "L328->L327",
+      "var": "word"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "inflection:singularize:word@entry->L328->L329",
+      "kind": "p-use",
+      "use": "L328->L329",
+      "var": "word"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "inflection:singularize:word@entry->L329",
+      "kind": "c-use",
+      "use": "L329",
+      "var": "word"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "inflection:tableize:word@entry->L351",
+      "kind": "c-use",
+      "use": "L351",
+      "var": "word"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "inflection:titleize:word@entry->L372",
+      "kind": "c-use",
+      "use": "L372",
+      "var": "word"
+    },
+    {
+      "def": "L393",
+      "hit": true,
+      "id": "inflection:transliterate:normalized@L393->L394",
+      "kind": "c-use",
+      "use": "L394",
+      "var": "normalized"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "inflection:transliterate:string@entry->L393",
+      "kind": "c-use",
+      "use": "L393",
+      "var": "string"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "inflection:underscore:word@entry->L413",
+      "kind": "c-use",
+      "use": "L413",
+      "var": "word"
+    },
+    {
+      "def": "L415",
+      "hit": true,
+      "id": "inflection:underscore:word@L415->L416",
+      "kind": "c-use",
+      "use": "L416",
+      "var": "word"
+    },
+    {
+      "def": "L414",
+      "hit": true,
+      "id": "inflection:underscore:word@L414->L415",
+      "kind": "c-use",
+      "use": "L415",
+      "var": "word"
+    },
+    {
+      "def": "L413",
+      "hit": true,
+      "id": "inflection:underscore:word@L413->L414",
+      "kind": "c-use",
+      "use": "L414",
+      "var": "word"
+    }
+  ],
+  "unreached": [
+    {
+      "def": "entry",
+      "id": "inflection:pluralize:word@entry->L306",
+      "kind": "c-use",
+      "reason": "The use is on line 306, which is unreachable because the last rule r'$' matches every string.",
+      "use": "L306",
+      "var": "word"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "original": {
+    "hit": 41,
+    "tool": "coverage.py 7.18.0 --branch",
+    "total": 42,
+    "unreached": [
+      {
+        "id": "qa/work/orig/inflection/__init__.py:306",
+        "line": 306,
+        "reason": "Unreachable: the last rule in PLURALS is r'$', which re.search finds in every string, so the loop always returns before this line; no ported function changes PLURALS.",
+        "target": "inflection:pluralize"
+      }
+    ]
+  },
+  "port": {
+    "available": true,
+    "branches_hit": 279,
+    "branches_total": 296,
+    "command": "sh qa/port_coverage.sh /var/folders/0l/wwk_fn355wgcr9rycj56m_5c0000gn/T/tmpt1ncyfz8/cov",
+    "hit": 949,
+    "tool": "lcov",
+    "total": 978,
+    "unit": "lines",
+    "unreached": [
+      {
+        "file": "src/bin/pgchangeling-adapter.rs",
+        "line": 38
+      },
+      {
+        "file": "src/bin/pgchangeling-adapter.rs",
+        "line": 54
+      },
+      {
+        "file": "src/bin/pgchangeling-adapter.rs",
+        "line": 57
+      },
+      {
+        "file": "src/bin/pgchangeling-adapter.rs",
+        "line": 92
+      },
+      {
+        "file": "src/bin/pgchangeling-adapter.rs",
+        "line": 95
+      },
+      {
+        "file": "src/bin/pgchangeling-adapter.rs",
+        "line": 162
+      },
+      {
+        "file": "src/bin/pgchangeling-adapter.rs",
+        "line": 213
+      },
+      {
+        "file": "src/bin/pgchangeling-adapter.rs",
+        "line": 220
+      },
+      {
+        "file": "src/bin/pgchangeling-adapter.rs",
+        "line": 224
+      },
+      {
+        "file": "src/bin/pgchangeling-adapter.rs",
+        "line": 239
+      },
+      {
+        "file": "src/bin/pgchangeling-adapter.rs",
+        "line": 251
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 46
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 47
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 48
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 49
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 50
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 51
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 52
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 53
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 54
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 56
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 344
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 413
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 535
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 536
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 537
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 538
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 666
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 674
+      }
+    ],
+    "why_not": ""
+  }
+}

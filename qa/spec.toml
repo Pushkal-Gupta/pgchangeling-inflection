@@ -1,0 +1,1405 @@
+# Release-testing spec for pgchangeling-inflection (the Rust port), in the format of
+# pgchangeling.qa.spec. The functions are the twelve public functions of inflection 0.5.1,
+# called directly: every case is recorded on the original (installed from PyPI into
+# qa/work/orig by qa/run.sh) under Python 3.14.7, the version the shadow/ tapes were
+# recorded on, and replayed on the port's adapter.
+#
+# Domains and classes come from inflection/__init__.py: which functions call re.sub or
+# str methods on their argument (and so which exception a non-string raises), the rule
+# lists PLURALS and SINGULARS, the UNCOUNTABLES set, ordinal's abs(int(number)) % 100, and
+# parameterize's separator, which is put into a pattern with re.escape and used as a
+# replacement template as given.
+
+[package]
+name = "pgchangeling-inflection"
+version = "0.2.0"
+language = "rust"
+upstream = "inflection"
+upstream_version = "0.5.1"
+original_path = "qa/work/orig"
+port_cmd = ["target/release/pgchangeling-adapter"]
+port_src = ["src/lib.rs", "src/bin/pgchangeling-adapter.rs"]
+build = "cargo build --release --quiet --features adapter --bin pgchangeling-adapter"
+readme = "README.md"
+log = "README.md"
+
+[not_applicable]
+state = "No ported function changes any state: each answer depends only on the arguments and on the module's rule lists and UNCOUNTABLES set, which no function of the package writes, and the port's API takes the set as an argument (pluralize_with, singularize_with, tableize_with) instead of keeping one. A caller who edits UNCOUNTABLES by hand is covered by the suite-state and edge tapes in shadow/, which carry the set with every call (the edge tape adds and removes 74 words, patterns among them); a machine here could only make such an edit through a helper outside the twelve functions, and the white-box replay on the original skips calls to anything but them, so the calls after the edit would not reproduce."
+
+[artifact]
+# The packaged crate (cargo package), unpacked and built on its own, serves the tapes.
+prepare = "cargo build --release --quiet --features adapter --bin pgchangeling-adapter"
+serve = ["target/release/pgchangeling-adapter"]
+
+[security]
+allow = [
+  { path = "*/Cargo.toml.orig", why = "cargo package always puts the manifest as written next to the normalized Cargo.toml; it holds no secret" },
+  { path = "*/Cargo.lock", why = "the lock file pins the three dependencies the audit checks; it holds no secret" },
+]
+
+[depth]
+low = 5
+medium = 20
+high = 50
+
+# --- camelize ------------------------------------------------------------------------------
+
+[[function]]
+target = "inflection:camelize"
+source = "qa/work/orig/inflection/__init__.py"
+risk = { likelihood = 2, impact = 3 }
+
+  [[function.param]]
+  name = "string"
+  type = "str"
+  nominal = "device_type"
+  max_len = 40
+    [[function.param.class]]
+    name = "snake case"
+    values = ["device_type", "active_record", "a_b_c", "product_id"]
+    [[function.param.class]]
+    name = "already camel"
+    values = ["DeviceType", "deviceType", "IOError"]
+    [[function.param.class]]
+    name = "with slash or digits"
+    values = ["active_record/errors", "area51_controller", "a__b", "_lead", "trail_"]
+    [[function.param.class]]
+    name = "non-ASCII"
+    values = ["\u00e9t\u00e9_\u00e9t\u00e9", "stra\u00dfe_ma\u00df", "\u0131i_\u0130", "\u01c6x_\u01c4y"]
+    [[function.param.class]]
+    name = "empty"
+    values = [""]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [5, 1.5, true]
+
+  [[function.param]]
+  name = "uppercase_first_letter"
+  type = "bool"
+  optional = true
+  nominal = true
+    [[function.param.class]]
+    name = "upper"
+    values = [true]
+    [[function.param.class]]
+    name = "lower"
+    values = [false]
+    [[function.param.class]]
+    name = "truthy non-bool"
+    values = [1, "yes", [0]]
+    [[function.param.class]]
+    name = "falsy non-bool"
+    values = [0, "", []]
+
+  [[function.rule]]
+  name = "empty string, lower first letter: string[0] raises IndexError"
+  when = { string = "empty", uppercase_first_letter = "lower" }
+  expect = "error:IndexError"
+
+  [[function.rule]]
+  name = "empty string, upper first letter: empty result"
+  when = { string = "empty", uppercase_first_letter = "upper" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "a non-string, upper: re.sub raises TypeError"
+  when = { string = "not text", uppercase_first_letter = "upper" }
+  expect = "error:TypeError"
+
+  [[function.rule]]
+  name = "a non-string, lower: indexing an int raises TypeError"
+  when = { string = "not text", uppercase_first_letter = "lower" }
+  expect = "error:TypeError"
+
+  [[function.rule]]
+  name = "snake case, upper"
+  when = { string = "snake case", uppercase_first_letter = "upper" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "snake case, falsy flag lowers the first letter"
+  when = { string = "snake case", uppercase_first_letter = "falsy non-bool" }
+  expect = "result"
+
+  [[function.errorguess]]
+  args = [["a_b"], false]
+  why = "a list whose first item is a string gets past string[0].lower() and fails in re.sub"
+
+  [[function.errorguess]]
+  args = [[], false]
+  why = "an empty list fails at string[0] with IndexError"
+
+  [[function.errorguess]]
+  args = [{ a = 1 }, false]
+  why = "a dict indexed with 0 raises KeyError"
+
+  [[function.errorguess]]
+  args = ["_"]
+  why = "a lone underscore: the group after it is missing"
+
+  [[function.errorguess]]
+  args = ["a\n_b"]
+  why = "'.' does not match a newline in Python's re"
+
+  [[function.errorguess]]
+  args = ["\u00df_\u00df"]
+  why = "upper() of sharp s is two letters"
+
+  [[function.errorguess]]
+  args = ["\u0130", false]
+  why = "lower() of dotted capital I is two code points"
+
+# --- dasherize -----------------------------------------------------------------------------
+
+[[function]]
+target = "inflection:dasherize"
+source = "qa/work/orig/inflection/__init__.py"
+risk = { likelihood = 1, impact = 2 }
+
+  [[function.param]]
+  name = "word"
+  type = "str"
+  nominal = "puni_puni"
+  max_len = 40
+    [[function.param.class]]
+    name = "underscores"
+    values = ["puni_puni", "__", "a_b_c_"]
+    [[function.param.class]]
+    name = "none to replace"
+    values = ["abc", "a-b", ""]
+    [[function.param.class]]
+    name = "non-ASCII"
+    values = ["\u00e9_\uff3f_\u2017"]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [5, ["a_b"]]
+
+  [[function.rule]]
+  name = "a non-string has no replace(): AttributeError"
+  when = { word = "not text" }
+  expect = "error:AttributeError"
+
+  [[function.rule]]
+  name = "underscores become dashes"
+  when = { word = "underscores" }
+  expect = "result"
+
+# --- humanize ------------------------------------------------------------------------------
+
+[[function]]
+target = "inflection:humanize"
+source = "qa/work/orig/inflection/__init__.py"
+risk = { likelihood = 2, impact = 2 }
+
+  [[function.param]]
+  name = "word"
+  type = "str"
+  nominal = "employee_salary"
+  max_len = 40
+    [[function.param.class]]
+    name = "ends in _id"
+    values = ["author_id", "_id", "id_id", "author_id\n"]
+    [[function.param.class]]
+    name = "snake case"
+    values = ["employee_salary", "a_b"]
+    [[function.param.class]]
+    name = "mixed case and digits"
+    values = ["HTTP_Request2", "\u00c9COLE_noire", "ABC123def"]
+    [[function.param.class]]
+    name = "leading non-word"
+    values = [" x", "-y", "_z"]
+    [[function.param.class]]
+    name = "empty"
+    values = [""]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [5, ["x"]]
+
+  [[function.rule]]
+  name = "a non-string: re.sub raises TypeError"
+  when = { word = "not text" }
+  expect = "error:TypeError"
+
+  [[function.rule]]
+  name = "a trailing _id is stripped"
+  when = { word = "ends in _id" }
+  expect = "result"
+
+  [[function.errorguess]]
+  args = ["\u0130stanbul_id"]
+  why = "the [a-z] class under (?i) also matches the dotted capital I"
+
+  [[function.errorguess]]
+  args = ["\u212a_kelvin"]
+  why = "the Kelvin sign folds to k under (?i)"
+
+# --- ordinal and ordinalize ----------------------------------------------------------------
+
+[[function]]
+target = "inflection:ordinal"
+source = "qa/work/orig/inflection/__init__.py"
+risk = { likelihood = 3, impact = 2 }
+patterns = ["unicode", "bigint", "float"]
+
+  [[function.param]]
+  name = "number"
+  type = "int"
+  nominal = 1
+  min = -1000
+  max = 1000
+  boundaries = [0, 1, 2, 3, 4, 10, 11, 12, 13, 14, 20, 21, 22, 23, 99, 100, 101, 102, 103, 110, 111, 112, 113, 114, 121, -1, -11, -12, -13, -21, -111, 1011, 1012, 1013, 1021, 9223372036854775807, 9223372036854775808, -9223372036854775808, -9223372036854775809, 18446744073709551616, 100000000000000000000000000000011]
+    [[function.param.class]]
+    name = "ends in 1, 2 or 3"
+    values = [1, 2, 3, 21, 102, 1003, -1, -22]
+    [[function.param.class]]
+    name = "teens"
+    values = [11, 12, 13, 111, 1012, -113]
+    [[function.param.class]]
+    name = "other endings"
+    values = [0, 4, 9, 10, 100, -14]
+    [[function.param.class]]
+    name = "bools"
+    values = [true, false]
+    [[function.param.class]]
+    name = "floats"
+    values = [1.0, 2.9, -3.5, 11.99, 1e16, 1e300, -0.0, 0.5]
+    [[function.param.class]]
+    name = "numeric strings"
+    values = ["1", "12", "-3", " 42 ", "+7", "1_000_001", "0002"]
+    [[function.param.class]]
+    name = "non-ASCII digit strings"
+    values = ["\u0663", "\u0661\u0662", "\uff13", "\u09e8\u09e9", "\U0001d7d1"]
+    [[function.param.class]]
+    name = "non-numeric strings"
+    valid = false
+    values = ["abc", "1.5", "", "1__0", "_1", "\u00b2", "0x10"]
+    [[function.param.class]]
+    name = "not a number"
+    valid = false
+    values = [[1], { a = 1 }]
+
+  [[function.rule]]
+  name = "11, 12 and 13 (mod 100) take th"
+  when = { number = "teens" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "1, 2 and 3 (mod 10) take st, nd and rd"
+  when = { number = "ends in 1, 2 or 3" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "any other ending takes th"
+  when = { number = "other endings" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "a string int() reads is a number"
+  when = { number = "numeric strings" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "int() reads any Unicode decimal digits"
+  when = { number = "non-ASCII digit strings" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "a string int() refuses raises ValueError"
+  when = { number = "non-numeric strings" }
+  expect = "error:ValueError"
+
+  [[function.rule]]
+  name = "a list raises TypeError"
+  when = { number = "not a number" }
+  expect = "error:TypeError"
+
+  [[function.errorguess]]
+  args = ["\u0663\u0661"]
+  why = "the open issue: a string of Arabic-Indic digits, 31"
+
+  [[function.errorguess]]
+  args = ["\u00a012\u2003"]
+  why = "int() strips Unicode white space around the digits"
+
+  [[function.errorguess]]
+  args = ["\u001c12\u001f"]
+  why = "U+001C to U+001F are white space to Python's str.strip but not to Rust's"
+
+  [[function.errorguess]]
+  args = ["\u0085 7"]
+  why = "NEL is white space in Python"
+
+  [[function.errorguess]]
+  args = ["- 1"]
+  why = "a space between sign and digits is refused"
+
+  [[function.errorguess]]
+  args = ["1_\u0662"]
+  why = "an underscore between an ASCII and a non-ASCII digit"
+
+  [[function.errorguess]]
+  args = [1e400]
+  why = "a float too large for JSON's double comes back as infinity"
+
+  [[function.errorguess]]
+  args = [123456789012345678901234567890.0]
+  why = "a float beyond 2**64: int() is exact"
+
+# The decimal digits outside ASCII come from the Unicode database: each block of ten
+# digits is its own class to Python's int().
+  [[function.errorguess]]
+  args = ["\u0966\u0967\u0968"]
+  why = "Devanagari digits"
+
+  [[function.errorguess]]
+  args = ["\U0001e950\U0001e951"]
+  why = "Adlam digits, outside the Basic Multilingual Plane"
+
+  [[function.errorguess]]
+  args = [":"]
+  why = "the character just after the ASCII digits is not a digit (a mutant reading ten as a digit survived without it)"
+
+  [[function.errorguess]]
+  args = ["1\u066a"]
+  why = "the character just after the Arabic-Indic digits"
+
+  [[function.errorguess]]
+  args = ["\uff1a"]
+  why = "the character just after the fullwidth digits"
+
+  [[function.errorguess]]
+  args = ["\u2163"]
+  why = "a Roman numeral is numeric but not a decimal digit: ValueError"
+
+  [[function.errorguess]]
+  args = ["\u00bd"]
+  why = "a vulgar fraction is numeric but not a decimal digit: ValueError"
+
+[[function]]
+target = "inflection:ordinalize"
+source = "qa/work/orig/inflection/__init__.py"
+risk = { likelihood = 3, impact = 2 }
+patterns = ["unicode", "bigint", "float"]
+
+  [[function.param]]
+  name = "number"
+  type = "int"
+  nominal = 1
+  min = -1000
+  max = 1000
+  boundaries = [0, 1, 2, 3, 4, 11, 12, 13, 21, 101, 111, 112, 1002, 1003, -11, -1021, 9223372036854775807, 9223372036854775808, -9223372036854775809, 100000000000000000000000000000013]
+    [[function.param.class]]
+    name = "ends in 1, 2 or 3"
+    values = [1, 2, 3, 1002, 1003, -1021]
+    [[function.param.class]]
+    name = "teens"
+    values = [11, 12, 13, -11]
+    [[function.param.class]]
+    name = "other endings"
+    values = [0, 4, 100]
+    [[function.param.class]]
+    name = "bools"
+    values = [true, false]
+    [[function.param.class]]
+    name = "floats"
+    values = [1.0, 2.5, -3.0, 1e16, 1e22, 1.5e-7, 0.1, 123456789.123]
+    [[function.param.class]]
+    name = "numeric strings"
+    values = ["1", " 12", "-0", "007"]
+    [[function.param.class]]
+    name = "non-ASCII digit strings"
+    values = ["\u0663", "\uff11\uff12", "\u0e53"]
+    [[function.param.class]]
+    name = "non-numeric strings"
+    valid = false
+    values = ["x", "", "3.0"]
+    [[function.param.class]]
+    name = "not a number"
+    valid = false
+    values = [[3]]
+
+  [[function.rule]]
+  name = "teens take th after the number as written"
+  when = { number = "teens" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "a float keeps its repr"
+  when = { number = "floats" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "a string keeps its text"
+  when = { number = "numeric strings" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "non-ASCII digits keep their text and take the suffix of their value"
+  when = { number = "non-ASCII digit strings" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "a string int() refuses raises ValueError"
+  when = { number = "non-numeric strings" }
+  expect = "error:ValueError"
+
+  [[function.errorguess]]
+  args = ["\u0661\u0661"]
+  why = "Arabic-Indic eleven takes th"
+
+  [[function.errorguess]]
+  args = [-0.0]
+  why = "negative zero prints as -0.0"
+
+  [[function.errorguess]]
+  args = [1e-05]
+  why = "repr() switches to exponent form below 1e-4"
+
+# --- parameterize --------------------------------------------------------------------------
+
+[[function]]
+target = "inflection:parameterize"
+source = "qa/work/orig/inflection/__init__.py"
+risk = { likelihood = 3, impact = 3 }
+
+  [[function.param]]
+  name = "string"
+  type = "str"
+  nominal = "Donald E. Knuth"
+  max_len = 40
+    [[function.param.class]]
+    name = "plain words"
+    values = ["Donald E. Knuth", "hello world", "a"]
+    [[function.param.class]]
+    name = "accents"
+    values = ["\u00c9l\u00e8ve d'\u00e9cole", "Stra\u00dfe", "\u00e6on"]
+    [[function.param.class]]
+    name = "separators already"
+    values = ["--a--b--", "__a__", "-", "a - b"]
+    [[function.param.class]]
+    name = "no ASCII approximation"
+    values = ["\u4e2d\u6587", "\u2603 snow", "\u03b1\u03b2"]
+    [[function.param.class]]
+    name = "empty"
+    values = [""]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [5, ["a"]]
+
+  [[function.param]]
+  name = "separator"
+  type = "str"
+  optional = true
+  nominal = "-"
+    [[function.param.class]]
+    name = "dash"
+    values = ["-"]
+    [[function.param.class]]
+    name = "underscore"
+    values = ["_"]
+    [[function.param.class]]
+    name = "empty"
+    values = [""]
+    [[function.param.class]]
+    name = "regex special"
+    values = [".", "+", "*", "|", "(", "$", "^", "[x]"]
+    [[function.param.class]]
+    name = "longer"
+    values = ["--", "ab", "  "]
+    [[function.param.class]]
+    name = "template escapes"
+    values = ["\\\\", "\\n", "\\t", "\\g<0>", "\\0", "\\1"]
+    [[function.param.class]]
+    name = "bad template"
+    valid = false
+    values = ["\\", "\\q", "\\g<x>", "\\g<", "\\8"]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [5]
+
+  [[function.rule]]
+  name = "a dash separator collapses runs and trims"
+  when = { string = "plain words", separator = "dash" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "an empty separator skips collapsing and trimming"
+  when = { string = "separators already", separator = "empty" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "a regex-special separator is escaped"
+  when = { string = "plain words", separator = "regex special" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "a bad replacement template raises PatternError"
+  when = { string = "plain words", separator = "bad template" }
+  expect = "error:PatternError"
+
+  [[function.rule]]
+  name = "a non-string separator raises TypeError"
+  when = { string = "plain words", separator = "not text" }
+  expect = "error:TypeError"
+
+  [[function.rule]]
+  name = "a non-string to transliterate raises TypeError"
+  when = { string = "not text", separator = "dash" }
+  expect = "error:TypeError"
+
+  [[function.errorguess]]
+  args = ["a b", "\\g<1>"]
+  why = "a group reference to a group the pattern does not have"
+
+  [[function.errorguess]]
+  args = ["a b c", "\\x41"]
+  why = "a hex escape in the template"
+
+  [[function.errorguess]]
+  args = ["a b", "\\101"]
+  why = "an octal escape in the template"
+
+  [[function.errorguess]]
+  args = ["x", "\u00e9"]
+  why = "a non-ASCII separator is never removed by transliterate"
+
+  [[function.errorguess]]
+  args = ["", ""]
+  why = "both empty"
+
+# --- pluralize, singularize, tableize ------------------------------------------------------
+
+[[function]]
+target = "inflection:pluralize"
+source = "qa/work/orig/inflection/__init__.py"
+risk = { likelihood = 3, impact = 3 }
+
+  [[function.param]]
+  name = "word"
+  type = "str"
+  nominal = "post"
+  max_len = 40
+    [[function.param.class]]
+    name = "regular"
+    values = ["post", "bus", "box", "church", "query", "wife", "half", "quiz", "matrix", "vertex", "ox", "mouse", "datum", "alias", "octopus", "axis", "crisis"]
+    [[function.param.class]]
+    name = "irregular"
+    values = ["person", "man", "child", "sex", "move", "cow", "zombie", "Person", "PERSON"]
+    [[function.param.class]]
+    name = "uncountable"
+    values = ["sheep", "Equipment", "information", "fish", "jeans", "police"]
+    [[function.param.class]]
+    name = "already plural"
+    values = ["posts", "people", "octopi", "oxen", "mice", "zombies"]
+    [[function.param.class]]
+    name = "camel and compound"
+    values = ["CamelOctopus", "the blue mailman", "data_entry", "passerby"]
+    [[function.param.class]]
+    name = "trailing newline"
+    values = ["box\n", "sheep\n"]
+    [[function.param.class]]
+    name = "non-ASCII"
+    values = ["\u00c9COLE", "BOX\u0130", "\u0131x", "stra\u00dfe"]
+    [[function.param.class]]
+    name = "empty"
+    values = [""]
+    [[function.param.class]]
+    name = "falsy non-string"
+    values = [0, false, []]
+    [[function.param.class]]
+    name = "truthy non-string"
+    valid = false
+    values = [5, ["post"], true]
+
+  [[function.rule]]
+  name = "empty or falsy: returned as given"
+  when = { word = "falsy non-string" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "a truthy non-string has no lower(): AttributeError"
+  when = { word = "truthy non-string" }
+  expect = "error:AttributeError"
+
+  [[function.rule]]
+  name = "an uncountable word is returned as given"
+  when = { word = "uncountable" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "the first matching rule replaces"
+  when = { word = "regular" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "an irregular word keeps its first letter's case"
+  when = { word = "irregular" }
+  expect = "result"
+
+  [[function.errorguess]]
+  args = ["SHEEP"]
+  why = "the uncountable check lowers the word"
+
+  [[function.errorguess]]
+  args = ["\u0130nformation"]
+  why = "lower() of dotted capital I adds a combining dot, so it is not uncountable"
+
+  [[function.errorguess]]
+  args = ["fish\n"]
+  why = "the uncountable check is an exact set lookup, the rules use $"
+
+[[function]]
+target = "inflection:singularize"
+source = "qa/work/orig/inflection/__init__.py"
+risk = { likelihood = 3, impact = 3 }
+
+  [[function.param]]
+  name = "word"
+  type = "str"
+  nominal = "posts"
+  max_len = 40
+    [[function.param.class]]
+    name = "regular"
+    values = ["posts", "buses", "boxes", "churches", "queries", "wives", "halves", "quizzes", "matrices", "vertices", "oxen", "mice", "data", "aliases", "octopi", "axes", "crises", "movies", "news", "analyses"]
+    [[function.param.class]]
+    name = "irregular"
+    values = ["people", "men", "children", "sexes", "moves", "kine", "zombies", "People"]
+    [[function.param.class]]
+    name = "uncountable"
+    values = ["sheep", "Equipment", "fish", "jeans", "black sheep", "blacksheep", "information", "money", "rice", "series", "species"]
+    [[function.param.class]]
+    name = "already singular"
+    values = ["post", "person", "octopus", "status"]
+    [[function.param.class]]
+    name = "camel and compound"
+    values = ["CamelOctopi", "the blue mailmen", "data_entries"]
+    [[function.param.class]]
+    name = "trailing newline"
+    values = ["boxes\n", "sheep\n"]
+    [[function.param.class]]
+    name = "non-ASCII"
+    values = ["\u00c9COLES", "BOXES\u0130", "\u0131ves"]
+    [[function.param.class]]
+    name = "empty"
+    values = [""]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [5, ["posts"], false]
+
+  [[function.rule]]
+  name = "a non-string: re.search raises TypeError"
+  when = { word = "not text" }
+  expect = "error:TypeError"
+
+  [[function.rule]]
+  name = "an uncountable word at the end is returned as given"
+  when = { word = "uncountable" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "the first matching rule replaces"
+  when = { word = "regular" }
+  expect = "result"
+
+  [[function.errorguess]]
+  args = ["sheep\n"]
+  why = "\\Z does not match before a final newline, unlike $"
+
+  [[function.errorguess]]
+  args = ["sheeps"]
+  why = "the uncountable needs \\b before it and the end after it"
+
+  [[function.errorguess]]
+  args = ["\u00e9sheep"]
+  why = "\\b between an accented letter and s is not a boundary in Python"
+
+[[function]]
+target = "inflection:tableize"
+source = "qa/work/orig/inflection/__init__.py"
+risk = { likelihood = 2, impact = 2 }
+
+  [[function.param]]
+  name = "word"
+  type = "str"
+  nominal = "RawScaledScorer"
+  max_len = 40
+    [[function.param.class]]
+    name = "camel model names"
+    values = ["RawScaledScorer", "EggAndHam", "FancyCategory", "Person"]
+    [[function.param.class]]
+    name = "dashed"
+    values = ["fancy-category", "egg-and-ham"]
+    [[function.param.class]]
+    name = "uncountable"
+    values = ["Sheep", "Equipment"]
+    [[function.param.class]]
+    name = "empty"
+    values = [""]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [5, ["x"]]
+
+  [[function.rule]]
+  name = "a non-string: underscore's re.sub raises TypeError"
+  when = { word = "not text" }
+  expect = "error:TypeError"
+
+  [[function.rule]]
+  name = "a camel model name becomes a plural table name"
+  when = { word = "camel model names" }
+  expect = "result"
+
+# --- titleize, transliterate, underscore ---------------------------------------------------
+
+[[function]]
+target = "inflection:titleize"
+source = "qa/work/orig/inflection/__init__.py"
+risk = { likelihood = 3, impact = 2 }
+
+  [[function.param]]
+  name = "word"
+  type = "str"
+  nominal = "man from the boondocks"
+  max_len = 40
+    [[function.param.class]]
+    name = "plain words"
+    values = ["man from the boondocks", "x-men: the last stand", "TheManWithoutAPast", "raiders_of_the_lost_ark"]
+    [[function.param.class]]
+    name = "quotes"
+    values = ["string's 'quoted'", "o'neil's code", "rock 'n' roll"]
+    [[function.param.class]]
+    name = "titlecase letters"
+    values = ["\u01c6ungla \u01c4", "\u00dfo", "\uff41b"]
+    [[function.param.class]]
+    name = "cased but not word"
+    values = ["\u24d0bc", "a\u24b6"]
+    [[function.param.class]]
+    name = "empty"
+    values = [""]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [5, ["x"]]
+
+  [[function.rule]]
+  name = "a non-string: underscore's re.sub raises TypeError"
+  when = { word = "not text" }
+  expect = "error:TypeError"
+
+  [[function.rule]]
+  name = "each word is capitalized"
+  when = { word = "plain words" }
+  expect = "result"
+
+  [[function.errorguess]]
+  args = ["\U0001d4d0bc d"]
+  why = "a four-byte letter at the start of a word"
+
+  [[function.errorguess]]
+  args = ["ab'"]
+  why = "a quote at the end of a word"
+
+  [[function.errorguess]]
+  args = ["\u0130stanbul"]
+  why = "lower() of dotted capital I is two code points, then title() and capitalize()"
+
+[[function]]
+target = "inflection:transliterate"
+source = "qa/work/orig/inflection/__init__.py"
+risk = { likelihood = 2, impact = 2 }
+patterns = ["unicode"]
+
+  [[function.param]]
+  name = "string"
+  type = "str"
+  nominal = "\u00e4l\u00e4m\u00f6l\u00f6"
+  max_len = 40
+    [[function.param.class]]
+    name = "accented Latin"
+    values = ["\u00e4l\u00e4m\u00f6l\u00f6", "\u00c6r\u00f8sk\u00f8bing", "\u0141\u00f3d\u017a"]
+    [[function.param.class]]
+    name = "compatibility forms"
+    values = ["\ufb01", "\u2460", "\uff21\uff22", "\u00bd", "\u2126"]
+    [[function.param.class]]
+    name = "ASCII"
+    values = ["plain", "", "\t\n"]
+    [[function.param.class]]
+    name = "no approximation"
+    values = ["\u4e2d", "\U0001f600", "\u0416"]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [5, ["x"]]
+
+  [[function.rule]]
+  name = "a non-string: unicodedata.normalize raises TypeError"
+  when = { string = "not text" }
+  expect = "error:TypeError"
+
+  [[function.rule]]
+  name = "accents are dropped"
+  when = { string = "accented Latin" }
+  expect = "result"
+
+  [[function.errorguess]]
+  args = ["\ud7a3"]
+  why = "the last Hangul syllable decomposes to jamo that have no ASCII form"
+
+[[function]]
+target = "inflection:underscore"
+source = "qa/work/orig/inflection/__init__.py"
+risk = { likelihood = 2, impact = 3 }
+
+  [[function.param]]
+  name = "word"
+  type = "str"
+  nominal = "DeviceType"
+  max_len = 40
+    [[function.param.class]]
+    name = "camel"
+    values = ["DeviceType", "IOError", "HTMLParser", "deviceType2", "ABC"]
+    [[function.param.class]]
+    name = "dashed"
+    values = ["foo-bar", "--"]
+    [[function.param.class]]
+    name = "already snake"
+    values = ["device_type", "a"]
+    [[function.param.class]]
+    name = "non-ASCII capitals"
+    values = ["\u00c9cole\u00c9t\u00e9", "\u0130I", "a\u0130"]
+    [[function.param.class]]
+    name = "empty"
+    values = [""]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [5, ["x"]]
+
+  [[function.rule]]
+  name = "a non-string: re.sub raises TypeError"
+  when = { word = "not text" }
+  expect = "error:TypeError"
+
+  [[function.rule]]
+  name = "camel case splits at each capital"
+  when = { word = "camel" }
+  expect = "result"
+
+  [[function.errorguess]]
+  args = ["A1B"]
+  why = "a digit before a capital"
+
+  [[function.errorguess]]
+  args = ["\u0391\u0392\u03b3"]
+  why = "Greek capitals are not in [A-Z]"
+
+# --- use cases -----------------------------------------------------------------------------
+
+[[usecase]]
+name = "model class to table name and back"
+steps = [{ fn = "inflection:tableize", args = ["RawScaledScorer"] },
+         { fn = "inflection:singularize", args = ["raw_scaled_scorers"] },
+         { fn = "inflection:camelize", args = ["raw_scaled_scorer"] }]
+
+[[usecase]]
+name = "column name to form label"
+steps = [{ fn = "inflection:underscore", args = ["authorId"] },
+         { fn = "inflection:humanize", args = ["author_id"] },
+         { fn = "inflection:titleize", args = ["author_id"] }]
+
+[[usecase]]
+name = "article title to URL slug"
+steps = [{ fn = "inflection:transliterate", args = ["Caf\u00e9 \u00e0 Montr\u00e9al"] },
+         { fn = "inflection:parameterize", args = ["Caf\u00e9 \u00e0 Montr\u00e9al"] },
+         { fn = "inflection:parameterize", args = ["Caf\u00e9 \u00e0 Montr\u00e9al"], kwargs = { separator = "_" } },
+         { fn = "inflection:dasherize", args = ["cafe_a_montreal"] }]
+
+[[usecase]]
+name = "ranking list"
+steps = [{ fn = "inflection:ordinalize", args = [1] },
+         { fn = "inflection:ordinalize", args = [2] },
+         { fn = "inflection:ordinalize", args = [3] },
+         { fn = "inflection:ordinalize", args = [11] },
+         { fn = "inflection:ordinalize", args = [112] },
+         { fn = "inflection:ordinal", args = [1021] }]
+
+[[usecase]]
+name = "camel and snake round trip"
+steps = [{ fn = "inflection:camelize", args = ["io_error"] },
+         { fn = "inflection:underscore", args = ["IoError"] },
+         { fn = "inflection:camelize", args = ["io_error"], kwargs = { uppercase_first_letter = false } },
+         { fn = "inflection:underscore", args = ["ioError"] }]
+
+[[usecase]]
+name = "count words in a sentence"
+steps = [{ fn = "inflection:pluralize", args = ["person"] },
+         { fn = "inflection:pluralize", args = ["sheep"] },
+         { fn = "inflection:singularize", args = ["people"] },
+         { fn = "inflection:pluralize", args = ["octopus"] },
+         { fn = "inflection:singularize", args = ["octopi"] }]
+
+# --- defect patterns from this port's history (README "Known divergences", "Faults") --------
+
+[[pattern]]
+name = "int() of non-ASCII decimal digits (issue #1)"
+class = "unicode"
+why = "The port read only ASCII digits in ordinal and ordinalize, where Python's int() reads every Unicode decimal digit."
+cases = [{ fn = "inflection:ordinal", args = ["\u0663"] },
+         { fn = "inflection:ordinal", args = ["\u0967\u0968"] },
+         { fn = "inflection:ordinalize", args = ["\u0663"] },
+         { fn = "inflection:ordinalize", args = ["\u06f1\u06f1"] },
+         { fn = "inflection:ordinal", args = ["\U0001d7ce\U0001d7cf"] },
+         { fn = "inflection:ordinal", args = ["\u00b9"] }]
+
+[[pattern]]
+name = "dotted and dotless I under (?i)"
+class = "locale"
+why = "Python's (?i) treats U+0130 and U+0131 as forms of i; a fault that dropped this was caught only by the random and edge tapes."
+cases = [{ fn = "inflection:pluralize", args = ["qu\u0130z"] },
+         { fn = "inflection:pluralize", args = ["\u0131ndex"] },
+         { fn = "inflection:singularize", args = ["\u0130ndices"] },
+         { fn = "inflection:singularize", args = ["mov\u0131es"] },
+         { fn = "inflection:humanize", args = ["\u0130_\u0131"] }]
+
+[[pattern]]
+name = "$ before a final newline"
+class = "regex"
+why = "Python's $ also matches before a final newline; a fault that dropped this changed 67 random and 64 edge calls."
+cases = [{ fn = "inflection:pluralize", args = ["quiz\n"] },
+         { fn = "inflection:singularize", args = ["quizzes\n"] },
+         { fn = "inflection:humanize", args = ["x_id\n"] },
+         { fn = "inflection:parameterize", args = ["-a-\n"] }]
+
+[[pattern]]
+name = "titlecase, not uppercase"
+class = "unicode"
+why = "titleize must use titlecase mappings (U+01C6 titles to U+01C5); a fault using to_uppercase was caught only by the random and edge tapes."
+cases = [{ fn = "inflection:titleize", args = ["\u01c6a"] },
+         { fn = "inflection:titleize", args = ["\u01f3x \u01c9y"] },
+         { fn = "inflection:camelize", args = ["\u01c6a_\u01c9b"] }]
+
+[[pattern]]
+name = "identifiers in a \\g<name> separator"
+class = "unicode"
+why = "A group name Python refuses as an identifier (a superscript two) gave IndexError in the port before XID_Start and XID_Continue were used."
+cases = [{ fn = "inflection:parameterize", args = ["a b", "\\g<a\u00b2>"] },
+         { fn = "inflection:parameterize", args = ["a b", "\\g<\u00e9>"] },
+         { fn = "inflection:parameterize", args = ["a b", "\\g<1a>"] }]
+
+[[pattern]]
+name = "\\b on both sides in singularize"
+class = "regex"
+why = "Python's \\b needs a word character on one side only and its search tries later starts; the port once checked one side."
+cases = [{ fn = "inflection:singularize", args = ["-xes"] },
+         { fn = "inflection:singularize", args = ["blue-sheep"] },
+         { fn = "inflection:singularize", args = ["_sheep"] }]
+
+[[pattern]]
+name = "white space Python strips and Rust does not"
+class = "unicode"
+why = "Rust's char::is_whitespace leaves out U+001C to U+001F, which Python's str.strip and int() treat as white space."
+cases = [{ fn = "inflection:ordinal", args = ["\u001c5"] },
+         { fn = "inflection:ordinal", args = ["5\u001f"] },
+         { fn = "inflection:ordinalize", args = ["\u001e2\u001d"] }]
+
+# --- white box -----------------------------------------------------------------------------
+# The original is measured by the engine's white-box runner on every shadow/qa tape; the
+# port by qa/port_coverage.sh (LLVM source coverage with branches, while every tape replays
+# through the adapter and cargo test runs).
+
+[white]
+port_coverage_cmd = ["sh", "qa/port_coverage.sh", "{out}"]
+port_coverage_file = "{out}"
+port_coverage_format = "lcov"
+
+[white.reasons]
+"qa/work/orig/inflection/__init__.py:306" = "Unreachable: the last rule in PLURALS is r'$', which re.search finds in every string, so the loop always returns before this line; no ported function changes PLURALS."
+"qa/work/orig/inflection/__init__.py:303->306" = "Unreachable: the loop over PLURALS never ends without a match, because its last rule r'$' matches every string."
+"inflection:pluralize#P3" = "Infeasible: the path reaches line 306, which needs the loop over PLURALS to end without a match, and the last rule r'$' matches every string."
+"inflection:pluralize#P4" = "Infeasible: the path reaches line 306, which needs the loop over PLURALS to end without a match, and the last rule r'$' matches every string."
+"inflection:pluralize:word@entry->L306" = "The use is on line 306, which is unreachable because the last rule r'$' matches every string."
+"inflection:pluralize@L303:0" = "Zero iterations are infeasible: PLURALS always holds its 64 rules, as no ported function changes it."
+"inflection:singularize@L331:0" = "Zero iterations are infeasible: SINGULARS always holds its rules, as no ported function changes it."
+"inflection:singularize@L327:0" = "Zero iterations are infeasible on these tapes: UNCOUNTABLES holds nine words unless a caller edits the module global, which the suite-state tape replays with the set on every call."
+
+[[pattern]]
+name = "patterns built from the separator"
+class = "regex"
+why = "Release testing's security probe found parameterize built two regular expressions from the separator: about 100 KB of separator no longer compiled (a panic) and a few KB matched slowly. The port now matches the separator as text; these cases hold it to Python's answers."
+cases = [{ fn = "inflection:parameterize", args = ["Donald E. Knuth", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!"] },
+         { fn = "inflection:parameterize", args = ["Donald E. Knuth", "...............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................A"] },
+         { fn = "inflection:parameterize", args = ["x", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!"] },
+         { fn = "inflection:parameterize", args = ["a  b", "xyy"] },
+         { fn = "inflection:parameterize", args = ["a b", "xyyy"] },
+         { fn = "inflection:parameterize", args = ["xyyya", "xy"] },
+         { fn = "inflection:parameterize", args = ["a!!b", "--"] },
+         { fn = "inflection:parameterize", args = ["-a-", "-"] },
+         { fn = "inflection:parameterize", args = ["XaX", "x"] },
+         { fn = "inflection:parameterize", args = ["ab", "AB"] },
+         { fn = "inflection:parameterize", args = ["kak", "\u212a"] },
+         { fn = "inflection:parameterize", args = ["sas", "\u017f"] },
+         { fn = "inflection:parameterize", args = ["iai", "\u0131"] },
+         { fn = "inflection:parameterize", args = ["a b\n", "-"] },
+         { fn = "inflection:parameterize", args = ["x\n", "\n"] },
+         { fn = "inflection:parameterize", args = ["\n\n", "\n"] },
+         { fn = "inflection:parameterize", args = ["a", "aa"] },
+         { fn = "inflection:parameterize", args = ["aaa", "aa"] },
+         { fn = "inflection:parameterize", args = ["a b c", "\u00e9\u00e9"] },
+         { fn = "inflection:parameterize", args = ["a b c", "\U0001f600"] },
+         { fn = "inflection:parameterize", args = ["a!bb", "aab"] },
+         { fn = "inflection:parameterize", args = ["ab!", "ab"] },
+         { fn = "inflection:parameterize", args = ["aba!bb", "abab"] },
+         { fn = "inflection:parameterize", args = ["a!b!bbb", "aab"] },
+         { fn = "inflection:parameterize", args = ["x!yy", "xxy"] },
+         { fn = "inflection:parameterize", args = ["ab!ab", "ab"] },
+         { fn = "inflection:parameterize", args = ["aaa!bb", "aaab"] },
+         { fn = "inflection:parameterize", args = ["aababcc", "aabc"] }]
+
+# --- mutation survivors (pgchangeling mutate over src/lib.rs and the adapter) -----------
+# Each was looked at; the same mutants survived the run recorded in shadow/verification.json
+# (at other line numbers), with the same reasons.
+
+[[survivor]]
+where = "src/bin/pgchangeling-adapter.rs:57"
+change = "'>' -> '>='"
+class = "unreachable"
+why = "Only an infinite float reaches it, and a JSON tape cannot carry one."
+
+[[survivor]]
+where = "src/bin/pgchangeling-adapter.rs:82"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "The exponent form is used only for exponents below -4 or above 15, so the exponent is never 0 here."
+
+[[survivor]]
+where = "src/bin/pgchangeling-adapter.rs:82"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "The exponent form is used only for exponents below -4 or above 15, so the exponent is never 0 or 1 here."
+
+[[survivor]]
+where = "src/bin/pgchangeling-adapter.rs:98"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "9e18 is below 2**64, so the direct path and the bit-by-bit path give the same remainder for it."
+
+[[survivor]]
+where = "src/bin/pgchangeling-adapter.rs:104"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "The wider mask only keeps bit 52, which the following | (1 << 52) sets anyway."
+
+[[survivor]]
+where = "src/bin/pgchangeling-adapter.rs:104"
+change = "'52' -> '53'"
+class = "equivalent"
+why = "The wider mask only keeps bit 52, which the following | (1 << 52) sets anyway."
+
+[[survivor]]
+where = "src/bin/pgchangeling-adapter.rs:220"
+change = "'true' -> 'false'"
+class = "unreachable"
+why = "It answers a request that is not JSON; every recorded call is JSON."
+
+[[survivor]]
+where = "src/bin/pgchangeling-adapter.rs:224"
+change = "'true' -> 'false'"
+class = "unreachable"
+why = "It answers a function name outside inflection:, which no recorded call has."
+
+[[survivor]]
+where = "src/bin/pgchangeling-adapter.rs:239"
+change = "'true' -> 'false'"
+class = "unreachable"
+why = "It answers an unknown function of inflection:, which no recorded call names."
+
+[[survivor]]
+where = "src/lib.rs:132"
+change = "'true' -> 'false'"
+class = "equivalent"
+why = "Python's \\w class already holds U+0130 and U+0131, so the flag changes nothing there."
+
+[[survivor]]
+where = "src/lib.rs:460"
+change = "'8' -> '9'"
+class = "equivalent"
+why = "Only the starting capacity of the output string changes."
+
+[[survivor]]
+where = "src/lib.rs:460"
+change = "'8' -> '7'"
+class = "equivalent"
+why = "Only the starting capacity of the output string changes."
+
+[[survivor]]
+where = "src/lib.rs:462"
+change = "'false' -> 'true'"
+class = "equivalent"
+why = "When the loop found no match, the search at the end of the string finds none either."
+
+[[survivor]]
+where = "src/lib.rs:510"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "encode_utf8 writes every byte it uses, so a pre-filled buffer changes nothing."
+
+[[survivor]]
+where = "src/lib.rs:510"
+change = "'4' -> '5'"
+class = "equivalent"
+why = "encode_utf8 writes every byte it uses, so a larger buffer changes nothing."
+
+[[survivor]]
+where = "src/lib.rs:532"
+change = "'!=' -> '=='"
+class = "equivalent"
+why = "titleize lowercases the text first, so the only character whose lowering depends on its context is the capital sigma, which never reaches this point."
+
+[[survivor]]
+where = "src/lib.rs:698"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "Inserting an irregular word's rule one place later puts it behind only the rule added just before it, and no word matches both."
+
+[[survivor]]
+where = "src/lib.rs:699"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "Inserting an irregular word's rule one place later puts it behind only the rule added just before it, and no word matches both."
+
+[[survivor]]
+where = "src/lib.rs:700"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "Inserting an irregular word's rule one place later puts it behind only the rule added just before it, and no word matches both."
+
+[[survivor]]
+where = "src/lib.rs:702"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "Inserting an irregular word's rule one place later puts it behind only the rule added just before it, and no word matches both."
+
+[[survivor]]
+where = "src/lib.rs:704"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "Inserting an irregular word's rule one place later puts it behind only the rule added just before it, and no word matches both."
+
+[[survivor]]
+where = "src/lib.rs:706"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "Inserting an irregular word's rule one place later puts it behind only the rule added just before it, and no word matches both."
+
+[[survivor]]
+where = "src/lib.rs:708"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "Inserting an irregular word's rule one place later puts it behind only the rule added just before it, and no word matches both."
+
+[[survivor]]
+where = "src/lib.rs:710"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "Inserting an irregular word's rule one place later puts it behind only the rule added just before it, and no word matches both."
+
+[[survivor]]
+where = "src/lib.rs:712"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "Inserting an irregular word's rule one place later puts it behind only the rule added just before it, and no word matches both."
+
+[[survivor]]
+where = "src/lib.rs:841"
+change = "'1' -> '0'"
+class = "equivalent"
+why = "The pattern is one group around the whole match, so group 1 and group 0 are the same text."
+
+[[survivor]]
+where = "src/lib.rs:848"
+change = "'11' -> '10'"
+class = "equivalent"
+why = "10 ends in th through the general rule as well."
+
+[[survivor]]
+where = "src/lib.rs:848"
+change = "'13' -> '14'"
+class = "equivalent"
+why = "14 ends in th through the general rule as well."
+
+[[survivor]]
+where = "src/lib.rs:875"
+change = "'100' -> '101'"
+class = "unreachable"
+why = "lib::ordinal takes an i64 and the adapter never calls it (it computes the remainder itself for Python ints of any size); cargo test checks ordinal directly."
+
+[[survivor]]
+where = "src/lib.rs:875"
+change = "'100' -> '99'"
+class = "unreachable"
+why = "lib::ordinal takes an i64 and the adapter never calls it (it computes the remainder itself for Python ints of any size); cargo test checks ordinal directly."
+
+[[survivor]]
+where = "src/lib.rs:940"
+change = "'8' -> '9'"
+class = "equivalent"
+why = "to_digit runs only on characters already checked to be 0 to 7."
+
+[[survivor]]
+where = "src/lib.rs:952"
+change = "'8' -> '9'"
+class = "equivalent"
+why = "to_digit runs only on characters already checked to be 0 to 7."
+
+[[survivor]]
+where = "src/lib.rs:953"
+change = "'8' -> '9'"
+class = "equivalent"
+why = "to_digit runs only on characters already checked to be 0 to 7."
+
+[[survivor]]
+where = "src/lib.rs:954"
+change = "'8' -> '9'"
+class = "equivalent"
+why = "to_digit runs only on characters already checked to be 0 to 7."
+
+[[survivor]]
+where = "src/lib.rs:1221"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "In the release build p - 1 wraps for p = 0, and word_at of that index is false, as p > 0 && ... was."
+
+# Survivors in the separator matching that replaced the two generated patterns.
+
+[[survivor]]
+where = "src/lib.rs:1035"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "The run table only gains a slot past the end that is never read."
+
+[[survivor]]
+where = "src/lib.rs:1049"
+change = "'2' -> '1'"
+class = "equivalent"
+why = "A run of one means the match is the separator's own text, replaced by the separator's expansion, which equals that text unless the separator holds a backslash escape; the text being searched never holds such an escape's text. A search of 4,000 random strings and separators built from escapes, group references and non-ASCII letters, replayed on this mutant, found no answer that changes."
+
+[[survivor]]
+where = "src/lib.rs:1050"
+change = "'*' -> '/'"
+class = "equivalent"
+why = "It differs only for a non-ASCII last character repeated two or more times after the separator's head, which never occurs: the searched text is ASCII outside the separator's expansions, which are never adjacent. The same 4,000 random cases found no answer that changes."
+
+[[survivor]]
+where = "src/lib.rs:1116"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "encode_utf8 writes every byte it uses, so a pre-filled buffer changes nothing."
+
+[[survivor]]
+where = "src/lib.rs:1116"
+change = "'4' -> '5'"
+class = "equivalent"
+why = "encode_utf8 writes every byte it uses, so a larger buffer changes nothing."
+
+[[survivor]]
+where = "src/lib.rs:1122"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "encode_utf8 writes every byte it uses, so a pre-filled buffer changes nothing."
+
+[[survivor]]
+where = "src/lib.rs:1122"
+change = "'4' -> '5'"
+class = "equivalent"
+why = "encode_utf8 writes every byte it uses, so a larger buffer changes nothing."
+
+[[survivor]]
+where = "src/lib.rs:1122"
+change = "'4' -> '3'"
+class = "unreachable"
+why = "Only a character four bytes long overflows a three-byte buffer, and the characters compared here that differ from the separator's come from the ASCII transliterated text or from the separator's expansion, whose four-byte characters are the separator's own and so never differ."
+
+[[survivor]]
+where = "src/lib.rs:1135"
+change = "'0' -> '1'"
+class = "unreachable"
+why = "Both end positions match only when the text ends in one more newline than the separator holds, and parameterize never makes that: a newline in the input is replaced first, so every newline comes from one expansion of the separator."
+
+[[survivor]]
+where = "src/lib.rs:1135"
+change = "'1' -> '0'"
+class = "unreachable"
+why = "The place just before a final newline never matches in parameterize: a newline in the input is replaced first, so a final newline is the separator's own last character, and the separator can end one character earlier as well only if it is all newlines, which its expansion never supplies one more of."
+
+[[survivor]]
+where = "src/lib.rs:1138"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "With no cut yet every candidate is above 0 anyway (p > 0 is checked), so starting from 1 changes nothing."
+
+[[survivor]]
+where = "src/lib.rs:1139"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "p is 0 only when the text is exactly as long as the separator, and then the start check has already compared the same characters: if they matched, p is below the free point; if not, they fail again."
+
+[[survivor]]
+where = "src/lib.rs:120"
+change = "'true' -> 'false'"
+class = "equivalent"
+why = "A ']' right after '[' then closes an empty class, and the ']' and the rest are copied as they are, so regex reads the same characters, and it too reads a ']' first in a class as a member."
+
+[[survivor]]
+where = "src/lib.rs:255"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "Only whether the count is 0 is read: the first '$' names its newline group, every later one does not."
+
+[[survivor]]
+where = "src/lib.rs:305"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "The buffer's starting bytes are written over by encode_utf8 before they are read."
+
+[[survivor]]
+where = "src/lib.rs:305"
+change = "'4' -> '5'"
+class = "equivalent"
+why = "A larger buffer than the four bytes any character needs changes nothing."
+
+[[survivor]]
+where = "src/lib.rs:372"
+change = "'3' -> '2'"
+class = "equivalent"
+why = "chars[k + 2] is the '#', which is neither ')' nor '\\', so starting the scan on it only steps over it."
+
+[[survivor]]
+where = "src/lib.rs:381"
+change = "'3' -> '4'"
+class = "equivalent"
+why = "Every '(?<' group is refused either way: by this guard, or by regex, which has no lookbehind; a '=' or '!' after a one-letter name is no valid regex name either."
+
+[[survivor]]
+where = "src/lib.rs:381"
+change = "'3' -> '2'"
+class = "equivalent"
+why = "chars[k + 2] is '<', so the guard refuses every '(?<' group, and the ones it let through before (lookbehinds) are refused by regex, which has none."
+
+[[survivor]]
+where = "src/lib.rs:383"
+change = "'2' -> '3'"
+class = "equivalent"
+why = "chars[k + 2] is already known to be a flag letter or '-', so the loop would step over it anyway."
+
+[[survivor]]
+where = "src/lib.rs:321"
+change = "'2' -> '1'"
+class = "equivalent"
+why = "Starting one place earlier reads the '0' of the escape as the first octal digit: it adds nothing to the code, and the loop still stops at index k + 4, so code and end come out the same."

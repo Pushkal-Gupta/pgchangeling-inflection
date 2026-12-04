@@ -1,0 +1,2 @@
+{"fn":"inflection:ordinal","args":["３"],"kwargs":{},"result":"rd","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":["１"],"kwargs":{},"result":"１st","error":null,"state":null}

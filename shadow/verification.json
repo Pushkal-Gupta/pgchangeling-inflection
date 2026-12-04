@@ -1,0 +1,367 @@
+{
+  "port": "inflection",
+  "upstream": {
+    "package": "inflection",
+    "version": "0.5.1",
+    "python": "3.14.7",
+    "license": "MIT",
+    "commit": "88eefaacf7d0caaa701af7c8ab2d0ab3f17086f1 for the tests the suite tapes ran; the code is inflection 0.5.1 from PyPI",
+    "source": "https://pypi.org/project/inflection/0.5.1/"
+  },
+  "toolchain": "rustc 1.99.0 (b940084d7 2026-09-28)",
+  "harness": {
+    "repo": "https://github.com/Pushkal-Gupta/pgchangeling",
+    "commit": "95919aa51911883105b5b36cfaedf37dd817fddb plus the rename to pgchangeling 0.2.0 (not yet committed when measured)"
+  },
+  "comparison": [
+    "pgchangeling replay: strings, ints, lists and dicts exactly (dicts as maps); an int and a float, or two floats, within math.isclose (relative 1e-9, absolute 1e-12); booleans by value and type",
+    "None must be None (JSON null); nearly every result is a string, the others are falsy non-strings pluralize returns unchanged",
+    "exceptions are compared by type name only (ValueError, TypeError, IndexError, PatternError and the rest), not by message",
+    "a call that carries inflection:UNCOUNTABLES as state is answered with exactly that set; the plain suite tape carries none, so its two calls made after a test added a word to the set are expected to differ",
+    "calls whose arguments or result do not survive JSON were skipped by the recorder; none of these tapes skipped one"
+  ],
+  "tapes": [
+    {
+      "file": "shadow/edge-tape.jsonl",
+      "role": "edge",
+      "sha256": "2fa1a45a2a5ed4668b00899ef3ea4b571bc3543c991b022a143f1c1cd5c86747",
+      "calls": 8903,
+      "matched": 8903,
+      "seed": null,
+      "origin": "python shadow/gen_edge_tape.py <folder> OUT: hand-picked calls aimed at what pgchangeling mutate showed untested, with UNCOUNTABLES as state; the first 7,262 calls are the first round, and 119, 81 and 65 more came after the three later mutation runs; the last 1,376 came from release testing (pgchangeling qa) and a fuzz of UNCOUNTABLES words read as Python patterns"
+    },
+    {
+      "file": "shadow/random-tape.jsonl",
+      "role": "random",
+      "sha256": "85886c93b4bac14da1d1fae994720ce8cc47dfe845e567edda09466b9ab28ada",
+      "calls": 4000,
+      "matched": 4000,
+      "seed": 7,
+      "origin": "python shadow/gen_random_tape.py <folder> OUT, seed 7 in the script; Python 3.14.7 gives these bytes, 3.12.3 does not"
+    },
+    {
+      "file": "shadow/suite-state-tape.jsonl",
+      "role": "suite",
+      "sha256": "16ad0a5bac926c98dab7e6f7687cf024a8edcccdbf910868ae2a6d74ec676591",
+      "calls": 736,
+      "matched": 736,
+      "seed": null,
+      "origin": "inflection's test suite (test_inflection.py at commit 88eefaa, 455 tests) under pytest with the PGchangeling recorder, the 12 functions as targets and --state inflection:UNCOUNTABLES; the hash seed of that run was not kept, and a run today gives the same 736 lines with 8 in another order"
+    },
+    {
+      "file": "shadow/superseded/suite-tape.jsonl",
+      "role": "suite",
+      "sha256": "1a4aaab6fad644d73900f60116cc59ca2b25ede75defb300a9eed404dba0c28c",
+      "calls": 736,
+      "matched": 734,
+      "seed": "PYTHONHASHSEED=155930",
+      "origin": "the same suite run without --state, recorded by an earlier recorder that left out the state field; a run today with PYTHONHASHSEED=155930 gives the same bytes once the \"state\": null field is dropped"
+    }
+  ],
+  "faults": [
+    {
+      "change": "`$` no longer matches before a final newline (src/lib.rs, the pattern translator)",
+      "caught_by": [
+        "random",
+        "edge"
+      ],
+      "calls_failed": 131
+    },
+    {
+      "change": "titlecase from Rust's to_uppercase instead of the titlecase table (src/lib.rs, title_char)",
+      "caught_by": [
+        "random",
+        "edge"
+      ],
+      "calls_failed": 6
+    },
+    {
+      "change": "under (?i), a character class with i stops matching U+0130 and U+0131 (src/lib.rs, the pattern translator)",
+      "caught_by": [
+        "random",
+        "edge"
+      ],
+      "calls_failed": 33
+    },
+    {
+      "change": "int() of a string accepts __ between digits (src/bin/pgchangeling-adapter.rs, str_mod100)",
+      "caught_by": [
+        "edge"
+      ],
+      "calls_failed": 2
+    }
+  ],
+  "divergences": [
+    {
+      "what": "pluralize and tableize while UNCOUNTABLES holds a word that is not a valid regular expression, such as '(': the original answers ('dogs'), the port raises PatternError",
+      "why": "the original compares words with the set and only singularize compiles them; Uncountables::new compiles every word up front; no tape holds such a call"
+    },
+    {
+      "what": "singularize while UNCOUNTABLES holds a word that uses Python pattern syntax the regex crate lacks: lookarounds ((?=, (?!, (?<=, (?<!), atomic groups ((?>), backreferences (\\1, (?P=name)), \\N{name}, possessive repeats (a*+), the flags a and L, and octal escapes other than \\0; Python answers, the port raises PatternError. \\b and \\B use the regex crate's word characters, which differ from Python's outside letters, numbers and _ (marks, connector punctuation)",
+      "why": "the port runs uncountable words on the regex crate, which has no backtracking; a fuzz of 32,000 random pattern words (singularize on 11 words each) found 41 words that differ after the fix, all of these kinds; no tape holds such a call"
+    }
+  ],
+  "benchmark": {
+    "in_process": "100,000 pluralize calls over ten words, best of 5, three runs: Python 3.12.3 with inflection 0.5.1 451-457 ms; Rust 1.99.0 release build 38.5-40.0 ms (src/bin/bench.rs). Measured when the port was made, not again since",
+    "machine": "one arm64 machine under macOS"
+  },
+  "reproduce": "./verify.sh (cargo test, every tape replayed with pgchangeling, hashes and counts checked) or ./verify.sh --full (also records the tapes again from inflection 0.5.1 and compares them, with coverage)",
+  "mutation": {
+    "tool": "pgchangeling mutate",
+    "driven_by": "tape replay only",
+    "mutants": 315,
+    "killed": 256,
+    "survived": 37,
+    "unviable": 12,
+    "timeout": 10,
+    "score": 0.8737,
+    "by_tape": {
+      "shadow/edge-tape.jsonl": 264,
+      "shadow/random-tape.jsonl": 159,
+      "shadow/suite-state-tape.jsonl": 126,
+      "shadow/superseded/suite-tape.jsonl": 125
+    },
+    "operators": [
+      "arithmetic",
+      "boolean",
+      "integer",
+      "logical",
+      "not",
+      "relational"
+    ],
+    "survivors": [
+      {
+        "where": "src/bin/pgchangeling-adapter.rs:19",
+        "change": "'true' -> 'false'",
+        "why": "equivalent: as_f64 gives a number for every number JSON can hold, so the default is never used"
+      },
+      {
+        "where": "src/bin/pgchangeling-adapter.rs:55",
+        "change": "'>' -> '>='",
+        "why": "needs a call the recorder cannot write: only an infinite float reaches it, and JSON cannot carry one"
+      },
+      {
+        "where": "src/bin/pgchangeling-adapter.rs:80",
+        "change": "'<' -> '<='",
+        "why": "equivalent: the exponent form is used only for exponents below -4 or above 15, so the exponent is never 0"
+      },
+      {
+        "where": "src/bin/pgchangeling-adapter.rs:80",
+        "change": "'0' -> '1'",
+        "why": "equivalent: the exponent form is used only for exponents below -4 or above 15, so the exponent is never 0"
+      },
+      {
+        "where": "src/bin/pgchangeling-adapter.rs:93",
+        "change": "'<' -> '<='",
+        "why": "equivalent: 9e18 is below 2**64, so both paths give the same remainder for it"
+      },
+      {
+        "where": "src/bin/pgchangeling-adapter.rs:99",
+        "change": "'1' -> '2'",
+        "why": "equivalent: the wider mask only keeps bit 52, which the `| (1 << 52)` that follows sets anyway"
+      },
+      {
+        "where": "src/bin/pgchangeling-adapter.rs:99",
+        "change": "'52' -> '53'",
+        "why": "equivalent: the wider mask only keeps bit 52, which the `| (1 << 52)` that follows sets anyway"
+      },
+      {
+        "where": "src/bin/pgchangeling-adapter.rs:214",
+        "change": "'true' -> 'false'",
+        "why": "the adapter's answer to a request that is not a call of a ported function (not JSON, a name outside inflection:, an unknown function); no recorded call reaches it"
+      },
+      {
+        "where": "src/bin/pgchangeling-adapter.rs:218",
+        "change": "'true' -> 'false'",
+        "why": "the adapter's answer to a request that is not a call of a ported function (not JSON, a name outside inflection:, an unknown function); no recorded call reaches it"
+      },
+      {
+        "where": "src/bin/pgchangeling-adapter.rs:233",
+        "change": "'true' -> 'false'",
+        "why": "the adapter's answer to a request that is not a call of a ported function (not JSON, a name outside inflection:, an unknown function); no recorded call reaches it"
+      },
+      {
+        "where": "src/lib.rs:102",
+        "change": "'<' -> '<='",
+        "why": "equivalent: every pattern the port translates closes its classes, so a '[' is never the last character"
+      },
+      {
+        "where": "src/lib.rs:111",
+        "change": "'true' -> 'false'",
+        "why": "equivalent: Python's \\w class already holds U+0130 and U+0131"
+      },
+      {
+        "where": "src/lib.rs:199",
+        "change": "'8' -> '9'",
+        "why": "equivalent: only the starting capacity of the output string changes"
+      },
+      {
+        "where": "src/lib.rs:199",
+        "change": "'8' -> '7'",
+        "why": "equivalent: only the starting capacity of the output string changes"
+      },
+      {
+        "where": "src/lib.rs:201",
+        "change": "'false' -> 'true'",
+        "why": "equivalent: when the loop found no match in the string, the search at its end finds none either"
+      },
+      {
+        "where": "src/lib.rs:249",
+        "change": "'0' -> '1'",
+        "why": "equivalent: encode_utf8 writes every byte it uses, so a larger or pre-filled buffer changes nothing"
+      },
+      {
+        "where": "src/lib.rs:249",
+        "change": "'4' -> '5'",
+        "why": "equivalent: encode_utf8 writes every byte it uses, so a larger or pre-filled buffer changes nothing"
+      },
+      {
+        "where": "src/lib.rs:271",
+        "change": "'!=' -> '=='",
+        "why": "equivalent: titleize lowercases the text first (underscore), so the only character whose lowering here depends on context is the capital sigma, which takes the other branch"
+      },
+      {
+        "where": "src/lib.rs:429",
+        "change": "'0' -> '1'",
+        "why": "equivalent: inserting an irregular word's rule one place later puts it behind only the rule added just before it, and no word matches both"
+      },
+      {
+        "where": "src/lib.rs:430",
+        "change": "'0' -> '1'",
+        "why": "equivalent: inserting an irregular word's rule one place later puts it behind only the rule added just before it, and no word matches both"
+      },
+      {
+        "where": "src/lib.rs:431",
+        "change": "'0' -> '1'",
+        "why": "equivalent: inserting an irregular word's rule one place later puts it behind only the rule added just before it, and no word matches both"
+      },
+      {
+        "where": "src/lib.rs:433",
+        "change": "'0' -> '1'",
+        "why": "equivalent: inserting an irregular word's rule one place later puts it behind only the rule added just before it, and no word matches both"
+      },
+      {
+        "where": "src/lib.rs:435",
+        "change": "'0' -> '1'",
+        "why": "equivalent: inserting an irregular word's rule one place later puts it behind only the rule added just before it, and no word matches both"
+      },
+      {
+        "where": "src/lib.rs:437",
+        "change": "'0' -> '1'",
+        "why": "equivalent: inserting an irregular word's rule one place later puts it behind only the rule added just before it, and no word matches both"
+      },
+      {
+        "where": "src/lib.rs:439",
+        "change": "'0' -> '1'",
+        "why": "equivalent: inserting an irregular word's rule one place later puts it behind only the rule added just before it, and no word matches both"
+      },
+      {
+        "where": "src/lib.rs:441",
+        "change": "'0' -> '1'",
+        "why": "equivalent: inserting an irregular word's rule one place later puts it behind only the rule added just before it, and no word matches both"
+      },
+      {
+        "where": "src/lib.rs:443",
+        "change": "'0' -> '1'",
+        "why": "equivalent: inserting an irregular word's rule one place later puts it behind only the rule added just before it, and no word matches both"
+      },
+      {
+        "where": "src/lib.rs:561",
+        "change": "'1' -> '0'",
+        "why": "equivalent: the pattern is one group around the whole match, so group 1 and group 0 are the same text"
+      },
+      {
+        "where": "src/lib.rs:567",
+        "change": "'11' -> '10'",
+        "why": "equivalent: 10 and 14 end in th through the general rule as well"
+      },
+      {
+        "where": "src/lib.rs:567",
+        "change": "'13' -> '14'",
+        "why": "equivalent: 10 and 14 end in th through the general rule as well"
+      },
+      {
+        "where": "src/lib.rs:581",
+        "change": "'100' -> '101'",
+        "why": "not reachable by a replay: lib::ordinal takes an i64, while the adapter computes the remainder itself for Python ints of any size; cargo test checks ordinal (tests/inflection.rs)"
+      },
+      {
+        "where": "src/lib.rs:581",
+        "change": "'100' -> '99'",
+        "why": "not reachable by a replay: lib::ordinal takes an i64, while the adapter computes the remainder itself for Python ints of any size; cargo test checks ordinal (tests/inflection.rs)"
+      },
+      {
+        "where": "src/lib.rs:643",
+        "change": "'8' -> '9'",
+        "why": "equivalent: to_digit runs only on characters already checked to be 0 to 7"
+      },
+      {
+        "where": "src/lib.rs:655",
+        "change": "'8' -> '9'",
+        "why": "equivalent: to_digit runs only on characters already checked to be 0 to 7"
+      },
+      {
+        "where": "src/lib.rs:656",
+        "change": "'8' -> '9'",
+        "why": "equivalent: to_digit runs only on characters already checked to be 0 to 7"
+      },
+      {
+        "where": "src/lib.rs:657",
+        "change": "'8' -> '9'",
+        "why": "equivalent: to_digit runs only on characters already checked to be 0 to 7"
+      },
+      {
+        "where": "src/lib.rs:788",
+        "change": "'>' -> '>='",
+        "why": "equivalent in the release build: p - 1 wraps for p = 0, and word_at of that index is false, as p > 0 && ... was"
+      }
+    ]
+  },
+  "coverage": {
+    "tool": "coverage.py 7.18.0 --branch",
+    "scope": [
+      "inflection"
+    ],
+    "lines": [
+      80,
+      81
+    ],
+    "branches": [
+      21,
+      22
+    ],
+    "by_tape": {
+      "edge": {
+        "lines": [
+          80,
+          81
+        ],
+        "branches": [
+          21,
+          22
+        ]
+      },
+      "random": {
+        "lines": [
+          80,
+          81
+        ],
+        "branches": [
+          21,
+          22
+        ]
+      },
+      "suite": {
+        "lines": [
+          80,
+          81
+        ],
+        "branches": [
+          21,
+          22
+        ]
+      }
+    }
+  },
+  "verified": "2026-12-03"
+}

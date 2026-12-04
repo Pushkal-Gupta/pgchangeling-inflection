@@ -1,0 +1,218 @@
+{
+  "functions": [
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L165 -> L166 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L165 -> L168 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 1020,
+      "complexity": 2,
+      "target": "inflection:camelize",
+      "unmapped_calls": 128
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L180 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 646,
+      "complexity": 1,
+      "target": "inflection:dasherize",
+      "unmapped_calls": 31
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L197 -> L198 -> L199 -> L200 -> L201 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 1247,
+      "complexity": 1,
+      "target": "inflection:humanize",
+      "unmapped_calls": 30
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L225 -> L226 -> L229 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L225 -> L226 -> L227 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 3194,
+      "complexity": 2,
+      "target": "inflection:ordinal",
+      "unmapped_calls": 303
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L257 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 1581,
+      "complexity": 1,
+      "target": "inflection:ordinalize",
+      "unmapped_calls": 149
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L271 -> L273 -> L274 -> L275 -> L277 -> L279 -> L281 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L271 -> L273 -> L274 -> L281 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 1743,
+      "complexity": 2,
+      "target": "inflection:parameterize",
+      "unmapped_calls": 462
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L300 -> L303 -> L304 -> L305 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L300 -> L301 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L300 -> L303 -> L304 -> L305 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L300 -> L303 -> L306 -> exit",
+          "taken": false
+        }
+      ],
+      "calls": 4751,
+      "complexity": 4,
+      "target": "inflection:pluralize",
+      "unmapped_calls": 20
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L327 -> L331 -> L334 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L327 -> L328 -> L329 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L327 -> L331 -> L332 -> L333 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L327 -> L331 -> L332 -> L333 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P5",
+          "path": "entry -> L327 -> L328 -> L329 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 3355,
+      "complexity": 5,
+      "target": "inflection:singularize",
+      "unmapped_calls": 67
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L351 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 1728,
+      "complexity": 1,
+      "target": "inflection:tableize",
+      "unmapped_calls": 22
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L372 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 653,
+      "complexity": 1,
+      "target": "inflection:titleize",
+      "unmapped_calls": 36
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L393 -> L394 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 2362,
+      "complexity": 1,
+      "target": "inflection:transliterate",
+      "unmapped_calls": 41
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L413 -> L414 -> L415 -> L416 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 3080,
+      "complexity": 1,
+      "target": "inflection:underscore",
+      "unmapped_calls": 82
+    }
+  ],
+  "unreached": [
+    {
+      "id": "inflection:pluralize#P4",
+      "path": "entry -> L300 -> L303 -> L306 -> exit",
+      "reason": "Infeasible: the path reaches line 306, which needs the loop over PLURALS to end without a match, and the last rule r'$' matches every string.",
+      "target": "inflection:pluralize"
+    }
+  ]
+}

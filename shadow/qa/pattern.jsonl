@@ -1,0 +1,502 @@
+{"fn":"inflection:camelize","args":["İ"],"kwargs":{},"result":"İ","error":null,"state":null}
+{"fn":"inflection:camelize","args":["ı"],"kwargs":{},"result":"I","error":null,"state":null}
+{"fn":"inflection:camelize","args":["i"],"kwargs":{},"result":"I","error":null,"state":null}
+{"fn":"inflection:camelize","args":["I"],"kwargs":{},"result":"I","error":null,"state":null}
+{"fn":"inflection:camelize","args":["ß"],"kwargs":{},"result":"SS","error":null,"state":null}
+{"fn":"inflection:camelize","args":["STRASSE"],"kwargs":{},"result":"STRASSE","error":null,"state":null}
+{"fn":"inflection:camelize","args":["ǅ"],"kwargs":{},"result":"Ǆ","error":null,"state":null}
+{"fn":"inflection:camelize","args":["1,5"],"kwargs":{},"result":"1,5","error":null,"state":null}
+{"fn":"inflection:camelize","args":["1.000,5"],"kwargs":{},"result":"1.000,5","error":null,"state":null}
+{"fn":"inflection:camelize","args":["ΟΔΟΣ"],"kwargs":{},"result":"ΟΔΟΣ","error":null,"state":null}
+{"fn":"inflection:camelize","args":["ẞ"],"kwargs":{},"result":"ẞ","error":null,"state":null}
+{"fn":"inflection:camelize","args":["Ångström"],"kwargs":{},"result":"Ångström","error":null,"state":null}
+{"fn":"inflection:camelize","args":["a\n"],"kwargs":{},"result":"A\n","error":null,"state":null}
+{"fn":"inflection:camelize","args":["line1\nline2"],"kwargs":{},"result":"Line1\nline2","error":null,"state":null}
+{"fn":"inflection:camelize","args":["$"],"kwargs":{},"result":"$","error":null,"state":null}
+{"fn":"inflection:camelize","args":["^"],"kwargs":{},"result":"^","error":null,"state":null}
+{"fn":"inflection:camelize","args":[".*"],"kwargs":{},"result":".*","error":null,"state":null}
+{"fn":"inflection:camelize","args":["a.b"],"kwargs":{},"result":"A.b","error":null,"state":null}
+{"fn":"inflection:camelize","args":["١٢"],"kwargs":{},"result":"١٢","error":null,"state":null}
+{"fn":"inflection:camelize","args":[" x "],"kwargs":{},"result":" x ","error":null,"state":null}
+{"fn":"inflection:camelize","args":["\t\u000b\f"],"kwargs":{},"result":"\t\u000b\f","error":null,"state":null}
+{"fn":"inflection:camelize","args":["wordé"],"kwargs":{},"result":"Wordé","error":null,"state":null}
+{"fn":"inflection:camelize","args":["a\r\nb"],"kwargs":{},"result":"A\r\nb","error":null,"state":null}
+{"fn":"inflection:camelize","args":["x y"],"kwargs":{},"result":"X y","error":null,"state":null}
+{"fn":"inflection:camelize","args":["ab"],"kwargs":{},"result":"Ab","error":null,"state":null}
+{"fn":"inflection:camelize","args":["(a|b)"],"kwargs":{},"result":"(a|b)","error":null,"state":null}
+{"fn":"inflection:camelize","args":["é"],"kwargs":{},"result":"É","error":null,"state":null}
+{"fn":"inflection:camelize","args":["é"],"kwargs":{},"result":"É","error":null,"state":null}
+{"fn":"inflection:camelize","args":["İstanbul"],"kwargs":{},"result":"İstanbul","error":null,"state":null}
+{"fn":"inflection:camelize","args":["straße"],"kwargs":{},"result":"Straße","error":null,"state":null}
+{"fn":"inflection:camelize","args":["𝄞"],"kwargs":{},"result":"𝄞","error":null,"state":null}
+{"fn":"inflection:camelize","args":["a​b"],"kwargs":{},"result":"A​b","error":null,"state":null}
+{"fn":"inflection:camelize","args":["x y"],"kwargs":{},"result":"X y","error":null,"state":null}
+{"fn":"inflection:camelize","args":["﻿bom"],"kwargs":{},"result":"﻿bom","error":null,"state":null}
+{"fn":"inflection:camelize","args":["٠١٢"],"kwargs":{},"result":"٠١٢","error":null,"state":null}
+{"fn":"inflection:camelize","args":["שלום abc"],"kwargs":{},"result":"שלום abc","error":null,"state":null}
+{"fn":"inflection:camelize","args":["Ä"],"kwargs":{},"result":"Ä","error":null,"state":null}
+{"fn":"inflection:camelize","args":["ＡＢ"],"kwargs":{},"result":"ＡＢ","error":null,"state":null}
+{"fn":"inflection:camelize","args":["ǅungla"],"kwargs":{},"result":"Ǆungla","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["İ"],"kwargs":{},"result":"İ","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["ı"],"kwargs":{},"result":"ı","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["i"],"kwargs":{},"result":"i","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["I"],"kwargs":{},"result":"I","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["ß"],"kwargs":{},"result":"ß","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["STRASSE"],"kwargs":{},"result":"STRASSE","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["ǅ"],"kwargs":{},"result":"ǅ","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["1,5"],"kwargs":{},"result":"1,5","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["1.000,5"],"kwargs":{},"result":"1.000,5","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["ΟΔΟΣ"],"kwargs":{},"result":"ΟΔΟΣ","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["ẞ"],"kwargs":{},"result":"ẞ","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["Ångström"],"kwargs":{},"result":"Ångström","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["a\n"],"kwargs":{},"result":"a\n","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["line1\nline2"],"kwargs":{},"result":"line1\nline2","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["$"],"kwargs":{},"result":"$","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["^"],"kwargs":{},"result":"^","error":null,"state":null}
+{"fn":"inflection:dasherize","args":[".*"],"kwargs":{},"result":".*","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["a.b"],"kwargs":{},"result":"a.b","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["١٢"],"kwargs":{},"result":"١٢","error":null,"state":null}
+{"fn":"inflection:dasherize","args":[" x "],"kwargs":{},"result":" x ","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["\t\u000b\f"],"kwargs":{},"result":"\t\u000b\f","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["wordé"],"kwargs":{},"result":"wordé","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["a\r\nb"],"kwargs":{},"result":"a\r\nb","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["x y"],"kwargs":{},"result":"x y","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["ab"],"kwargs":{},"result":"ab","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["(a|b)"],"kwargs":{},"result":"(a|b)","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["é"],"kwargs":{},"result":"é","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["é"],"kwargs":{},"result":"é","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["İstanbul"],"kwargs":{},"result":"İstanbul","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["straße"],"kwargs":{},"result":"straße","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["𝄞"],"kwargs":{},"result":"𝄞","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["a​b"],"kwargs":{},"result":"a​b","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["x y"],"kwargs":{},"result":"x y","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["﻿bom"],"kwargs":{},"result":"﻿bom","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["٠١٢"],"kwargs":{},"result":"٠١٢","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["שלום abc"],"kwargs":{},"result":"שלום abc","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["Ä"],"kwargs":{},"result":"Ä","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["ＡＢ"],"kwargs":{},"result":"ＡＢ","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["ǅungla"],"kwargs":{},"result":"ǅungla","error":null,"state":null}
+{"fn":"inflection:humanize","args":["İ"],"kwargs":{},"result":"İ","error":null,"state":null}
+{"fn":"inflection:humanize","args":["ı"],"kwargs":{},"result":"I","error":null,"state":null}
+{"fn":"inflection:humanize","args":["i"],"kwargs":{},"result":"I","error":null,"state":null}
+{"fn":"inflection:humanize","args":["I"],"kwargs":{},"result":"I","error":null,"state":null}
+{"fn":"inflection:humanize","args":["ß"],"kwargs":{},"result":"SS","error":null,"state":null}
+{"fn":"inflection:humanize","args":["STRASSE"],"kwargs":{},"result":"Strasse","error":null,"state":null}
+{"fn":"inflection:humanize","args":["ǅ"],"kwargs":{},"result":"Ǆ","error":null,"state":null}
+{"fn":"inflection:humanize","args":["1,5"],"kwargs":{},"result":"1,5","error":null,"state":null}
+{"fn":"inflection:humanize","args":["1.000,5"],"kwargs":{},"result":"1.000,5","error":null,"state":null}
+{"fn":"inflection:humanize","args":["ΟΔΟΣ"],"kwargs":{},"result":"ΟΔΟΣ","error":null,"state":null}
+{"fn":"inflection:humanize","args":["ẞ"],"kwargs":{},"result":"ẞ","error":null,"state":null}
+{"fn":"inflection:humanize","args":["Ångström"],"kwargs":{},"result":"Ångström","error":null,"state":null}
+{"fn":"inflection:humanize","args":["a\n"],"kwargs":{},"result":"A\n","error":null,"state":null}
+{"fn":"inflection:humanize","args":["line1\nline2"],"kwargs":{},"result":"Line1\nline2","error":null,"state":null}
+{"fn":"inflection:humanize","args":["$"],"kwargs":{},"result":"$","error":null,"state":null}
+{"fn":"inflection:humanize","args":["^"],"kwargs":{},"result":"^","error":null,"state":null}
+{"fn":"inflection:humanize","args":[".*"],"kwargs":{},"result":".*","error":null,"state":null}
+{"fn":"inflection:humanize","args":["a.b"],"kwargs":{},"result":"A.b","error":null,"state":null}
+{"fn":"inflection:humanize","args":["١٢"],"kwargs":{},"result":"١٢","error":null,"state":null}
+{"fn":"inflection:humanize","args":[" x "],"kwargs":{},"result":" x ","error":null,"state":null}
+{"fn":"inflection:humanize","args":["\t\u000b\f"],"kwargs":{},"result":"\t\u000b\f","error":null,"state":null}
+{"fn":"inflection:humanize","args":["wordé"],"kwargs":{},"result":"Wordé","error":null,"state":null}
+{"fn":"inflection:humanize","args":["a\r\nb"],"kwargs":{},"result":"A\r\nb","error":null,"state":null}
+{"fn":"inflection:humanize","args":["x y"],"kwargs":{},"result":"X y","error":null,"state":null}
+{"fn":"inflection:humanize","args":["ab"],"kwargs":{},"result":"Ab","error":null,"state":null}
+{"fn":"inflection:humanize","args":["(a|b)"],"kwargs":{},"result":"(a|b)","error":null,"state":null}
+{"fn":"inflection:humanize","args":["é"],"kwargs":{},"result":"É","error":null,"state":null}
+{"fn":"inflection:humanize","args":["é"],"kwargs":{},"result":"É","error":null,"state":null}
+{"fn":"inflection:humanize","args":["İstanbul"],"kwargs":{},"result":"İstanbul","error":null,"state":null}
+{"fn":"inflection:humanize","args":["straße"],"kwargs":{},"result":"Straße","error":null,"state":null}
+{"fn":"inflection:humanize","args":["𝄞"],"kwargs":{},"result":"𝄞","error":null,"state":null}
+{"fn":"inflection:humanize","args":["a​b"],"kwargs":{},"result":"A​b","error":null,"state":null}
+{"fn":"inflection:humanize","args":["x y"],"kwargs":{},"result":"X y","error":null,"state":null}
+{"fn":"inflection:humanize","args":["﻿bom"],"kwargs":{},"result":"﻿bom","error":null,"state":null}
+{"fn":"inflection:humanize","args":["٠١٢"],"kwargs":{},"result":"٠١٢","error":null,"state":null}
+{"fn":"inflection:humanize","args":["שלום abc"],"kwargs":{},"result":"שלום abc","error":null,"state":null}
+{"fn":"inflection:humanize","args":["Ä"],"kwargs":{},"result":"Ä","error":null,"state":null}
+{"fn":"inflection:humanize","args":["ＡＢ"],"kwargs":{},"result":"ＡＢ","error":null,"state":null}
+{"fn":"inflection:humanize","args":["ǅungla"],"kwargs":{},"result":"Ǆungla","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[9007199254740992],"kwargs":{},"result":"nd","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[9007199254740993],"kwargs":{},"result":"rd","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[-9007199254740993],"kwargs":{},"result":"rd","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[9223372036854775807],"kwargs":{},"result":"th","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[9223372036854775808],"kwargs":{},"result":"th","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[-9223372036854775808],"kwargs":{},"result":"th","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[-9223372036854775809],"kwargs":{},"result":"th","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[18446744073709551616],"kwargs":{},"result":"th","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[1000000000000000000000000000000],"kwargs":{},"result":"th","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[9007199254740992],"kwargs":{},"result":"9007199254740992nd","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[9007199254740993],"kwargs":{},"result":"9007199254740993rd","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[-9007199254740993],"kwargs":{},"result":"-9007199254740993rd","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[9223372036854775807],"kwargs":{},"result":"9223372036854775807th","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[9223372036854775808],"kwargs":{},"result":"9223372036854775808th","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[-9223372036854775808],"kwargs":{},"result":"-9223372036854775808th","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[-9223372036854775809],"kwargs":{},"result":"-9223372036854775809th","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[18446744073709551616],"kwargs":{},"result":"18446744073709551616th","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[1000000000000000000000000000000],"kwargs":{},"result":"1000000000000000000000000000000th","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["İ"],"kwargs":{},"result":"i","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["ı"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["i"],"kwargs":{},"result":"i","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["I"],"kwargs":{},"result":"i","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["ß"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["STRASSE"],"kwargs":{},"result":"strasse","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["ǅ"],"kwargs":{},"result":"dz","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["1,5"],"kwargs":{},"result":"1-5","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["1.000,5"],"kwargs":{},"result":"1-000-5","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["ΟΔΟΣ"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["ẞ"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Ångström"],"kwargs":{},"result":"angstrom","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","İ"],"kwargs":{},"result":"donaldi̇ei̇knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","ı"],"kwargs":{},"result":"donaldıeıknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","i"],"kwargs":{},"result":"donaldieiknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","I"],"kwargs":{},"result":"donaldieiknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","ß"],"kwargs":{},"result":"donaldßeßknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","STRASSE"],"kwargs":{},"result":"donaldstrassestrasseknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","ǅ"],"kwargs":{},"result":"donaldǆeǆknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","1,5"],"kwargs":{},"result":"donald1,5e1,5knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","1.000,5"],"kwargs":{},"result":"donald1.000,5e1.000,5knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","ΟΔΟΣ"],"kwargs":{},"result":"donaldοδοσeοδοσknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","ẞ"],"kwargs":{},"result":"donaldßeßknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","Ångström"],"kwargs":{},"result":"donaldångströmeångströmknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["a\n"],"kwargs":{},"result":"a","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["line1\nline2"],"kwargs":{},"result":"line1-line2","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["$"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["^"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:parameterize","args":[".*"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["a.b"],"kwargs":{},"result":"a-b","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["١٢"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:parameterize","args":[" x "],"kwargs":{},"result":"x","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["\t\u000b\f"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["wordé"],"kwargs":{},"result":"worde","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["a\r\nb"],"kwargs":{},"result":"a-b","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["x y"],"kwargs":{},"result":"xy","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["ab"],"kwargs":{},"result":"ab","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["(a|b)"],"kwargs":{},"result":"a-b","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","a\n"],"kwargs":{},"result":"donalda\nea\nknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","line1\nline2"],"kwargs":{},"result":"donaldline1\nline2eline1\nline2knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","$"],"kwargs":{},"result":"donald$e$knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","^"],"kwargs":{},"result":"donald^e^knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth",".*"],"kwargs":{},"result":"donald.*e.*knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","a.b"],"kwargs":{},"result":"donalda.bea.bknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","١٢"],"kwargs":{},"result":"donald١٢e١٢knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth"," x "],"kwargs":{},"result":"donald x e x knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","\t\u000b\f"],"kwargs":{},"result":"donald\t\u000b\fe\t\u000b\fknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","wordé"],"kwargs":{},"result":"donaldwordéewordéknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","a\r\nb"],"kwargs":{},"result":"donalda\r\nbea\r\nbknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","x y"],"kwargs":{},"result":"donaldx yex yknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","ab"],"kwargs":{},"result":"donaldabeabknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","(a|b)"],"kwargs":{},"result":"donald(a|b)e(a|b)knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["é"],"kwargs":{},"result":"e","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["é"],"kwargs":{},"result":"e","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["İstanbul"],"kwargs":{},"result":"istanbul","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["straße"],"kwargs":{},"result":"strae","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["𝄞"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["a​b"],"kwargs":{},"result":"ab","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["x y"],"kwargs":{},"result":"xy","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["﻿bom"],"kwargs":{},"result":"bom","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["٠١٢"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["שלום abc"],"kwargs":{},"result":"abc","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Ä"],"kwargs":{},"result":"a","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["ＡＢ"],"kwargs":{},"result":"ab","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["ǅungla"],"kwargs":{},"result":"dzungla","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","é"],"kwargs":{},"result":"donaldéeéknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","é"],"kwargs":{},"result":"donaldéeéknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","İstanbul"],"kwargs":{},"result":"donaldi̇stanbulei̇stanbulknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","straße"],"kwargs":{},"result":"donaldstraßeestraßeknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","𝄞"],"kwargs":{},"result":"donald𝄞e𝄞knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","a​b"],"kwargs":{},"result":"donalda​bea​bknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","x y"],"kwargs":{},"result":"donaldx yex yknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","﻿bom"],"kwargs":{},"result":"donald﻿bome﻿bomknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","٠١٢"],"kwargs":{},"result":"donald٠١٢e٠١٢knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","שלום abc"],"kwargs":{},"result":"donaldשלום abceשלום abcknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","Ä"],"kwargs":{},"result":"donaldäeäknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","ＡＢ"],"kwargs":{},"result":"donaldａｂeａｂknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","ǅungla"],"kwargs":{},"result":"donaldǆunglaeǆunglaknuth","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["İ"],"kwargs":{},"result":"İs","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["ı"],"kwargs":{},"result":"ıs","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["i"],"kwargs":{},"result":"is","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["I"],"kwargs":{},"result":"Is","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["ß"],"kwargs":{},"result":"ßs","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["STRASSE"],"kwargs":{},"result":"STRASSEs","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["ǅ"],"kwargs":{},"result":"ǅs","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["1,5"],"kwargs":{},"result":"1,5s","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["1.000,5"],"kwargs":{},"result":"1.000,5s","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["ΟΔΟΣ"],"kwargs":{},"result":"ΟΔΟΣs","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["ẞ"],"kwargs":{},"result":"ẞs","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["Ångström"],"kwargs":{},"result":"Ångströms","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["a\n"],"kwargs":{},"result":"as\ns","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["line1\nline2"],"kwargs":{},"result":"line1\nline2s","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["$"],"kwargs":{},"result":"$s","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["^"],"kwargs":{},"result":"^s","error":null,"state":null}
+{"fn":"inflection:pluralize","args":[".*"],"kwargs":{},"result":".*s","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["a.b"],"kwargs":{},"result":"a.bs","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["١٢"],"kwargs":{},"result":"١٢s","error":null,"state":null}
+{"fn":"inflection:pluralize","args":[" x "],"kwargs":{},"result":" x s","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["\t\u000b\f"],"kwargs":{},"result":"\t\u000b\fs","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["wordé"],"kwargs":{},"result":"wordés","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["a\r\nb"],"kwargs":{},"result":"a\r\nbs","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["x y"],"kwargs":{},"result":"x ies","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["ab"],"kwargs":{},"result":"abs","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["(a|b)"],"kwargs":{},"result":"(a|b)s","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["é"],"kwargs":{},"result":"és","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["é"],"kwargs":{},"result":"és","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["İstanbul"],"kwargs":{},"result":"İstanbuls","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["straße"],"kwargs":{},"result":"straßes","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["𝄞"],"kwargs":{},"result":"𝄞s","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["a​b"],"kwargs":{},"result":"a​bs","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["x y"],"kwargs":{},"result":"x ies","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["﻿bom"],"kwargs":{},"result":"﻿boms","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["٠١٢"],"kwargs":{},"result":"٠١٢s","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["שלום abc"],"kwargs":{},"result":"שלום abcs","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["Ä"],"kwargs":{},"result":"Äs","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["ＡＢ"],"kwargs":{},"result":"ＡＢs","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["ǅungla"],"kwargs":{},"result":"ǅunglas","error":null,"state":null}
+{"fn":"inflection:singularize","args":["İ"],"kwargs":{},"result":"İ","error":null,"state":null}
+{"fn":"inflection:singularize","args":["ı"],"kwargs":{},"result":"ı","error":null,"state":null}
+{"fn":"inflection:singularize","args":["i"],"kwargs":{},"result":"i","error":null,"state":null}
+{"fn":"inflection:singularize","args":["I"],"kwargs":{},"result":"I","error":null,"state":null}
+{"fn":"inflection:singularize","args":["ß"],"kwargs":{},"result":"ß","error":null,"state":null}
+{"fn":"inflection:singularize","args":["STRASSE"],"kwargs":{},"result":"STRASSE","error":null,"state":null}
+{"fn":"inflection:singularize","args":["ǅ"],"kwargs":{},"result":"ǅ","error":null,"state":null}
+{"fn":"inflection:singularize","args":["1,5"],"kwargs":{},"result":"1,5","error":null,"state":null}
+{"fn":"inflection:singularize","args":["1.000,5"],"kwargs":{},"result":"1.000,5","error":null,"state":null}
+{"fn":"inflection:singularize","args":["ΟΔΟΣ"],"kwargs":{},"result":"ΟΔΟΣ","error":null,"state":null}
+{"fn":"inflection:singularize","args":["ẞ"],"kwargs":{},"result":"ẞ","error":null,"state":null}
+{"fn":"inflection:singularize","args":["Ångström"],"kwargs":{},"result":"Ångström","error":null,"state":null}
+{"fn":"inflection:singularize","args":["a\n"],"kwargs":{},"result":"a\n","error":null,"state":null}
+{"fn":"inflection:singularize","args":["line1\nline2"],"kwargs":{},"result":"line1\nline2","error":null,"state":null}
+{"fn":"inflection:singularize","args":["$"],"kwargs":{},"result":"$","error":null,"state":null}
+{"fn":"inflection:singularize","args":["^"],"kwargs":{},"result":"^","error":null,"state":null}
+{"fn":"inflection:singularize","args":[".*"],"kwargs":{},"result":".*","error":null,"state":null}
+{"fn":"inflection:singularize","args":["a.b"],"kwargs":{},"result":"a.b","error":null,"state":null}
+{"fn":"inflection:singularize","args":["١٢"],"kwargs":{},"result":"١٢","error":null,"state":null}
+{"fn":"inflection:singularize","args":[" x "],"kwargs":{},"result":" x ","error":null,"state":null}
+{"fn":"inflection:singularize","args":["\t\u000b\f"],"kwargs":{},"result":"\t\u000b\f","error":null,"state":null}
+{"fn":"inflection:singularize","args":["wordé"],"kwargs":{},"result":"wordé","error":null,"state":null}
+{"fn":"inflection:singularize","args":["a\r\nb"],"kwargs":{},"result":"a\r\nb","error":null,"state":null}
+{"fn":"inflection:singularize","args":["x y"],"kwargs":{},"result":"x y","error":null,"state":null}
+{"fn":"inflection:singularize","args":["ab"],"kwargs":{},"result":"ab","error":null,"state":null}
+{"fn":"inflection:singularize","args":["(a|b)"],"kwargs":{},"result":"(a|b)","error":null,"state":null}
+{"fn":"inflection:singularize","args":["é"],"kwargs":{},"result":"é","error":null,"state":null}
+{"fn":"inflection:singularize","args":["é"],"kwargs":{},"result":"é","error":null,"state":null}
+{"fn":"inflection:singularize","args":["İstanbul"],"kwargs":{},"result":"İstanbul","error":null,"state":null}
+{"fn":"inflection:singularize","args":["straße"],"kwargs":{},"result":"straße","error":null,"state":null}
+{"fn":"inflection:singularize","args":["𝄞"],"kwargs":{},"result":"𝄞","error":null,"state":null}
+{"fn":"inflection:singularize","args":["a​b"],"kwargs":{},"result":"a​b","error":null,"state":null}
+{"fn":"inflection:singularize","args":["x y"],"kwargs":{},"result":"x y","error":null,"state":null}
+{"fn":"inflection:singularize","args":["﻿bom"],"kwargs":{},"result":"﻿bom","error":null,"state":null}
+{"fn":"inflection:singularize","args":["٠١٢"],"kwargs":{},"result":"٠١٢","error":null,"state":null}
+{"fn":"inflection:singularize","args":["שלום abc"],"kwargs":{},"result":"שלום abc","error":null,"state":null}
+{"fn":"inflection:singularize","args":["Ä"],"kwargs":{},"result":"Ä","error":null,"state":null}
+{"fn":"inflection:singularize","args":["ＡＢ"],"kwargs":{},"result":"ＡＢ","error":null,"state":null}
+{"fn":"inflection:singularize","args":["ǅungla"],"kwargs":{},"result":"ǅungla","error":null,"state":null}
+{"fn":"inflection:tableize","args":["İ"],"kwargs":{},"result":"i̇s","error":null,"state":null}
+{"fn":"inflection:tableize","args":["ı"],"kwargs":{},"result":"ıs","error":null,"state":null}
+{"fn":"inflection:tableize","args":["i"],"kwargs":{},"result":"is","error":null,"state":null}
+{"fn":"inflection:tableize","args":["I"],"kwargs":{},"result":"is","error":null,"state":null}
+{"fn":"inflection:tableize","args":["ß"],"kwargs":{},"result":"ßs","error":null,"state":null}
+{"fn":"inflection:tableize","args":["STRASSE"],"kwargs":{},"result":"strasses","error":null,"state":null}
+{"fn":"inflection:tableize","args":["ǅ"],"kwargs":{},"result":"ǆs","error":null,"state":null}
+{"fn":"inflection:tableize","args":["1,5"],"kwargs":{},"result":"1,5s","error":null,"state":null}
+{"fn":"inflection:tableize","args":["1.000,5"],"kwargs":{},"result":"1.000,5s","error":null,"state":null}
+{"fn":"inflection:tableize","args":["ΟΔΟΣ"],"kwargs":{},"result":"οδοςs","error":null,"state":null}
+{"fn":"inflection:tableize","args":["ẞ"],"kwargs":{},"result":"ßs","error":null,"state":null}
+{"fn":"inflection:tableize","args":["Ångström"],"kwargs":{},"result":"ångströms","error":null,"state":null}
+{"fn":"inflection:tableize","args":["a\n"],"kwargs":{},"result":"as\ns","error":null,"state":null}
+{"fn":"inflection:tableize","args":["line1\nline2"],"kwargs":{},"result":"line1\nline2s","error":null,"state":null}
+{"fn":"inflection:tableize","args":["$"],"kwargs":{},"result":"$s","error":null,"state":null}
+{"fn":"inflection:tableize","args":["^"],"kwargs":{},"result":"^s","error":null,"state":null}
+{"fn":"inflection:tableize","args":[".*"],"kwargs":{},"result":".*s","error":null,"state":null}
+{"fn":"inflection:tableize","args":["a.b"],"kwargs":{},"result":"a.bs","error":null,"state":null}
+{"fn":"inflection:tableize","args":["١٢"],"kwargs":{},"result":"١٢s","error":null,"state":null}
+{"fn":"inflection:tableize","args":[" x "],"kwargs":{},"result":" x s","error":null,"state":null}
+{"fn":"inflection:tableize","args":["\t\u000b\f"],"kwargs":{},"result":"\t\u000b\fs","error":null,"state":null}
+{"fn":"inflection:tableize","args":["wordé"],"kwargs":{},"result":"wordés","error":null,"state":null}
+{"fn":"inflection:tableize","args":["a\r\nb"],"kwargs":{},"result":"a\r\nbs","error":null,"state":null}
+{"fn":"inflection:tableize","args":["x y"],"kwargs":{},"result":"x ies","error":null,"state":null}
+{"fn":"inflection:tableize","args":["ab"],"kwargs":{},"result":"abs","error":null,"state":null}
+{"fn":"inflection:tableize","args":["(a|b)"],"kwargs":{},"result":"(a|b)s","error":null,"state":null}
+{"fn":"inflection:tableize","args":["é"],"kwargs":{},"result":"és","error":null,"state":null}
+{"fn":"inflection:tableize","args":["é"],"kwargs":{},"result":"és","error":null,"state":null}
+{"fn":"inflection:tableize","args":["İstanbul"],"kwargs":{},"result":"i̇stanbuls","error":null,"state":null}
+{"fn":"inflection:tableize","args":["straße"],"kwargs":{},"result":"straßes","error":null,"state":null}
+{"fn":"inflection:tableize","args":["𝄞"],"kwargs":{},"result":"𝄞s","error":null,"state":null}
+{"fn":"inflection:tableize","args":["a​b"],"kwargs":{},"result":"a​bs","error":null,"state":null}
+{"fn":"inflection:tableize","args":["x y"],"kwargs":{},"result":"x ies","error":null,"state":null}
+{"fn":"inflection:tableize","args":["﻿bom"],"kwargs":{},"result":"﻿boms","error":null,"state":null}
+{"fn":"inflection:tableize","args":["٠١٢"],"kwargs":{},"result":"٠١٢s","error":null,"state":null}
+{"fn":"inflection:tableize","args":["שלום abc"],"kwargs":{},"result":"שלום abcs","error":null,"state":null}
+{"fn":"inflection:tableize","args":["Ä"],"kwargs":{},"result":"äs","error":null,"state":null}
+{"fn":"inflection:tableize","args":["ＡＢ"],"kwargs":{},"result":"ａｂs","error":null,"state":null}
+{"fn":"inflection:tableize","args":["ǅungla"],"kwargs":{},"result":"ǆunglas","error":null,"state":null}
+{"fn":"inflection:titleize","args":["İ"],"kwargs":{},"result":"İ","error":null,"state":null}
+{"fn":"inflection:titleize","args":["ı"],"kwargs":{},"result":"I","error":null,"state":null}
+{"fn":"inflection:titleize","args":["i"],"kwargs":{},"result":"I","error":null,"state":null}
+{"fn":"inflection:titleize","args":["I"],"kwargs":{},"result":"I","error":null,"state":null}
+{"fn":"inflection:titleize","args":["ß"],"kwargs":{},"result":"Ss","error":null,"state":null}
+{"fn":"inflection:titleize","args":["STRASSE"],"kwargs":{},"result":"Strasse","error":null,"state":null}
+{"fn":"inflection:titleize","args":["ǅ"],"kwargs":{},"result":"ǅ","error":null,"state":null}
+{"fn":"inflection:titleize","args":["1,5"],"kwargs":{},"result":"1,5","error":null,"state":null}
+{"fn":"inflection:titleize","args":["1.000,5"],"kwargs":{},"result":"1.000,5","error":null,"state":null}
+{"fn":"inflection:titleize","args":["ΟΔΟΣ"],"kwargs":{},"result":"Οδος","error":null,"state":null}
+{"fn":"inflection:titleize","args":["ẞ"],"kwargs":{},"result":"Ss","error":null,"state":null}
+{"fn":"inflection:titleize","args":["Ångström"],"kwargs":{},"result":"Ångström","error":null,"state":null}
+{"fn":"inflection:titleize","args":["a\n"],"kwargs":{},"result":"A\n","error":null,"state":null}
+{"fn":"inflection:titleize","args":["line1\nline2"],"kwargs":{},"result":"Line1\nLine2","error":null,"state":null}
+{"fn":"inflection:titleize","args":["$"],"kwargs":{},"result":"$","error":null,"state":null}
+{"fn":"inflection:titleize","args":["^"],"kwargs":{},"result":"^","error":null,"state":null}
+{"fn":"inflection:titleize","args":[".*"],"kwargs":{},"result":".*","error":null,"state":null}
+{"fn":"inflection:titleize","args":["a.b"],"kwargs":{},"result":"A.B","error":null,"state":null}
+{"fn":"inflection:titleize","args":["١٢"],"kwargs":{},"result":"١٢","error":null,"state":null}
+{"fn":"inflection:titleize","args":[" x "],"kwargs":{},"result":" X ","error":null,"state":null}
+{"fn":"inflection:titleize","args":["\t\u000b\f"],"kwargs":{},"result":"\t\u000b\f","error":null,"state":null}
+{"fn":"inflection:titleize","args":["wordé"],"kwargs":{},"result":"Wordé","error":null,"state":null}
+{"fn":"inflection:titleize","args":["a\r\nb"],"kwargs":{},"result":"A\r\nB","error":null,"state":null}
+{"fn":"inflection:titleize","args":["x y"],"kwargs":{},"result":"X Y","error":null,"state":null}
+{"fn":"inflection:titleize","args":["ab"],"kwargs":{},"result":"AB","error":null,"state":null}
+{"fn":"inflection:titleize","args":["(a|b)"],"kwargs":{},"result":"(A|B)","error":null,"state":null}
+{"fn":"inflection:titleize","args":["é"],"kwargs":{},"result":"É","error":null,"state":null}
+{"fn":"inflection:titleize","args":["é"],"kwargs":{},"result":"É","error":null,"state":null}
+{"fn":"inflection:titleize","args":["İstanbul"],"kwargs":{},"result":"İStanbul","error":null,"state":null}
+{"fn":"inflection:titleize","args":["straße"],"kwargs":{},"result":"Straße","error":null,"state":null}
+{"fn":"inflection:titleize","args":["𝄞"],"kwargs":{},"result":"𝄞","error":null,"state":null}
+{"fn":"inflection:titleize","args":["a​b"],"kwargs":{},"result":"A​B","error":null,"state":null}
+{"fn":"inflection:titleize","args":["x y"],"kwargs":{},"result":"X Y","error":null,"state":null}
+{"fn":"inflection:titleize","args":["﻿bom"],"kwargs":{},"result":"﻿Bom","error":null,"state":null}
+{"fn":"inflection:titleize","args":["٠١٢"],"kwargs":{},"result":"٠١٢","error":null,"state":null}
+{"fn":"inflection:titleize","args":["שלום abc"],"kwargs":{},"result":"שלום Abc","error":null,"state":null}
+{"fn":"inflection:titleize","args":["Ä"],"kwargs":{},"result":"Ä","error":null,"state":null}
+{"fn":"inflection:titleize","args":["ＡＢ"],"kwargs":{},"result":"Ａｂ","error":null,"state":null}
+{"fn":"inflection:titleize","args":["ǅungla"],"kwargs":{},"result":"ǅungla","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["İ"],"kwargs":{},"result":"I","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["ı"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["i"],"kwargs":{},"result":"i","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["I"],"kwargs":{},"result":"I","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["ß"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["STRASSE"],"kwargs":{},"result":"STRASSE","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["ǅ"],"kwargs":{},"result":"Dz","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["1,5"],"kwargs":{},"result":"1,5","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["1.000,5"],"kwargs":{},"result":"1.000,5","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["ΟΔΟΣ"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["ẞ"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["Ångström"],"kwargs":{},"result":"Angstrom","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["a\n"],"kwargs":{},"result":"a\n","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["line1\nline2"],"kwargs":{},"result":"line1\nline2","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["$"],"kwargs":{},"result":"$","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["^"],"kwargs":{},"result":"^","error":null,"state":null}
+{"fn":"inflection:transliterate","args":[".*"],"kwargs":{},"result":".*","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["a.b"],"kwargs":{},"result":"a.b","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["١٢"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:transliterate","args":[" x "],"kwargs":{},"result":" x ","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["\t\u000b\f"],"kwargs":{},"result":"\t\u000b\f","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["wordé"],"kwargs":{},"result":"worde","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["a\r\nb"],"kwargs":{},"result":"a\r\nb","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["x y"],"kwargs":{},"result":"xy","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["ab"],"kwargs":{},"result":"ab","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["(a|b)"],"kwargs":{},"result":"(a|b)","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["é"],"kwargs":{},"result":"e","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["é"],"kwargs":{},"result":"e","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["İstanbul"],"kwargs":{},"result":"Istanbul","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["straße"],"kwargs":{},"result":"strae","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["𝄞"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["a​b"],"kwargs":{},"result":"ab","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["x y"],"kwargs":{},"result":"xy","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["﻿bom"],"kwargs":{},"result":"bom","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["٠١٢"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["שלום abc"],"kwargs":{},"result":" abc","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["Ä"],"kwargs":{},"result":"A","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["ＡＢ"],"kwargs":{},"result":"AB","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["ǅungla"],"kwargs":{},"result":"Dzungla","error":null,"state":null}
+{"fn":"inflection:underscore","args":["İ"],"kwargs":{},"result":"i̇","error":null,"state":null}
+{"fn":"inflection:underscore","args":["ı"],"kwargs":{},"result":"ı","error":null,"state":null}
+{"fn":"inflection:underscore","args":["i"],"kwargs":{},"result":"i","error":null,"state":null}
+{"fn":"inflection:underscore","args":["I"],"kwargs":{},"result":"i","error":null,"state":null}
+{"fn":"inflection:underscore","args":["ß"],"kwargs":{},"result":"ß","error":null,"state":null}
+{"fn":"inflection:underscore","args":["STRASSE"],"kwargs":{},"result":"strasse","error":null,"state":null}
+{"fn":"inflection:underscore","args":["ǅ"],"kwargs":{},"result":"ǆ","error":null,"state":null}
+{"fn":"inflection:underscore","args":["1,5"],"kwargs":{},"result":"1,5","error":null,"state":null}
+{"fn":"inflection:underscore","args":["1.000,5"],"kwargs":{},"result":"1.000,5","error":null,"state":null}
+{"fn":"inflection:underscore","args":["ΟΔΟΣ"],"kwargs":{},"result":"οδος","error":null,"state":null}
+{"fn":"inflection:underscore","args":["ẞ"],"kwargs":{},"result":"ß","error":null,"state":null}
+{"fn":"inflection:underscore","args":["Ångström"],"kwargs":{},"result":"ångström","error":null,"state":null}
+{"fn":"inflection:underscore","args":["a\n"],"kwargs":{},"result":"a\n","error":null,"state":null}
+{"fn":"inflection:underscore","args":["line1\nline2"],"kwargs":{},"result":"line1\nline2","error":null,"state":null}
+{"fn":"inflection:underscore","args":["$"],"kwargs":{},"result":"$","error":null,"state":null}
+{"fn":"inflection:underscore","args":["^"],"kwargs":{},"result":"^","error":null,"state":null}
+{"fn":"inflection:underscore","args":[".*"],"kwargs":{},"result":".*","error":null,"state":null}
+{"fn":"inflection:underscore","args":["a.b"],"kwargs":{},"result":"a.b","error":null,"state":null}
+{"fn":"inflection:underscore","args":["١٢"],"kwargs":{},"result":"١٢","error":null,"state":null}
+{"fn":"inflection:underscore","args":[" x "],"kwargs":{},"result":" x ","error":null,"state":null}
+{"fn":"inflection:underscore","args":["\t\u000b\f"],"kwargs":{},"result":"\t\u000b\f","error":null,"state":null}
+{"fn":"inflection:underscore","args":["wordé"],"kwargs":{},"result":"wordé","error":null,"state":null}
+{"fn":"inflection:underscore","args":["a\r\nb"],"kwargs":{},"result":"a\r\nb","error":null,"state":null}
+{"fn":"inflection:underscore","args":["x y"],"kwargs":{},"result":"x y","error":null,"state":null}
+{"fn":"inflection:underscore","args":["ab"],"kwargs":{},"result":"ab","error":null,"state":null}
+{"fn":"inflection:underscore","args":["(a|b)"],"kwargs":{},"result":"(a|b)","error":null,"state":null}
+{"fn":"inflection:underscore","args":["é"],"kwargs":{},"result":"é","error":null,"state":null}
+{"fn":"inflection:underscore","args":["é"],"kwargs":{},"result":"é","error":null,"state":null}
+{"fn":"inflection:underscore","args":["İstanbul"],"kwargs":{},"result":"i̇stanbul","error":null,"state":null}
+{"fn":"inflection:underscore","args":["straße"],"kwargs":{},"result":"straße","error":null,"state":null}
+{"fn":"inflection:underscore","args":["𝄞"],"kwargs":{},"result":"𝄞","error":null,"state":null}
+{"fn":"inflection:underscore","args":["a​b"],"kwargs":{},"result":"a​b","error":null,"state":null}
+{"fn":"inflection:underscore","args":["x y"],"kwargs":{},"result":"x y","error":null,"state":null}
+{"fn":"inflection:underscore","args":["﻿bom"],"kwargs":{},"result":"﻿bom","error":null,"state":null}
+{"fn":"inflection:underscore","args":["٠١٢"],"kwargs":{},"result":"٠١٢","error":null,"state":null}
+{"fn":"inflection:underscore","args":["שלום abc"],"kwargs":{},"result":"שלום abc","error":null,"state":null}
+{"fn":"inflection:underscore","args":["Ä"],"kwargs":{},"result":"ä","error":null,"state":null}
+{"fn":"inflection:underscore","args":["ＡＢ"],"kwargs":{},"result":"ａｂ","error":null,"state":null}
+{"fn":"inflection:underscore","args":["ǅungla"],"kwargs":{},"result":"ǆungla","error":null,"state":null}
+{"fn":"inflection:ordinal","args":["٣"],"kwargs":{},"result":"rd","error":null,"state":null}
+{"fn":"inflection:ordinal","args":["१२"],"kwargs":{},"result":"th","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":["٣"],"kwargs":{},"result":"٣rd","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":["۱۱"],"kwargs":{},"result":"۱۱th","error":null,"state":null}
+{"fn":"inflection:ordinal","args":["𝟎𝟏"],"kwargs":{},"result":"st","error":null,"state":null}
+{"fn":"inflection:ordinal","args":["¹"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"inflection:pluralize","args":["quİz"],"kwargs":{},"result":"quİzzes","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["ındex"],"kwargs":{},"result":"ındices","error":null,"state":null}
+{"fn":"inflection:singularize","args":["İndices"],"kwargs":{},"result":"İndex","error":null,"state":null}
+{"fn":"inflection:singularize","args":["movıes"],"kwargs":{},"result":"movie","error":null,"state":null}
+{"fn":"inflection:humanize","args":["İ_ı"],"kwargs":{},"result":"İ ı","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["quiz\n"],"kwargs":{},"result":"quizzes\n","error":null,"state":null}
+{"fn":"inflection:singularize","args":["quizzes\n"],"kwargs":{},"result":"quiz\n","error":null,"state":null}
+{"fn":"inflection:humanize","args":["x_id\n"],"kwargs":{},"result":"X\n","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["-a-\n"],"kwargs":{},"result":"a","error":null,"state":null}
+{"fn":"inflection:titleize","args":["ǆa"],"kwargs":{},"result":"ǅa","error":null,"state":null}
+{"fn":"inflection:titleize","args":["ǳx ǉy"],"kwargs":{},"result":"ǲx ǈy","error":null,"state":null}
+{"fn":"inflection:camelize","args":["ǆa_ǉb"],"kwargs":{},"result":"ǄaǇb","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["a b","\\g<a²>"],"kwargs":{},"result":null,"error":"PatternError","state":null}
+{"fn":"inflection:parameterize","args":["a b","\\g<é>"],"kwargs":{},"result":null,"error":"IndexError","state":null}
+{"fn":"inflection:parameterize","args":["a b","\\g<1a>"],"kwargs":{},"result":null,"error":"PatternError","state":null}
+{"fn":"inflection:singularize","args":["-xes"],"kwargs":{},"result":"-x","error":null,"state":null}
+{"fn":"inflection:singularize","args":["blue-sheep"],"kwargs":{},"result":"blue-sheep","error":null,"state":null}
+{"fn":"inflection:singularize","args":["_sheep"],"kwargs":{},"result":"_sheep","error":null,"state":null}
+{"fn":"inflection:ordinal","args":["\u001c5"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"inflection:ordinal","args":["5\u001f"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"inflection:ordinalize","args":["\u001e2\u001d"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!"],"kwargs":{},"result":"donaldaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!eaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","...............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................A"],"kwargs":{},"result":"donald...............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................ae...............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................aknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["x","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!"],"kwargs":{},"result":"x","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["a  b","xyy"],"kwargs":{},"result":"axyyb","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["a b","xyyy"],"kwargs":{},"result":"axyyyb","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["xyyya","xy"],"kwargs":{},"result":"a","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["a!!b","--"],"kwargs":{},"result":"a--b","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["-a-","-"],"kwargs":{},"result":"a","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["XaX","x"],"kwargs":{},"result":"a","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["ab","AB"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["kak","K"],"kwargs":{},"result":"a","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["sas","ſ"],"kwargs":{},"result":"a","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["iai","ı"],"kwargs":{},"result":"a","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["a b\n","-"],"kwargs":{},"result":"a-b","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["x\n","\n"],"kwargs":{},"result":"x","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["\n\n","\n"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["a","aa"],"kwargs":{},"result":"a","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["aaa","aa"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["a b c","éé"],"kwargs":{},"result":"aéébééc","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["a b c","😀"],"kwargs":{},"result":"a😀b😀c","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["a!bb","aab"],"kwargs":{},"result":"a","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["ab!","ab"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["aba!bb","abab"],"kwargs":{},"result":"aba","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["a!b!bbb","aab"],"kwargs":{},"result":"aaab","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["x!yy","xxy"],"kwargs":{},"result":"x","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["ab!ab","ab"],"kwargs":{},"result":"ab","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["aaa!bb","aaab"],"kwargs":{},"result":"aaa","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["aababcc","aabc"],"kwargs":{},"result":"aababcc","error":null,"state":null}

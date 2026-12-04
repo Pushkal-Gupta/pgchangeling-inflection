@@ -1,0 +1,141 @@
+{"fn":"inflection:camelize","args":["device_type",true],"kwargs":{},"result":"DeviceType","error":null,"state":null}
+{"fn":"inflection:camelize","args":["device_type",false],"kwargs":{},"result":"deviceType","error":null,"state":null}
+{"fn":"inflection:camelize","args":["device_type",1],"kwargs":{},"result":"DeviceType","error":null,"state":null}
+{"fn":"inflection:camelize","args":["device_type",0],"kwargs":{},"result":"deviceType","error":null,"state":null}
+{"fn":"inflection:camelize","args":["DeviceType",true],"kwargs":{},"result":"DeviceType","error":null,"state":null}
+{"fn":"inflection:camelize","args":["DeviceType",false],"kwargs":{},"result":"deviceType","error":null,"state":null}
+{"fn":"inflection:camelize","args":["DeviceType",1],"kwargs":{},"result":"DeviceType","error":null,"state":null}
+{"fn":"inflection:camelize","args":["DeviceType",0],"kwargs":{},"result":"deviceType","error":null,"state":null}
+{"fn":"inflection:camelize","args":["active_record/errors",true],"kwargs":{},"result":"ActiveRecord/errors","error":null,"state":null}
+{"fn":"inflection:camelize","args":["active_record/errors",false],"kwargs":{},"result":"activeRecord/errors","error":null,"state":null}
+{"fn":"inflection:camelize","args":["active_record/errors",1],"kwargs":{},"result":"ActiveRecord/errors","error":null,"state":null}
+{"fn":"inflection:camelize","args":["active_record/errors",0],"kwargs":{},"result":"activeRecord/errors","error":null,"state":null}
+{"fn":"inflection:camelize","args":["été_été",true],"kwargs":{},"result":"ÉtéÉté","error":null,"state":null}
+{"fn":"inflection:camelize","args":["été_été",false],"kwargs":{},"result":"étéÉté","error":null,"state":null}
+{"fn":"inflection:camelize","args":["été_été",1],"kwargs":{},"result":"ÉtéÉté","error":null,"state":null}
+{"fn":"inflection:camelize","args":["été_été",0],"kwargs":{},"result":"étéÉté","error":null,"state":null}
+{"fn":"inflection:camelize","args":["",true],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:camelize","args":["",false],"kwargs":{},"result":null,"error":"IndexError","state":null}
+{"fn":"inflection:camelize","args":["",1],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:camelize","args":["",0],"kwargs":{},"result":null,"error":"IndexError","state":null}
+{"fn":"inflection:camelize","args":[5,true],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:camelize","args":[5,false],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:camelize","args":[5,1],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:camelize","args":[5,0],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:dasherize","args":["puni_puni"],"kwargs":{},"result":"puni-puni","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["abc"],"kwargs":{},"result":"abc","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["é_＿_‗"],"kwargs":{},"result":"é-＿-‗","error":null,"state":null}
+{"fn":"inflection:dasherize","args":[5],"kwargs":{},"result":null,"error":"AttributeError","state":null}
+{"fn":"inflection:humanize","args":["author_id"],"kwargs":{},"result":"Author","error":null,"state":null}
+{"fn":"inflection:humanize","args":["employee_salary"],"kwargs":{},"result":"Employee salary","error":null,"state":null}
+{"fn":"inflection:humanize","args":["HTTP_Request2"],"kwargs":{},"result":"Http request2","error":null,"state":null}
+{"fn":"inflection:humanize","args":[" x"],"kwargs":{},"result":" x","error":null,"state":null}
+{"fn":"inflection:humanize","args":[""],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:humanize","args":[5],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:ordinal","args":[1],"kwargs":{},"result":"st","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[11],"kwargs":{},"result":"th","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[0],"kwargs":{},"result":"th","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[true],"kwargs":{},"result":"st","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[1.0],"kwargs":{},"result":"st","error":null,"state":null}
+{"fn":"inflection:ordinal","args":["1"],"kwargs":{},"result":"st","error":null,"state":null}
+{"fn":"inflection:ordinal","args":["٣"],"kwargs":{},"result":"rd","error":null,"state":null}
+{"fn":"inflection:ordinal","args":["abc"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"inflection:ordinal","args":[[1]],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:ordinalize","args":[1],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[11],"kwargs":{},"result":"11th","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[0],"kwargs":{},"result":"0th","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[true],"kwargs":{},"result":"Truest","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[1.0],"kwargs":{},"result":"1.0st","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":["1"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":["٣"],"kwargs":{},"result":"٣rd","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":["x"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"inflection:ordinalize","args":[[3]],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","-"],"kwargs":{},"result":"donald-e-knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","_"],"kwargs":{},"result":"donald_e_knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth",""],"kwargs":{},"result":"donaldeknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","."],"kwargs":{},"result":"donald.e.knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","--"],"kwargs":{},"result":"donald--e--knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","\\\\"],"kwargs":{},"result":"donald\\e\\knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","\\"],"kwargs":{},"result":null,"error":"PatternError","state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth",5],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:parameterize","args":["Élève d'école","-"],"kwargs":{},"result":"eleve-d-ecole","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Élève d'école","_"],"kwargs":{},"result":"eleve_d_ecole","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Élève d'école",""],"kwargs":{},"result":"elevedecole","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Élève d'école","."],"kwargs":{},"result":"eleve.d.ecole","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Élève d'école","--"],"kwargs":{},"result":"eleve--d--ecole","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Élève d'école","\\\\"],"kwargs":{},"result":"eleve\\d\\ecole","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Élève d'école","\\"],"kwargs":{},"result":null,"error":"PatternError","state":null}
+{"fn":"inflection:parameterize","args":["Élève d'école",5],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:parameterize","args":["--a--b--","-"],"kwargs":{},"result":"a-b","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["--a--b--","_"],"kwargs":{},"result":"--a--b--","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["--a--b--",""],"kwargs":{},"result":"--a--b--","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["--a--b--","."],"kwargs":{},"result":"--a--b--","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["--a--b--","--"],"kwargs":{},"result":"a--b","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["--a--b--","\\\\"],"kwargs":{},"result":"--a--b--","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["--a--b--","\\"],"kwargs":{},"result":null,"error":"PatternError","state":null}
+{"fn":"inflection:parameterize","args":["--a--b--",5],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:parameterize","args":["中文","-"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["中文","_"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["中文",""],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["中文","."],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["中文","--"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["中文","\\\\"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["中文","\\"],"kwargs":{},"result":null,"error":"PatternError","state":null}
+{"fn":"inflection:parameterize","args":["中文",5],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:parameterize","args":["","-"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["","_"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["",""],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["","."],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["","--"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["","\\\\"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["","\\"],"kwargs":{},"result":null,"error":"PatternError","state":null}
+{"fn":"inflection:parameterize","args":["",5],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:parameterize","args":[5,"-"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:parameterize","args":[5,"_"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:parameterize","args":[5,""],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:parameterize","args":[5,"."],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:parameterize","args":[5,"--"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:parameterize","args":[5,"\\\\"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:parameterize","args":[5,"\\"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:parameterize","args":[5,5],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:pluralize","args":["post"],"kwargs":{},"result":"posts","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["person"],"kwargs":{},"result":"people","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["sheep"],"kwargs":{},"result":"sheep","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["posts"],"kwargs":{},"result":"posts","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["CamelOctopus"],"kwargs":{},"result":"CamelOctopi","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["box\n"],"kwargs":{},"result":"boxes\n","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["ÉCOLE"],"kwargs":{},"result":"ÉCOLEs","error":null,"state":null}
+{"fn":"inflection:pluralize","args":[""],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:pluralize","args":[0],"kwargs":{},"result":0,"error":null,"state":null}
+{"fn":"inflection:pluralize","args":[5],"kwargs":{},"result":null,"error":"AttributeError","state":null}
+{"fn":"inflection:singularize","args":["posts"],"kwargs":{},"result":"post","error":null,"state":null}
+{"fn":"inflection:singularize","args":["people"],"kwargs":{},"result":"person","error":null,"state":null}
+{"fn":"inflection:singularize","args":["sheep"],"kwargs":{},"result":"sheep","error":null,"state":null}
+{"fn":"inflection:singularize","args":["post"],"kwargs":{},"result":"post","error":null,"state":null}
+{"fn":"inflection:singularize","args":["CamelOctopi"],"kwargs":{},"result":"CamelOctopus","error":null,"state":null}
+{"fn":"inflection:singularize","args":["boxes\n"],"kwargs":{},"result":"box\n","error":null,"state":null}
+{"fn":"inflection:singularize","args":["ÉCOLES"],"kwargs":{},"result":"ÉCOLE","error":null,"state":null}
+{"fn":"inflection:singularize","args":[""],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:singularize","args":[5],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:tableize","args":["RawScaledScorer"],"kwargs":{},"result":"raw_scaled_scorers","error":null,"state":null}
+{"fn":"inflection:tableize","args":["fancy-category"],"kwargs":{},"result":"fancy_categories","error":null,"state":null}
+{"fn":"inflection:tableize","args":["Sheep"],"kwargs":{},"result":"sheep","error":null,"state":null}
+{"fn":"inflection:tableize","args":[""],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:tableize","args":[5],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:titleize","args":["man from the boondocks"],"kwargs":{},"result":"Man From The Boondocks","error":null,"state":null}
+{"fn":"inflection:titleize","args":["string's 'quoted'"],"kwargs":{},"result":"String's 'Quoted'","error":null,"state":null}
+{"fn":"inflection:titleize","args":["ǆungla Ǆ"],"kwargs":{},"result":"ǅungla ǅ","error":null,"state":null}
+{"fn":"inflection:titleize","args":["ⓐbc"],"kwargs":{},"result":"ⒶBc","error":null,"state":null}
+{"fn":"inflection:titleize","args":[""],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:titleize","args":[5],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:transliterate","args":["älämölö"],"kwargs":{},"result":"alamolo","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["ﬁ"],"kwargs":{},"result":"fi","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["plain"],"kwargs":{},"result":"plain","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["中"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:transliterate","args":[5],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:underscore","args":["DeviceType"],"kwargs":{},"result":"device_type","error":null,"state":null}
+{"fn":"inflection:underscore","args":["foo-bar"],"kwargs":{},"result":"foo_bar","error":null,"state":null}
+{"fn":"inflection:underscore","args":["device_type"],"kwargs":{},"result":"device_type","error":null,"state":null}
+{"fn":"inflection:underscore","args":["ÉcoleÉté"],"kwargs":{},"result":"écoleété","error":null,"state":null}
+{"fn":"inflection:underscore","args":[""],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:underscore","args":[5],"kwargs":{},"result":null,"error":"TypeError","state":null}

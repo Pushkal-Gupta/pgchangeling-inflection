@@ -1,0 +1,126 @@
+{
+  "decisions": [
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "inflection:camelize@L165d0",
+      "line": 165,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "uppercase_first_letter"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "inflection:ordinal@L226d0",
+      "line": 226,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "number % 100 in (11, 12, 13)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "inflection:parameterize@L274d0",
+      "line": 274,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "separator"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 0,
+      "id": "inflection:pluralize@L300d0",
+      "line": 300,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "text": "not word or word.lower() in UNCOUNTABLES"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "inflection:pluralize@L304d1",
+      "line": 304,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "re.search(rule, word)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "inflection:singularize@L328d0",
+      "line": 328,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "re.search('(?i)\\\\b(%s)\\\\Z' % inflection, word)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "inflection:singularize@L332d1",
+      "line": 332,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "re.search(rule, word)"
+    }
+  ],
+  "unreached": []
+}

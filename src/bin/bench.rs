@@ -6,14 +6,14 @@ const WORDS: &[&str] = &["post", "octopus", "person", "sheep", "query", "matrix"
                          "status", "CamelOctopus", "child"];
 
 fn main() {
-    let _ = shapeshift_inflection::pluralize("warm up"); // compile the rules once
+    let _ = pgchangeling_inflection::pluralize("warm up"); // compile the rules once
     let mut best = f64::MAX;
     for _ in 0..5 {
         let t = Instant::now();
         for i in 0..100_000 {
-            black_box(shapeshift_inflection::pluralize(black_box(WORDS[i % WORDS.len()])));
+            black_box(pgchangeling_inflection::pluralize(black_box(WORDS[i % WORDS.len()])));
         }
         best = best.min(t.elapsed().as_secs_f64());
     }
-    println!("rust: 100000 pluralize calls, best of 5: {:.4} s", best);
+    println!("rust: 100000 pluralize calls, best of 5: {best:.4} s");
 }

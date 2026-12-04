@@ -1,5 +1,26 @@
+# python shadow/gen_random_tape.py <inflection source folder> OUT.jsonl [--coverage]
+# --coverage also writes OUT.coverage.json: branch coverage of inflection inside the calls
+# (and its import), measured by the PGchangeling recorder's probe. The tape is unchanged.
 import sys, json, random
+probe = None
+if "--coverage" in sys.argv:
+    sys.argv.remove("--coverage")
+    try:
+        from pgchangeling import cover
+    except ImportError:
+        from pgoblin.changeling import cover
+    probe = cover.CoverageProbe(["inflection"])
 sys.path.insert(0, sys.argv[1])
+if probe:
+    with probe.during():
+        import inflection
+    def _measured(f):
+        def g(*a, **k):
+            with probe.during():
+                return f(*a, **k)
+        return g
+    for _n in ["camelize","dasherize","humanize","pluralize","singularize","tableize","titleize","transliterate","underscore","parameterize","ordinal","ordinalize"]:
+        setattr(inflection, _n, _measured(getattr(inflection, _n)))
 import inflection
 random.seed(7)
 alpha = list("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ") * 4 + list("_- '0129\n.!") + ["İ", "ı", "ſ", "K", "ß", "Σ", "ǆ", "é", "é", "ﬁ", "Æ", "日", "½", "٣"]
@@ -32,3 +53,5 @@ for i in range(4000):
         rec(fn, [w])
 with open(sys.argv[2], "w") as f:
     for c in out: f.write(json.dumps(c) + "\n")
+if probe:
+    cover.write_report(cover.coverage_path(sys.argv[2]), probe.report())

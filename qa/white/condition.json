@@ -1,0 +1,125 @@
+{
+  "conditions": [
+    {
+      "condition": "uppercase_first_letter",
+      "decision": 0,
+      "false": true,
+      "id": "inflection:camelize@L165d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 165,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "uppercase_first_letter",
+      "true": true
+    },
+    {
+      "condition": "number % 100 in (11, 12, 13)",
+      "decision": 0,
+      "false": true,
+      "id": "inflection:ordinal@L226d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 226,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "number % 100 in (11, 12, 13)",
+      "true": true
+    },
+    {
+      "condition": "separator",
+      "decision": 0,
+      "false": true,
+      "id": "inflection:parameterize@L274d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 274,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "separator",
+      "true": true
+    },
+    {
+      "condition": "word",
+      "decision": 0,
+      "false": true,
+      "id": "inflection:pluralize@L300d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 300,
+      "pair": [
+        "TF",
+        "F-"
+      ],
+      "text": "not word or word.lower() in UNCOUNTABLES",
+      "true": true
+    },
+    {
+      "condition": "word.lower() in UNCOUNTABLES",
+      "decision": 0,
+      "false": true,
+      "id": "inflection:pluralize@L300d0c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 300,
+      "pair": [
+        "TF",
+        "TT"
+      ],
+      "text": "not word or word.lower() in UNCOUNTABLES",
+      "true": true
+    },
+    {
+      "condition": "re.search(rule, word)",
+      "decision": 1,
+      "false": true,
+      "id": "inflection:pluralize@L304d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 304,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "re.search(rule, word)",
+      "true": true
+    },
+    {
+      "condition": "re.search('(?i)\\\\b(%s)\\\\Z' % inflection, word)",
+      "decision": 0,
+      "false": true,
+      "id": "inflection:singularize@L328d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 328,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "re.search('(?i)\\\\b(%s)\\\\Z' % inflection, word)",
+      "true": true
+    },
+    {
+      "condition": "re.search(rule, word)",
+      "decision": 1,
+      "false": true,
+      "id": "inflection:singularize@L332d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 332,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "re.search(rule, word)",
+      "true": true
+    }
+  ],
+  "unreached": []
+}

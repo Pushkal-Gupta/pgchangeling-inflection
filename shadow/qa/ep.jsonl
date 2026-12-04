@@ -1,0 +1,358 @@
+{"fn":"inflection:camelize","args":["device_type"],"kwargs":{},"result":"DeviceType","error":null,"state":null}
+{"fn":"inflection:camelize","args":["device_type"],"kwargs":{},"result":"DeviceType","error":null,"state":null}
+{"fn":"inflection:camelize","args":["active_record"],"kwargs":{},"result":"ActiveRecord","error":null,"state":null}
+{"fn":"inflection:camelize","args":["a_b_c"],"kwargs":{},"result":"ABC","error":null,"state":null}
+{"fn":"inflection:camelize","args":["product_id"],"kwargs":{},"result":"ProductId","error":null,"state":null}
+{"fn":"inflection:camelize","args":["DeviceType"],"kwargs":{},"result":"DeviceType","error":null,"state":null}
+{"fn":"inflection:camelize","args":["deviceType"],"kwargs":{},"result":"DeviceType","error":null,"state":null}
+{"fn":"inflection:camelize","args":["IOError"],"kwargs":{},"result":"IOError","error":null,"state":null}
+{"fn":"inflection:camelize","args":["active_record/errors"],"kwargs":{},"result":"ActiveRecord/errors","error":null,"state":null}
+{"fn":"inflection:camelize","args":["area51_controller"],"kwargs":{},"result":"Area51Controller","error":null,"state":null}
+{"fn":"inflection:camelize","args":["a__b"],"kwargs":{},"result":"A_b","error":null,"state":null}
+{"fn":"inflection:camelize","args":["_lead"],"kwargs":{},"result":"_lead","error":null,"state":null}
+{"fn":"inflection:camelize","args":["trail_"],"kwargs":{},"result":"Trail_","error":null,"state":null}
+{"fn":"inflection:camelize","args":["été_été"],"kwargs":{},"result":"ÉtéÉté","error":null,"state":null}
+{"fn":"inflection:camelize","args":["straße_maß"],"kwargs":{},"result":"StraßeMaß","error":null,"state":null}
+{"fn":"inflection:camelize","args":["ıi_İ"],"kwargs":{},"result":"Iiİ","error":null,"state":null}
+{"fn":"inflection:camelize","args":["ǆx_Ǆy"],"kwargs":{},"result":"ǄxǄy","error":null,"state":null}
+{"fn":"inflection:camelize","args":[""],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:camelize","args":[5],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:camelize","args":[1.5],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:camelize","args":[true],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:camelize","args":["device_type",true],"kwargs":{},"result":"DeviceType","error":null,"state":null}
+{"fn":"inflection:camelize","args":["device_type",false],"kwargs":{},"result":"deviceType","error":null,"state":null}
+{"fn":"inflection:camelize","args":["device_type",1],"kwargs":{},"result":"DeviceType","error":null,"state":null}
+{"fn":"inflection:camelize","args":["device_type","yes"],"kwargs":{},"result":"DeviceType","error":null,"state":null}
+{"fn":"inflection:camelize","args":["device_type",[0]],"kwargs":{},"result":"DeviceType","error":null,"state":null}
+{"fn":"inflection:camelize","args":["device_type",0],"kwargs":{},"result":"deviceType","error":null,"state":null}
+{"fn":"inflection:camelize","args":["device_type",""],"kwargs":{},"result":"deviceType","error":null,"state":null}
+{"fn":"inflection:camelize","args":["device_type",[]],"kwargs":{},"result":"deviceType","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["puni_puni"],"kwargs":{},"result":"puni-puni","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["puni_puni"],"kwargs":{},"result":"puni-puni","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["__"],"kwargs":{},"result":"--","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["a_b_c_"],"kwargs":{},"result":"a-b-c-","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["abc"],"kwargs":{},"result":"abc","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["a-b"],"kwargs":{},"result":"a-b","error":null,"state":null}
+{"fn":"inflection:dasherize","args":[""],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["é_＿_‗"],"kwargs":{},"result":"é-＿-‗","error":null,"state":null}
+{"fn":"inflection:dasherize","args":[5],"kwargs":{},"result":null,"error":"AttributeError","state":null}
+{"fn":"inflection:dasherize","args":[["a_b"]],"kwargs":{},"result":null,"error":"AttributeError","state":null}
+{"fn":"inflection:humanize","args":["employee_salary"],"kwargs":{},"result":"Employee salary","error":null,"state":null}
+{"fn":"inflection:humanize","args":["author_id"],"kwargs":{},"result":"Author","error":null,"state":null}
+{"fn":"inflection:humanize","args":["_id"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:humanize","args":["id_id"],"kwargs":{},"result":"Id","error":null,"state":null}
+{"fn":"inflection:humanize","args":["author_id\n"],"kwargs":{},"result":"Author\n","error":null,"state":null}
+{"fn":"inflection:humanize","args":["employee_salary"],"kwargs":{},"result":"Employee salary","error":null,"state":null}
+{"fn":"inflection:humanize","args":["a_b"],"kwargs":{},"result":"A b","error":null,"state":null}
+{"fn":"inflection:humanize","args":["HTTP_Request2"],"kwargs":{},"result":"Http request2","error":null,"state":null}
+{"fn":"inflection:humanize","args":["ÉCOLE_noire"],"kwargs":{},"result":"École noire","error":null,"state":null}
+{"fn":"inflection:humanize","args":["ABC123def"],"kwargs":{},"result":"Abc123def","error":null,"state":null}
+{"fn":"inflection:humanize","args":[" x"],"kwargs":{},"result":" x","error":null,"state":null}
+{"fn":"inflection:humanize","args":["-y"],"kwargs":{},"result":"-y","error":null,"state":null}
+{"fn":"inflection:humanize","args":["_z"],"kwargs":{},"result":" z","error":null,"state":null}
+{"fn":"inflection:humanize","args":[""],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:humanize","args":[5],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:humanize","args":[["x"]],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:ordinal","args":[1],"kwargs":{},"result":"st","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[1],"kwargs":{},"result":"st","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[2],"kwargs":{},"result":"nd","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[3],"kwargs":{},"result":"rd","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[21],"kwargs":{},"result":"st","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[102],"kwargs":{},"result":"nd","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[1003],"kwargs":{},"result":"rd","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[-1],"kwargs":{},"result":"st","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[-22],"kwargs":{},"result":"nd","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[11],"kwargs":{},"result":"th","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[12],"kwargs":{},"result":"th","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[13],"kwargs":{},"result":"th","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[111],"kwargs":{},"result":"th","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[1012],"kwargs":{},"result":"th","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[-113],"kwargs":{},"result":"th","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[0],"kwargs":{},"result":"th","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[4],"kwargs":{},"result":"th","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[9],"kwargs":{},"result":"th","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[10],"kwargs":{},"result":"th","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[100],"kwargs":{},"result":"th","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[-14],"kwargs":{},"result":"th","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[true],"kwargs":{},"result":"st","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[false],"kwargs":{},"result":"th","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[1.0],"kwargs":{},"result":"st","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[2.9],"kwargs":{},"result":"nd","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[-3.5],"kwargs":{},"result":"rd","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[11.99],"kwargs":{},"result":"th","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[1e+16],"kwargs":{},"result":"th","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[1e+300],"kwargs":{},"result":"th","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[-0.0],"kwargs":{},"result":"th","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[0.5],"kwargs":{},"result":"th","error":null,"state":null}
+{"fn":"inflection:ordinal","args":["1"],"kwargs":{},"result":"st","error":null,"state":null}
+{"fn":"inflection:ordinal","args":["12"],"kwargs":{},"result":"th","error":null,"state":null}
+{"fn":"inflection:ordinal","args":["-3"],"kwargs":{},"result":"rd","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[" 42 "],"kwargs":{},"result":"nd","error":null,"state":null}
+{"fn":"inflection:ordinal","args":["+7"],"kwargs":{},"result":"th","error":null,"state":null}
+{"fn":"inflection:ordinal","args":["1_000_001"],"kwargs":{},"result":"st","error":null,"state":null}
+{"fn":"inflection:ordinal","args":["0002"],"kwargs":{},"result":"nd","error":null,"state":null}
+{"fn":"inflection:ordinal","args":["٣"],"kwargs":{},"result":"rd","error":null,"state":null}
+{"fn":"inflection:ordinal","args":["١٢"],"kwargs":{},"result":"th","error":null,"state":null}
+{"fn":"inflection:ordinal","args":["３"],"kwargs":{},"result":"rd","error":null,"state":null}
+{"fn":"inflection:ordinal","args":["২৩"],"kwargs":{},"result":"rd","error":null,"state":null}
+{"fn":"inflection:ordinal","args":["𝟑"],"kwargs":{},"result":"rd","error":null,"state":null}
+{"fn":"inflection:ordinal","args":["abc"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"inflection:ordinal","args":["1.5"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"inflection:ordinal","args":[""],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"inflection:ordinal","args":["1__0"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"inflection:ordinal","args":["_1"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"inflection:ordinal","args":["²"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"inflection:ordinal","args":["0x10"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"inflection:ordinal","args":[[1]],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:ordinal","args":[{"a":1}],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:ordinalize","args":[1],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[1],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[2],"kwargs":{},"result":"2nd","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[3],"kwargs":{},"result":"3rd","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[1002],"kwargs":{},"result":"1002nd","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[1003],"kwargs":{},"result":"1003rd","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[-1021],"kwargs":{},"result":"-1021st","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[11],"kwargs":{},"result":"11th","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[12],"kwargs":{},"result":"12th","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[13],"kwargs":{},"result":"13th","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[-11],"kwargs":{},"result":"-11th","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[0],"kwargs":{},"result":"0th","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[4],"kwargs":{},"result":"4th","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[100],"kwargs":{},"result":"100th","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[true],"kwargs":{},"result":"Truest","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[false],"kwargs":{},"result":"Falseth","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[1.0],"kwargs":{},"result":"1.0st","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[2.5],"kwargs":{},"result":"2.5nd","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[-3.0],"kwargs":{},"result":"-3.0rd","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[1e+16],"kwargs":{},"result":"1e+16th","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[1e+22],"kwargs":{},"result":"1e+22th","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[1.5e-7],"kwargs":{},"result":"1.5e-07th","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[0.1],"kwargs":{},"result":"0.1th","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[123456789.123],"kwargs":{},"result":"123456789.123th","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":["1"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[" 12"],"kwargs":{},"result":" 12th","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":["-0"],"kwargs":{},"result":"-0th","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":["007"],"kwargs":{},"result":"007th","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":["٣"],"kwargs":{},"result":"٣rd","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":["１２"],"kwargs":{},"result":"１２th","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":["๓"],"kwargs":{},"result":"๓rd","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":["x"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"inflection:ordinalize","args":[""],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"inflection:ordinalize","args":["3.0"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"inflection:ordinalize","args":[[3]],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth"],"kwargs":{},"result":"donald-e-knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth"],"kwargs":{},"result":"donald-e-knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["hello world"],"kwargs":{},"result":"hello-world","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["a"],"kwargs":{},"result":"a","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Élève d'école"],"kwargs":{},"result":"eleve-d-ecole","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Straße"],"kwargs":{},"result":"strae","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["æon"],"kwargs":{},"result":"on","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["--a--b--"],"kwargs":{},"result":"a-b","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["__a__"],"kwargs":{},"result":"__a__","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["-"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["a - b"],"kwargs":{},"result":"a-b","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["中文"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["☃ snow"],"kwargs":{},"result":"snow","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["αβ"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:parameterize","args":[""],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:parameterize","args":[5],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:parameterize","args":[["a"]],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","-"],"kwargs":{},"result":"donald-e-knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","_"],"kwargs":{},"result":"donald_e_knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth",""],"kwargs":{},"result":"donaldeknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","."],"kwargs":{},"result":"donald.e.knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","+"],"kwargs":{},"result":"donald+e+knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","*"],"kwargs":{},"result":"donald*e*knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","|"],"kwargs":{},"result":"donald|e|knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","("],"kwargs":{},"result":"donald(e(knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","$"],"kwargs":{},"result":"donald$e$knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","^"],"kwargs":{},"result":"donald^e^knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","[x]"],"kwargs":{},"result":"donald[x]e[x]knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","--"],"kwargs":{},"result":"donald--e--knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","ab"],"kwargs":{},"result":"donaldabeabknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","  "],"kwargs":{},"result":"donald  e  knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","\\\\"],"kwargs":{},"result":"donald\\e\\knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","\\n"],"kwargs":{},"result":"donald\ne\nknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","\\t"],"kwargs":{},"result":"donald\te\tknuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","\\g<0>"],"kwargs":{},"result":"donald e. knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","\\0"],"kwargs":{},"result":"donald\u0000e\u0000knuth","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","\\1"],"kwargs":{},"result":null,"error":"PatternError","state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","\\"],"kwargs":{},"result":null,"error":"PatternError","state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","\\q"],"kwargs":{},"result":null,"error":"PatternError","state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","\\g<x>"],"kwargs":{},"result":null,"error":"IndexError","state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","\\g<"],"kwargs":{},"result":null,"error":"PatternError","state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth","\\8"],"kwargs":{},"result":null,"error":"PatternError","state":null}
+{"fn":"inflection:parameterize","args":["Donald E. Knuth",5],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:pluralize","args":["post"],"kwargs":{},"result":"posts","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["post"],"kwargs":{},"result":"posts","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["bus"],"kwargs":{},"result":"buses","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["box"],"kwargs":{},"result":"boxes","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["church"],"kwargs":{},"result":"churches","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["query"],"kwargs":{},"result":"queries","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["wife"],"kwargs":{},"result":"wives","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["half"],"kwargs":{},"result":"halves","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["quiz"],"kwargs":{},"result":"quizzes","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["matrix"],"kwargs":{},"result":"matrices","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["vertex"],"kwargs":{},"result":"vertices","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["ox"],"kwargs":{},"result":"oxen","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["mouse"],"kwargs":{},"result":"mice","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["datum"],"kwargs":{},"result":"data","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["alias"],"kwargs":{},"result":"aliases","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["octopus"],"kwargs":{},"result":"octopi","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["axis"],"kwargs":{},"result":"axes","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["crisis"],"kwargs":{},"result":"crises","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["person"],"kwargs":{},"result":"people","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["man"],"kwargs":{},"result":"men","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["child"],"kwargs":{},"result":"children","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["sex"],"kwargs":{},"result":"sexes","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["move"],"kwargs":{},"result":"moves","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["cow"],"kwargs":{},"result":"kine","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["zombie"],"kwargs":{},"result":"zombies","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["Person"],"kwargs":{},"result":"People","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["PERSON"],"kwargs":{},"result":"People","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["sheep"],"kwargs":{},"result":"sheep","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["Equipment"],"kwargs":{},"result":"Equipment","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["information"],"kwargs":{},"result":"information","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["fish"],"kwargs":{},"result":"fish","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["jeans"],"kwargs":{},"result":"jeans","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["police"],"kwargs":{},"result":"police","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["posts"],"kwargs":{},"result":"posts","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["people"],"kwargs":{},"result":"people","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["octopi"],"kwargs":{},"result":"octopi","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["oxen"],"kwargs":{},"result":"oxen","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["mice"],"kwargs":{},"result":"mice","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["zombies"],"kwargs":{},"result":"zombies","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["CamelOctopus"],"kwargs":{},"result":"CamelOctopi","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["the blue mailman"],"kwargs":{},"result":"the blue mailmen","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["data_entry"],"kwargs":{},"result":"data_entries","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["passerby"],"kwargs":{},"result":"passersby","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["box\n"],"kwargs":{},"result":"boxes\n","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["sheep\n"],"kwargs":{},"result":"sheeps\ns","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["ÉCOLE"],"kwargs":{},"result":"ÉCOLEs","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["BOXİ"],"kwargs":{},"result":"BOXİs","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["ıx"],"kwargs":{},"result":"ıxes","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["straße"],"kwargs":{},"result":"straßes","error":null,"state":null}
+{"fn":"inflection:pluralize","args":[""],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:pluralize","args":[0],"kwargs":{},"result":0,"error":null,"state":null}
+{"fn":"inflection:pluralize","args":[false],"kwargs":{},"result":false,"error":null,"state":null}
+{"fn":"inflection:pluralize","args":[[]],"kwargs":{},"result":[],"error":null,"state":null}
+{"fn":"inflection:pluralize","args":[5],"kwargs":{},"result":null,"error":"AttributeError","state":null}
+{"fn":"inflection:pluralize","args":[["post"]],"kwargs":{},"result":null,"error":"AttributeError","state":null}
+{"fn":"inflection:pluralize","args":[true],"kwargs":{},"result":null,"error":"AttributeError","state":null}
+{"fn":"inflection:singularize","args":["posts"],"kwargs":{},"result":"post","error":null,"state":null}
+{"fn":"inflection:singularize","args":["posts"],"kwargs":{},"result":"post","error":null,"state":null}
+{"fn":"inflection:singularize","args":["buses"],"kwargs":{},"result":"bus","error":null,"state":null}
+{"fn":"inflection:singularize","args":["boxes"],"kwargs":{},"result":"box","error":null,"state":null}
+{"fn":"inflection:singularize","args":["churches"],"kwargs":{},"result":"church","error":null,"state":null}
+{"fn":"inflection:singularize","args":["queries"],"kwargs":{},"result":"query","error":null,"state":null}
+{"fn":"inflection:singularize","args":["wives"],"kwargs":{},"result":"wife","error":null,"state":null}
+{"fn":"inflection:singularize","args":["halves"],"kwargs":{},"result":"half","error":null,"state":null}
+{"fn":"inflection:singularize","args":["quizzes"],"kwargs":{},"result":"quiz","error":null,"state":null}
+{"fn":"inflection:singularize","args":["matrices"],"kwargs":{},"result":"matrix","error":null,"state":null}
+{"fn":"inflection:singularize","args":["vertices"],"kwargs":{},"result":"vertex","error":null,"state":null}
+{"fn":"inflection:singularize","args":["oxen"],"kwargs":{},"result":"ox","error":null,"state":null}
+{"fn":"inflection:singularize","args":["mice"],"kwargs":{},"result":"mouse","error":null,"state":null}
+{"fn":"inflection:singularize","args":["data"],"kwargs":{},"result":"datum","error":null,"state":null}
+{"fn":"inflection:singularize","args":["aliases"],"kwargs":{},"result":"alias","error":null,"state":null}
+{"fn":"inflection:singularize","args":["octopi"],"kwargs":{},"result":"octopus","error":null,"state":null}
+{"fn":"inflection:singularize","args":["axes"],"kwargs":{},"result":"axis","error":null,"state":null}
+{"fn":"inflection:singularize","args":["crises"],"kwargs":{},"result":"crisis","error":null,"state":null}
+{"fn":"inflection:singularize","args":["movies"],"kwargs":{},"result":"movie","error":null,"state":null}
+{"fn":"inflection:singularize","args":["news"],"kwargs":{},"result":"news","error":null,"state":null}
+{"fn":"inflection:singularize","args":["analyses"],"kwargs":{},"result":"analysis","error":null,"state":null}
+{"fn":"inflection:singularize","args":["people"],"kwargs":{},"result":"person","error":null,"state":null}
+{"fn":"inflection:singularize","args":["men"],"kwargs":{},"result":"man","error":null,"state":null}
+{"fn":"inflection:singularize","args":["children"],"kwargs":{},"result":"child","error":null,"state":null}
+{"fn":"inflection:singularize","args":["sexes"],"kwargs":{},"result":"sex","error":null,"state":null}
+{"fn":"inflection:singularize","args":["moves"],"kwargs":{},"result":"move","error":null,"state":null}
+{"fn":"inflection:singularize","args":["kine"],"kwargs":{},"result":"cow","error":null,"state":null}
+{"fn":"inflection:singularize","args":["zombies"],"kwargs":{},"result":"zombie","error":null,"state":null}
+{"fn":"inflection:singularize","args":["People"],"kwargs":{},"result":"Person","error":null,"state":null}
+{"fn":"inflection:singularize","args":["sheep"],"kwargs":{},"result":"sheep","error":null,"state":null}
+{"fn":"inflection:singularize","args":["Equipment"],"kwargs":{},"result":"Equipment","error":null,"state":null}
+{"fn":"inflection:singularize","args":["fish"],"kwargs":{},"result":"fish","error":null,"state":null}
+{"fn":"inflection:singularize","args":["jeans"],"kwargs":{},"result":"jeans","error":null,"state":null}
+{"fn":"inflection:singularize","args":["black sheep"],"kwargs":{},"result":"black sheep","error":null,"state":null}
+{"fn":"inflection:singularize","args":["blacksheep"],"kwargs":{},"result":"blacksheep","error":null,"state":null}
+{"fn":"inflection:singularize","args":["information"],"kwargs":{},"result":"information","error":null,"state":null}
+{"fn":"inflection:singularize","args":["money"],"kwargs":{},"result":"money","error":null,"state":null}
+{"fn":"inflection:singularize","args":["rice"],"kwargs":{},"result":"rice","error":null,"state":null}
+{"fn":"inflection:singularize","args":["series"],"kwargs":{},"result":"series","error":null,"state":null}
+{"fn":"inflection:singularize","args":["species"],"kwargs":{},"result":"species","error":null,"state":null}
+{"fn":"inflection:singularize","args":["post"],"kwargs":{},"result":"post","error":null,"state":null}
+{"fn":"inflection:singularize","args":["person"],"kwargs":{},"result":"person","error":null,"state":null}
+{"fn":"inflection:singularize","args":["octopus"],"kwargs":{},"result":"octopus","error":null,"state":null}
+{"fn":"inflection:singularize","args":["status"],"kwargs":{},"result":"status","error":null,"state":null}
+{"fn":"inflection:singularize","args":["CamelOctopi"],"kwargs":{},"result":"CamelOctopus","error":null,"state":null}
+{"fn":"inflection:singularize","args":["the blue mailmen"],"kwargs":{},"result":"the blue mailman","error":null,"state":null}
+{"fn":"inflection:singularize","args":["data_entries"],"kwargs":{},"result":"data_entry","error":null,"state":null}
+{"fn":"inflection:singularize","args":["boxes\n"],"kwargs":{},"result":"box\n","error":null,"state":null}
+{"fn":"inflection:singularize","args":["sheep\n"],"kwargs":{},"result":"sheep\n","error":null,"state":null}
+{"fn":"inflection:singularize","args":["ÉCOLES"],"kwargs":{},"result":"ÉCOLE","error":null,"state":null}
+{"fn":"inflection:singularize","args":["BOXESİ"],"kwargs":{},"result":"BOXESİ","error":null,"state":null}
+{"fn":"inflection:singularize","args":["ıves"],"kwargs":{},"result":"ıfe","error":null,"state":null}
+{"fn":"inflection:singularize","args":[""],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:singularize","args":[5],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:singularize","args":[["posts"]],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:singularize","args":[false],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:tableize","args":["RawScaledScorer"],"kwargs":{},"result":"raw_scaled_scorers","error":null,"state":null}
+{"fn":"inflection:tableize","args":["RawScaledScorer"],"kwargs":{},"result":"raw_scaled_scorers","error":null,"state":null}
+{"fn":"inflection:tableize","args":["EggAndHam"],"kwargs":{},"result":"egg_and_hams","error":null,"state":null}
+{"fn":"inflection:tableize","args":["FancyCategory"],"kwargs":{},"result":"fancy_categories","error":null,"state":null}
+{"fn":"inflection:tableize","args":["Person"],"kwargs":{},"result":"people","error":null,"state":null}
+{"fn":"inflection:tableize","args":["fancy-category"],"kwargs":{},"result":"fancy_categories","error":null,"state":null}
+{"fn":"inflection:tableize","args":["egg-and-ham"],"kwargs":{},"result":"egg_and_hams","error":null,"state":null}
+{"fn":"inflection:tableize","args":["Sheep"],"kwargs":{},"result":"sheep","error":null,"state":null}
+{"fn":"inflection:tableize","args":["Equipment"],"kwargs":{},"result":"equipment","error":null,"state":null}
+{"fn":"inflection:tableize","args":[""],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:tableize","args":[5],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:tableize","args":[["x"]],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:titleize","args":["man from the boondocks"],"kwargs":{},"result":"Man From The Boondocks","error":null,"state":null}
+{"fn":"inflection:titleize","args":["man from the boondocks"],"kwargs":{},"result":"Man From The Boondocks","error":null,"state":null}
+{"fn":"inflection:titleize","args":["x-men: the last stand"],"kwargs":{},"result":"X Men: The Last Stand","error":null,"state":null}
+{"fn":"inflection:titleize","args":["TheManWithoutAPast"],"kwargs":{},"result":"The Man Without A Past","error":null,"state":null}
+{"fn":"inflection:titleize","args":["raiders_of_the_lost_ark"],"kwargs":{},"result":"Raiders Of The Lost Ark","error":null,"state":null}
+{"fn":"inflection:titleize","args":["string's 'quoted'"],"kwargs":{},"result":"String's 'Quoted'","error":null,"state":null}
+{"fn":"inflection:titleize","args":["o'neil's code"],"kwargs":{},"result":"O'neil's Code","error":null,"state":null}
+{"fn":"inflection:titleize","args":["rock 'n' roll"],"kwargs":{},"result":"Rock 'N' Roll","error":null,"state":null}
+{"fn":"inflection:titleize","args":["ǆungla Ǆ"],"kwargs":{},"result":"ǅungla ǅ","error":null,"state":null}
+{"fn":"inflection:titleize","args":["ßo"],"kwargs":{},"result":"Sso","error":null,"state":null}
+{"fn":"inflection:titleize","args":["ａb"],"kwargs":{},"result":"Ａb","error":null,"state":null}
+{"fn":"inflection:titleize","args":["ⓐbc"],"kwargs":{},"result":"ⒶBc","error":null,"state":null}
+{"fn":"inflection:titleize","args":["aⒶ"],"kwargs":{},"result":"Aⓐ","error":null,"state":null}
+{"fn":"inflection:titleize","args":[""],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:titleize","args":[5],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:titleize","args":[["x"]],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:transliterate","args":["älämölö"],"kwargs":{},"result":"alamolo","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["älämölö"],"kwargs":{},"result":"alamolo","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["Ærøskøbing"],"kwargs":{},"result":"rskbing","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["Łódź"],"kwargs":{},"result":"odz","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["ﬁ"],"kwargs":{},"result":"fi","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["①"],"kwargs":{},"result":"1","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["ＡＢ"],"kwargs":{},"result":"AB","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["½"],"kwargs":{},"result":"12","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["Ω"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["plain"],"kwargs":{},"result":"plain","error":null,"state":null}
+{"fn":"inflection:transliterate","args":[""],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["\t\n"],"kwargs":{},"result":"\t\n","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["中"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["😀"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["Ж"],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:transliterate","args":[5],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:transliterate","args":[["x"]],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:underscore","args":["DeviceType"],"kwargs":{},"result":"device_type","error":null,"state":null}
+{"fn":"inflection:underscore","args":["DeviceType"],"kwargs":{},"result":"device_type","error":null,"state":null}
+{"fn":"inflection:underscore","args":["IOError"],"kwargs":{},"result":"io_error","error":null,"state":null}
+{"fn":"inflection:underscore","args":["HTMLParser"],"kwargs":{},"result":"html_parser","error":null,"state":null}
+{"fn":"inflection:underscore","args":["deviceType2"],"kwargs":{},"result":"device_type2","error":null,"state":null}
+{"fn":"inflection:underscore","args":["ABC"],"kwargs":{},"result":"abc","error":null,"state":null}
+{"fn":"inflection:underscore","args":["foo-bar"],"kwargs":{},"result":"foo_bar","error":null,"state":null}
+{"fn":"inflection:underscore","args":["--"],"kwargs":{},"result":"__","error":null,"state":null}
+{"fn":"inflection:underscore","args":["device_type"],"kwargs":{},"result":"device_type","error":null,"state":null}
+{"fn":"inflection:underscore","args":["a"],"kwargs":{},"result":"a","error":null,"state":null}
+{"fn":"inflection:underscore","args":["ÉcoleÉté"],"kwargs":{},"result":"écoleété","error":null,"state":null}
+{"fn":"inflection:underscore","args":["İI"],"kwargs":{},"result":"i̇i","error":null,"state":null}
+{"fn":"inflection:underscore","args":["aİ"],"kwargs":{},"result":"ai̇","error":null,"state":null}
+{"fn":"inflection:underscore","args":[""],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"inflection:underscore","args":[5],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"inflection:underscore","args":[["x"]],"kwargs":{},"result":null,"error":"TypeError","state":null}

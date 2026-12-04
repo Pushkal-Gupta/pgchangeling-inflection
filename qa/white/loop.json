@@ -1,0 +1,66 @@
+{
+  "loops": [
+    {
+      "classes": {
+        "0": false,
+        "1": true,
+        "2": true,
+        "many": true
+      },
+      "entries": 4533,
+      "id": "inflection:pluralize@L303",
+      "infeasible": {},
+      "kind": "for",
+      "line": 303,
+      "max": 41
+    },
+    {
+      "classes": {
+        "0": false,
+        "1": true,
+        "2": true,
+        "many": true
+      },
+      "entries": 2843,
+      "id": "inflection:singularize@L331",
+      "infeasible": {},
+      "kind": "for",
+      "line": 331,
+      "max": 42
+    },
+    {
+      "classes": {
+        "0": false,
+        "1": true,
+        "2": true,
+        "many": true
+      },
+      "entries": 3355,
+      "id": "inflection:singularize@L327",
+      "infeasible": {},
+      "kind": "for",
+      "line": 327,
+      "max": 24
+    }
+  ],
+  "unreached": [
+    {
+      "id": "inflection:pluralize@L303:0",
+      "iterations": "0",
+      "loop": "inflection:pluralize@L303",
+      "reason": "Zero iterations are infeasible: PLURALS always holds its 64 rules, as no ported function changes it."
+    },
+    {
+      "id": "inflection:singularize@L331:0",
+      "iterations": "0",
+      "loop": "inflection:singularize@L331",
+      "reason": "Zero iterations are infeasible: SINGULARS always holds its rules, as no ported function changes it."
+    },
+    {
+      "id": "inflection:singularize@L327:0",
+      "iterations": "0",
+      "loop": "inflection:singularize@L327",
+      "reason": "Zero iterations are infeasible on these tapes: UNCOUNTABLES holds nine words unless a caller edits the module global, which the suite-state tape replays with the set on every call."
+    }
+  ]
+}

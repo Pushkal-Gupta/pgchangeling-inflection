@@ -1,12 +1,12 @@
 //! Shadow-replay adapter: one JSON request per line on stdin, one JSON answer per line on
-//! stdout. Requests look like {"fn": "inflection:<name>", "args": [...], "kwargs": {...}}.
-//! Answers are {"result": ...}, {"error": "<Python exception type>"} or {"unsupported": true}.
+//! stdout. Requests look like `{"fn": "inflection:<name>", "args": [...], "kwargs": {...}}`.
+//! Answers are `{"result": ...}`, `{"error": "<Python exception type>"}` or `{"unsupported": true}`.
 //!
 //! A request may carry the module globals as they stood before the call:
-//! {"state": {"inflection:UNCOUNTABLES": [words]}}. When it does, pluralize, singularize and
+//! `{"state": {"inflection:UNCOUNTABLES": [words]}}`. When it does, pluralize, singularize and
 //! tableize use exactly that uncountable set instead of the built-in one.
 
-use shapeshift_inflection as inf;
+use pgchangeling_inflection as inf;
 use inf::PyError;
 use serde_json::{json, Map, Value};
 use std::io::{self, BufRead, Write};
@@ -16,7 +16,7 @@ fn truthy(v: &Value) -> bool {
     match v {
         Value::Null => false,
         Value::Bool(b) => *b,
-        Value::Number(n) => n.as_f64().map_or(true, |f| f != 0.0),
+        Value::Number(n) => n.as_f64() != Some(0.0),
         Value::String(s) => !s.is_empty(),
         Value::Array(a) => !a.is_empty(),
         Value::Object(o) => !o.is_empty(),
@@ -24,7 +24,7 @@ fn truthy(v: &Value) -> bool {
 }
 
 /// Bind positional and keyword arguments to named parameters with defaults, as Python
-/// does; any mismatch is a TypeError.
+/// does; any mismatch is a `TypeError`.
 fn bind(params: &[(&str, Option<Value>)], args: &[Value], kwargs: &Map<String, Value>)
         -> Result<Vec<Value>, PyError> {
     if args.len() > params.len() {
@@ -47,6 +47,8 @@ fn bind(params: &[(&str, Option<Value>)], args: &[Value], kwargs: &Map<String, V
 }
 
 /// Python `repr(float)`.
+// Each cast to usize is of a positive `decpt` (or of `-decpt` where `decpt <= 0`).
+#[allow(clippy::cast_sign_loss)]
 fn py_float_repr(f: f64) -> String {
     if f.is_nan() {
         return "nan".into();
@@ -54,11 +56,11 @@ fn py_float_repr(f: f64) -> String {
     if f.is_infinite() {
         return if f > 0.0 { "inf".into() } else { "-inf".into() };
     }
-    let sci = format!("{:e}", f); // shortest round-trip digits, e.g. "-1.2345e3"
+    let sci = format!("{f:e}"); // shortest round-trip digits, e.g. "-1.2345e3"
     let (mant, exp) = sci.split_once('e').unwrap();
     let exp: i32 = exp.parse().unwrap();
     let neg = mant.starts_with('-');
-    let digits: String = mant.chars().filter(|c| c.is_ascii_digit()).collect();
+    let digits: String = mant.chars().filter(char::is_ascii_digit).collect();
     let decpt = exp + 1;
     let sign = if neg { "-" } else { "" };
     if decpt > -4 && decpt <= 16 {
@@ -69,7 +71,7 @@ fn py_float_repr(f: f64) -> String {
         } else {
             format!("{}.{}", &digits[..decpt as usize], &digits[decpt as usize..])
         };
-        format!("{}{}", sign, body)
+        format!("{sign}{body}")
     } else {
         let m = if digits.len() > 1 {
             format!("{}.{}", &digits[..1], &digits[1..])
@@ -82,6 +84,9 @@ fn py_float_repr(f: f64) -> String {
 }
 
 /// `abs(int(f)) % 100` for a finite float.
+// `t` is a whole number in [0, 9e18) where it is cast to u64, and each remainder cast to
+// u32 is below 100; the exponent field cast to i64 is 11 bits.
+#[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss, clippy::cast_possible_wrap)]
 fn float_mod100(f: f64) -> Result<u32, PyError> {
     if f.is_nan() {
         return Err(PyError::ValueError);
@@ -104,7 +109,8 @@ fn float_mod100(f: f64) -> Result<u32, PyError> {
     Ok(r as u32)
 }
 
-/// `abs(int(s)) % 100` for a decimal digit string (Python int() on str).
+/// `abs(int(s)) % 100` for a decimal digit string (Python `int()` on str), in any of the
+/// scripts whose digits Python reads.
 fn str_mod100(s: &str) -> Result<u32, PyError> {
     let s = s.trim_matches(|c: char| c.is_whitespace());
     let s = s.strip_prefix(['+', '-']).unwrap_or(s);
@@ -114,7 +120,7 @@ fn str_mod100(s: &str) -> Result<u32, PyError> {
     let digits: Vec<u32> = s
         .chars()
         .filter(|&c| c != '_')
-        .map(|c| c.to_digit(10).ok_or(PyError::ValueError))
+        .map(|c| inf::py_decimal_digit(c).ok_or(PyError::ValueError))
         .collect::<Result<_, _>>()?;
     Ok(digits.iter().fold(0, |acc, d| (acc * 10 + d) % 100))
 }
@@ -122,7 +128,7 @@ fn str_mod100(s: &str) -> Result<u32, PyError> {
 /// For ordinal/ordinalize: (|int(number)| % 100, str(number)).
 fn ordinal_arg(v: &Value) -> Result<(u32, String), PyError> {
     match v {
-        Value::Bool(b) => Ok((*b as u32, if *b { "True" } else { "False" }.into())),
+        Value::Bool(b) => Ok((u32::from(*b), if *b { "True" } else { "False" }.into())),
         Value::Number(n) => {
             let text = n.to_string();
             if text.contains(['.', 'e', 'E']) {
@@ -245,7 +251,7 @@ fn main() {
             continue;
         }
         let a = answer(&line);
-        writeln!(out, "{}", a).unwrap();
+        writeln!(out, "{a}").unwrap();
         out.flush().unwrap();
     }
 }

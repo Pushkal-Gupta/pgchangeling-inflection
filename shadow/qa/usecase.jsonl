@@ -1,0 +1,25 @@
+{"fn":"inflection:tableize","args":["RawScaledScorer"],"kwargs":{},"result":"raw_scaled_scorers","error":null,"state":null}
+{"fn":"inflection:singularize","args":["raw_scaled_scorers"],"kwargs":{},"result":"raw_scaled_scorer","error":null,"state":null}
+{"fn":"inflection:camelize","args":["raw_scaled_scorer"],"kwargs":{},"result":"RawScaledScorer","error":null,"state":null}
+{"fn":"inflection:underscore","args":["authorId"],"kwargs":{},"result":"author_id","error":null,"state":null}
+{"fn":"inflection:humanize","args":["author_id"],"kwargs":{},"result":"Author","error":null,"state":null}
+{"fn":"inflection:titleize","args":["author_id"],"kwargs":{},"result":"Author","error":null,"state":null}
+{"fn":"inflection:transliterate","args":["Café à Montréal"],"kwargs":{},"result":"Cafe a Montreal","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Café à Montréal"],"kwargs":{},"result":"cafe-a-montreal","error":null,"state":null}
+{"fn":"inflection:parameterize","args":["Café à Montréal"],"kwargs":{"separator":"_"},"result":"cafe_a_montreal","error":null,"state":null}
+{"fn":"inflection:dasherize","args":["cafe_a_montreal"],"kwargs":{},"result":"cafe-a-montreal","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[1],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[2],"kwargs":{},"result":"2nd","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[3],"kwargs":{},"result":"3rd","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[11],"kwargs":{},"result":"11th","error":null,"state":null}
+{"fn":"inflection:ordinalize","args":[112],"kwargs":{},"result":"112th","error":null,"state":null}
+{"fn":"inflection:ordinal","args":[1021],"kwargs":{},"result":"st","error":null,"state":null}
+{"fn":"inflection:camelize","args":["io_error"],"kwargs":{},"result":"IoError","error":null,"state":null}
+{"fn":"inflection:underscore","args":["IoError"],"kwargs":{},"result":"io_error","error":null,"state":null}
+{"fn":"inflection:camelize","args":["io_error"],"kwargs":{"uppercase_first_letter":false},"result":"ioError","error":null,"state":null}
+{"fn":"inflection:underscore","args":["ioError"],"kwargs":{},"result":"io_error","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["person"],"kwargs":{},"result":"people","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["sheep"],"kwargs":{},"result":"sheep","error":null,"state":null}
+{"fn":"inflection:singularize","args":["people"],"kwargs":{},"result":"person","error":null,"state":null}
+{"fn":"inflection:pluralize","args":["octopus"],"kwargs":{},"result":"octopi","error":null,"state":null}
+{"fn":"inflection:singularize","args":["octopi"],"kwargs":{},"result":"octopus","error":null,"state":null}
