@@ -1,12 +1,13 @@
 #!/bin/sh
 # Reproduce the proof in shadow/verification.json.
 #
-#   ./verify.sh          cargo test, build the adapter, replay every tape with pgchangeling
+#   ./verify.sh          cargo test (the adapter's own tests too), build the adapter, replay every tape with pgchangeling
 #                        and check each tape's SHA-256, calls and matched calls against
 #                        shadow/verification.json (`pgchangeling manifest check`)
 #   ./verify.sh --full   also record the tapes again from inflection 0.5.1 on Python 3.14.7
 #                        in a fresh environment, require them to be identical byte for
-#                        byte, and print inflection's branch coverage while each ran
+#                        byte, print inflection's branch coverage while each ran, and
+#                        require src/tables.rs to be what that Python generates
 #
 # Needs cargo and pgchangeling (`pip install pgchangeling`; set PGCHANGELING to another
 # command, such as "uvx pgchangeling"). --full also needs uv, git and network access; it
@@ -17,7 +18,7 @@ cd "$(dirname "$0")"
 here=$(pwd)
 pgchangeling=${PGCHANGELING:-pgchangeling}
 
-cargo test --release
+cargo test --release --features adapter
 cargo build --release --features adapter --bin pgchangeling-adapter
 # shadow/superseded/suite-tape.jsonl holds the suite calls without the global they read;
 # two of its calls differ by design (README, "Tapes"), so its replay is printed, not gated.
@@ -63,6 +64,9 @@ export PYTHONDONTWRITEBYTECODE=1
 "$py" shadow/gen_random_tape.py "$work/tests" "$work/tapes/random-tape.jsonl" --coverage
 "$py" shadow/gen_edge_tape.py "$work/tests" "$work/tapes/edge-tape.jsonl" --coverage
 "$py" shadow/gen_kill_tape.py "$work/tests" "$work/tapes/kill-tape.jsonl" --coverage
+"$py" shadow/gen_audit_tape.py "$work/tests" "$work/tapes/audit-tape.jsonl" --coverage
+# Every Unicode table the port reads comes from this Python, code point by code point.
+"$py" shadow/gen_unicode_tables.py --check
 
 # The plain suite tape was recorded before the recorder wrote "state": null on calls
 # without state; that field is dropped before comparing it.

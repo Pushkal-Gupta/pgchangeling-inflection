@@ -1,9 +1,9 @@
 [package]
 name = "pgchangeling-inflection"
-version = "0.2.1"
+version = "0.2.2"
 edition = "2021"
 license = "MIT"
-description = "Rust port of the Python inflection library (pluralize, singularize, camelize, underscore and more), proved by replaying 23,153 calls recorded from the Python original"
+description = "Rust port of the Python inflection library (pluralize, singularize, camelize, underscore and more), proved by replaying 57,116 calls recorded from the Python original"
 repository = "https://github.com/Pushkal-Gupta/pgchangeling-inflection"
 homepage = "https://changeling.pgremlin.com/ports/inflection"
 documentation = "https://docs.rs/pgchangeling-inflection"
@@ -15,7 +15,6 @@ exclude = ["/shadow", "/fuzz", "/deprecated", "/.github", "/target", "/verify.sh
 [dependencies]
 regex = "1.13.2"
 serde_json = { version = "1.0.154", features = ["arbitrary_precision"], optional = true }
-unicode-normalization = "0.1.26"
 
 # The replay adapter and the speed check are tools for this repository, not part of the
 # library: they build only with `--features adapter`, so a dependent never pulls in

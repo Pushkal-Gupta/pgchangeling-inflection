@@ -109,8 +109,13 @@ fn float_mod100(f: f64) -> Result<u32, PyError> {
     Ok(r as u32)
 }
 
+/// Python's default `sys.int_max_str_digits`: `int()` of a string with more digits raises
+/// `ValueError`, and so does `str()` of an int that long.
+const INT_MAX_STR_DIGITS: usize = 4300;
+
 /// `abs(int(s)) % 100` for a decimal digit string (Python `int()` on str), in any of the
-/// scripts whose digits Python reads.
+/// scripts whose digits Python reads. More than 4,300 digits is a `ValueError`; signs,
+/// whitespace and underscores do not count, leading zeros do.
 fn str_mod100(s: &str) -> Result<u32, PyError> {
     let s = s.trim_matches(|c: char| c.is_whitespace());
     let s = s.strip_prefix(['+', '-']).unwrap_or(s);
@@ -122,6 +127,9 @@ fn str_mod100(s: &str) -> Result<u32, PyError> {
         .filter(|&c| c != '_')
         .map(|c| inf::py_decimal_digit(c).ok_or(PyError::ValueError))
         .collect::<Result<_, _>>()?;
+    if digits.len() > INT_MAX_STR_DIGITS {
+        return Err(PyError::ValueError);
+    }
     Ok(digits.iter().fold(0, |acc, d| (acc * 10 + d) % 100))
 }
 
@@ -135,8 +143,9 @@ fn ordinal_arg(v: &Value) -> Result<(u32, String), PyError> {
                 let f: f64 = text.parse().map_err(|_| PyError::ValueError)?;
                 Ok((float_mod100(f)?, py_float_repr(f)))
             } else {
-                let m = str_mod100(&text)?;
+                // An int: no digit limit on reading it, only on formatting it (ordinalize).
                 let mag = text.trim_start_matches('-');
+                let m = mag.bytes().fold(0, |acc, d| (acc * 10 + u32::from(d - b'0')) % 100);
                 let display = if mag.chars().all(|c| c == '0') { "0".to_string() } else { text };
                 Ok((m, display))
             }
@@ -202,8 +211,14 @@ fn call(name: &str, args: &[Value], kwargs: &Map<String, Value>,
         }),
         "ordinalize" => one("number").and_then(|n| match small_int(&n) {
             Some(i) => Ok(json!(inf::ordinalize(i))),
-            None => ordinal_arg(&n)
-                .map(|(m, d)| json!(format!("{}{}", d, inf::ordinal_suffix_mod100(m)))),
+            None => ordinal_arg(&n).and_then(|(m, d)| {
+                // str() of an int refuses more than 4,300 digits.
+                let int = n.as_number().is_some_and(|x| !x.to_string().contains(['.', 'e', 'E']));
+                if int && d.trim_start_matches('-').len() > INT_MAX_STR_DIGITS {
+                    return Err(PyError::ValueError);
+                }
+                Ok(json!(format!("{}{}", d, inf::ordinal_suffix_mod100(m))))
+            }),
         }),
         "parameterize" => (|| {
             let b = bind(&[("string", None), ("separator", Some(json!("-")))], args, kwargs)?;
@@ -264,5 +279,32 @@ fn main() {
         let a = answer(&line);
         writeln!(out, "{a}").unwrap();
         out.flush().unwrap();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::answer;
+    use serde_json::json;
+
+    fn ask(fn_name: &str, arg: &str) -> serde_json::Value {
+        answer(&format!(r#"{{"fn": "inflection:{fn_name}", "args": [{arg}], "kwargs": {{}}}}"#))
+    }
+
+    /// Python's `int()` reads at most 4,300 digits from a string; an int argument has no
+    /// limit for ordinal, but ordinalize formats it with `str()`, which has the same limit.
+    /// A tape cannot hold an int that long (Python's json refuses it), so it is tested here.
+    #[test]
+    fn the_int_digit_limit() {
+        let digits = |n: usize| "1".repeat(n);
+        assert_eq!(ask("ordinal", &format!("\"{}\"", digits(4300))), json!({"result": "th"}));
+        assert_eq!(ask("ordinal", &format!("\"{}\"", digits(4301))), json!({"error": "ValueError"}));
+        assert_eq!(ask("ordinalize", &format!("\"{}\"", digits(4301))),
+                   json!({"error": "ValueError"}));
+        assert_eq!(ask("ordinal", &digits(4301)), json!({"result": "th"}));
+        assert_eq!(ask("ordinal", &format!("-{}2", digits(5000))), json!({"result": "th"}));
+        assert_eq!(ask("ordinalize", &digits(4300)),
+                   json!({"result": format!("{}th", digits(4300))}));
+        assert_eq!(ask("ordinalize", &digits(4301)), json!({"error": "ValueError"}));
     }
 }

@@ -27,7 +27,6 @@ mod tables;
 use regex::{Captures, Regex};
 use std::fmt::Write as _;
 use std::sync::OnceLock;
-use unicode_normalization::UnicodeNormalization;
 
 /// The Python exception type the original would raise.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -60,7 +59,38 @@ impl PyError {
 // Python regex emulation
 // ---------------------------------------------------------------------------------------
 
-const PY_WORD: &str = r"\p{L}\p{N}_";
+/// Python's `\w` as the members of a `regex` class: `str.isalnum()` and `_`. `\d` and `\s`
+/// likewise are `str.isdecimal()` and `str.isspace()`. All three come from the reference
+/// Python's tables (`src/tables.rs`), not from `regex`'s own Unicode data.
+fn py_class(escape: char) -> &'static str {
+    static W: OnceLock<String> = OnceLock::new();
+    static D: OnceLock<String> = OnceLock::new();
+    static S: OnceLock<String> = OnceLock::new();
+    let members = |table: &[(u32, u32)], extra: &str| -> String {
+        let mut out = String::from(extra);
+        for &(a, b) in table {
+            let _ = write!(out, r"\x{{{a:x}}}-\x{{{b:x}}}");
+        }
+        out
+    };
+    match escape {
+        'w' => W.get_or_init(|| members(tables::ALNUM, "_")),
+        'd' => D.get_or_init(|| members(tables::DECIMAL, "")),
+        _ => S.get_or_init(|| members(tables::SPACE, "")),
+    }
+}
+
+/// Whether `c` lies in one of the sorted, disjoint ranges of `table`.
+fn in_ranges(table: &[(u32, u32)], c: char) -> bool {
+    let cp = u32::from(c);
+    let i = table.partition_point(|&(a, _)| a <= cp);
+    i > 0 && cp <= table[i - 1].1
+}
+
+/// The entry for `c` in a sorted char map.
+fn map_char(table: &'static [(char, &'static str)], c: char) -> Option<&'static str> {
+    table.binary_search_by(|(k, _)| k.cmp(&c)).ok().map(|i| table[i].1)
+}
 
 /// Under `(?i)`, Python's `re` treats these four as one letter; `regex` does not.
 fn is_i_like(c: char) -> bool {
@@ -127,13 +157,13 @@ fn translate_class(chars: &[char], mut k: usize, ci: bool) -> Result<(String, us
         if c == '\\' {
             let n = at(k + 1)?;
             match n {
-                'w' => {
-                    class.push_str(PY_WORD);
-                    has_i = true;
+                'w' | 'd' | 's' => {
+                    class.push_str(py_class(n));
+                    has_i |= n == 'w';
                 }
-                'W' => {
+                'W' | 'D' | 'S' => {
                     class.push_str("[^");
-                    class.push_str(PY_WORD);
+                    class.push_str(py_class(n.to_ascii_lowercase()));
                     class.push(']');
                 }
                 // Inside a class Python reads `\b` as a backspace.
@@ -282,14 +312,14 @@ fn translate_escape(chars: &[char], k: usize, ci: bool, out: &mut String)
     let mut next = k + 2;
     match n {
         'Z' => out.push_str(r"\z"),
-        'w' => {
+        'w' | 'd' | 's' => {
             out.push('[');
-            out.push_str(PY_WORD);
+            out.push_str(py_class(n));
             out.push(']');
         }
-        'W' => {
+        'W' | 'D' | 'S' => {
             out.push_str("[^");
-            out.push_str(PY_WORD);
+            out.push_str(py_class(n.to_ascii_lowercase()));
             out.push(']');
         }
         '0' => next = push_nul_escape(chars, k, out),
@@ -387,7 +417,20 @@ fn translate_group_start(chars: &[char], k: usize, out: &mut String) -> Result<u
             if at(j)? != ':' {
                 return Err(PyError::PatternError);
             }
-            out.extend(&chars[k..=j]);
+            // Python reads a flag repeated on one side of the `-` once; `regex` refuses
+            // the repeat, so each side keeps its first copy of each flag.
+            out.push_str("(?");
+            let mut side = String::new();
+            for &f in &chars[k + 2..j] {
+                if f == '-' {
+                    out.push_str(&std::mem::take(&mut side));
+                    out.push('-');
+                } else if !side.contains(f) {
+                    side.push(f);
+                }
+            }
+            out.push_str(&side);
+            out.push(':');
             Ok(j + 1)
         }
         ':' | '=' | '!' | '>' | 'P' | '(' | '<' => {
@@ -499,16 +542,7 @@ struct Rule {
 }
 
 fn is_py_word(c: char) -> bool {
-    static RE: OnceLock<Regex> = OnceLock::new();
-    if c == '_' || c.is_ascii_alphanumeric() {
-        return true;
-    }
-    if c.is_ascii() {
-        return false;
-    }
-    let re = RE.get_or_init(|| Regex::new(r"^[\p{L}\p{N}]$").unwrap());
-    let mut buf = [0u8; 4];
-    re.is_match(c.encode_utf8(&mut buf))
+    c == '_' || in_ranges(tables::ALNUM, c)
 }
 
 // ---------------------------------------------------------------------------------------
@@ -516,26 +550,57 @@ fn is_py_word(c: char) -> bool {
 // ---------------------------------------------------------------------------------------
 
 fn is_cased(c: char) -> bool {
-    c.is_lowercase() || c.is_uppercase() || tables::LT.binary_search(&c).is_ok()
+    in_ranges(tables::CASED, c)
+}
+
+fn upper_char(c: char, out: &mut String) {
+    match map_char(tables::UPPER_MAP, c) {
+        Some(u) => out.push_str(u),
+        None => out.push(c),
+    }
 }
 
 fn title_char(c: char, out: &mut String) {
-    match tables::TITLE_MAP.binary_search_by(|(k, _)| k.cmp(&c)) {
-        Ok(i) => out.push_str(tables::TITLE_MAP[i].1),
-        Err(_) => out.extend(c.to_uppercase()),
+    match map_char(tables::TITLE_MAP, c) {
+        Some(t) => out.push_str(t),
+        None => upper_char(c, out),
     }
 }
 
-/// Lowercase `chars[i]` in context (Greek final sigma), as `str.lower()` does.
+/// Lowercase `chars[i]` in context, as `str.lower()` does: a capital sigma after a cased
+/// character and not before one, case-ignorable characters skipped, is final.
 fn lower_in_context(chars: &[char], i: usize, out: &mut String) {
     let c = chars[i];
-    if c != '\u{3a3}' {
-        out.extend(c.to_lowercase());
+    if c == '\u{3a3}' {
+        let ignorable = |c: &&char| in_ranges(tables::CASE_IGNORABLE, **c);
+        let before = chars[..i].iter().rev().find(|c| !ignorable(c)).is_some_and(|&c| is_cased(c));
+        let after = chars[i + 1..].iter().find(|c| !ignorable(c)).is_some_and(|&c| is_cased(c));
+        out.push(if before && !after { '\u{3c2}' } else { '\u{3c3}' });
         return;
     }
-    let whole: String = chars.iter().collect::<String>().to_lowercase();
-    let offset = chars[..i].iter().collect::<String>().to_lowercase().len();
-    out.push(whole[offset..].chars().next().unwrap());
+    match map_char(tables::LOWER_MAP, c) {
+        Some(l) => out.push_str(l),
+        None => out.push(c),
+    }
+}
+
+/// Python `str.lower()`.
+fn py_lower(s: &str) -> String {
+    let chars: Vec<char> = s.chars().collect();
+    let mut out = String::with_capacity(s.len());
+    for i in 0..chars.len() {
+        lower_in_context(&chars, i, &mut out);
+    }
+    out
+}
+
+/// Python `str.upper()`.
+fn py_upper(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    for c in s.chars() {
+        upper_char(c, &mut out);
+    }
+    out
 }
 
 /// Python `str.title()`.
@@ -815,10 +880,10 @@ pub fn camelize(string: &str, uppercase_first_letter: bool) -> Result<String, Py
     static RE: OnceLock<PyRe> = OnceLock::new();
     if uppercase_first_letter {
         let re = RE.get_or_init(|| PyRe::new(r"(?:^|_)(.)"));
-        Ok(re.sub_with(string, |c| c[1].to_uppercase()))
+        Ok(re.sub_with(string, |c| py_upper(&c[1])))
     } else {
         let first = string.chars().next().ok_or(PyError::IndexError)?;
-        let mut out: String = first.to_lowercase().collect();
+        let mut out = py_lower(first.encode_utf8(&mut [0u8; 4]));
         out.extend(camelize(string, true)?.chars().skip(1));
         Ok(out)
     }
@@ -838,8 +903,8 @@ pub fn humanize(word: &str) -> String {
     });
     let word = id.sub_with(word, |_| String::new());
     let word = word.replace('_', " ");
-    let word = lower.sub_with(&word, |c| c[1].to_lowercase());
-    first.sub_with(&word, |c| c[0].to_uppercase())
+    let word = lower.sub_with(&word, |c| py_lower(&c[1]));
+    first.sub_with(&word, |c| py_upper(&c[0]))
 }
 
 /// The ordinal suffix for `|number| % 100`.
@@ -986,8 +1051,9 @@ fn parse_py_template(t: &str) -> Result<Vec<Piece>, PyError> {
 
 /// Python `str.isidentifier()`: `_` or `XID_Start`, then `XID_Continue`.
 fn is_identifier(s: &str) -> bool {
-    static RE: OnceLock<Regex> = OnceLock::new();
-    RE.get_or_init(|| Regex::new(r"^[_\p{XID_Start}]\p{XID_Continue}*$").unwrap()).is_match(s)
+    let mut chars = s.chars();
+    chars.next().is_some_and(|c| in_ranges(tables::XID_START, c))
+        && chars.all(|c| in_ranges(tables::XID_CONTINUE, c))
 }
 
 fn expand_pieces(pieces: &[Piece], whole: &str) -> String {
@@ -1021,7 +1087,7 @@ pub fn parameterize(string: &str, separator: &str) -> Result<String, PyError> {
         string = collapse_repeats(&string, sep_chars.as_str(), last, &pieces);
         string = trim_separator(&string, separator)?;
     }
-    Ok(string.to_lowercase())
+    Ok(py_lower(&string))
 }
 
 /// `re.sub(re.escape(sep) + "{2,}", template, s)`: the separator without its last
@@ -1160,7 +1226,7 @@ pub fn pluralize(word: &str) -> String {
 /// `pluralize` with the given uncountable set in place of the built-in one.
 #[must_use]
 pub fn pluralize_with(word: &str, uncountables: &Uncountables) -> String {
-    if word.is_empty() || uncountables.contains(&word.to_lowercase()) {
+    if word.is_empty() || uncountables.contains(&py_lower(word)) {
         return word.to_string();
     }
     apply_rules(&inflector().plurals, word)
@@ -1239,7 +1305,17 @@ pub fn titleize(word: &str) -> String {
 /// Replace non-ASCII characters with an ASCII approximation, dropping the rest.
 #[must_use]
 pub fn transliterate(string: &str) -> String {
-    string.nfkd().filter(char::is_ascii).collect()
+    // NFKD then dropping what is not ASCII: canonical reordering moves only combining
+    // marks, never an ASCII character, so each character can be decomposed on its own.
+    let mut out = String::with_capacity(string.len());
+    for c in string.chars() {
+        if c.is_ascii() {
+            out.push(c);
+        } else if let Some(a) = map_char(tables::NFKD_ASCII, c) {
+            out.push_str(a);
+        }
+    }
+    out
 }
 
 /// An underscored, lowercase form of the expression.
@@ -1250,7 +1326,7 @@ pub fn underscore(word: &str) -> String {
     });
     let word = a.sub_template(word, "${1}_${2}");
     let word = b.sub_template(&word, "${1}_${2}");
-    word.replace('-', "_").to_lowercase()
+    py_lower(&word.replace('-', "_"))
 }
 
 #[cfg(test)]

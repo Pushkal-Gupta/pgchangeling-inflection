@@ -22,6 +22,15 @@
   ],
   "tapes": [
     {
+      "file": "shadow/audit-tape.jsonl",
+      "role": "edge",
+      "sha256": "27967d9e15366d69e28366adc1c5c90c0cd67e5ab2a215fe2e8f27beabca9d38",
+      "calls": 33963,
+      "matched": 33963,
+      "seed": null,
+      "origin": "python shadow/gen_audit_tape.py <folder> OUT: the two defects the independent audit of December 2026 found and the inputs around them. ordinal and ordinalize of strings past Python's 4,300-digit int() limit (signs, whitespace, underscores, leading zeros, Arabic-Indic and full-width digits); every character Python 3.14.7 lowercases, uppercases or titlecases, or that is cased, through underscore, titleize and camelize; every character whose NFKD leaves ASCII through transliterate and parameterize; every cased or case-ignorable character before and after a capital sigma; every space and decimal digit through humanize and ordinal. Recorded twice, byte for byte the same"
+    },
+    {
       "file": "shadow/edge-tape.jsonl",
       "role": "edge",
       "sha256": "2fa1a45a2a5ed4668b00899ef3ea4b571bc3543c991b022a143f1c1cd5c86747",
@@ -102,11 +111,11 @@
   ],
   "divergences": [
     {
-      "what": "pluralize and tableize while UNCOUNTABLES holds a word that is not a valid regular expression, such as '(': the original answers ('dogs'), the port raises PatternError",
-      "why": "the original compares words with the set and only singularize compiles them; Uncountables::new compiles every word up front; no tape holds such a call"
+      "what": "pluralize and tableize while UNCOUNTABLES holds a word that is not a valid regular expression, such as '(': the original answers ('dogs'), the port raises PatternError. singularize with such a set: the original searches the words in the set's iteration order (which follows the string hash seed) and answers as soon as an earlier word matches, raising PatternError only when it reaches the invalid word; the port raises PatternError for any call with that set. For example, with UNCOUNTABLES = {'', '(', 'ſ', 'σ'}, singularize('people') is 'people' in Python (on each of the 41 hash seeds 0 to 40 tried: the empty word, whose hash is always 0, comes first and matches) and PatternError in the port",
+      "why": "the original compares words with the set and compiles them only inside singularize, one at a time; Uncountables::new compiles every word up front; no tape in shadow/ holds such a call"
     },
     {
-      "what": "singularize while UNCOUNTABLES holds a word that uses Python pattern syntax the regex crate lacks: lookarounds ((?=, (?!, (?<=, (?<!), atomic groups ((?>), backreferences (\\1, (?P=name)), \\N{name}, possessive repeats (a*+), the flags a and L, and octal escapes other than \\0; Python answers, the port raises PatternError. \\b and \\B use the regex crate's word characters, which differ from Python's outside letters, numbers and _ (marks, connector punctuation)",
+      "what": "singularize while UNCOUNTABLES holds a word that uses Python pattern syntax the regex crate lacks: lookarounds ((?=, (?!, (?<=, (?<!), atomic groups ((?>), backreferences (\\1, (?P=name)), \\N{name}, possessive repeats (a*+), the flags a and L, and octal escapes other than \\0; Python answers, the port raises PatternError. \\b and \\B use the regex crate's word characters, which differ from Python's outside letters, numbers and _ (marks, connector punctuation). Under (?i), a non-ASCII character in such a word matches its case partners by the regex crate's simple case folding (Unicode 16.0 in regex-syntax 0.8.12, the version Cargo.lock holds), not by Python's own folding tables",
       "why": "the port runs uncountable words on the regex crate, which has no backtracking; a fuzz of 32,000 random pattern words (singularize on 11 words each) found 41 words that differ after the fix, all of these kinds; no tape holds such a call"
     }
   ],
@@ -359,7 +368,8 @@
     ],
     "timeouts_judged": "all detected: each stops a loop from advancing (a counter that no longer moves or moves back); each hangs, past 5 s, on a call the original answers, from the suite, edge or kill tape",
     "reviewed_score": 1.0,
-    "reviewed_score_rule": "(killed + timeouts judged detected) / (mutants - unviable - equivalent by build output - survivors judged equivalent)"
+    "reviewed_score_rule": "(killed + timeouts judged detected) / (mutants - unviable - equivalent by build output - survivors judged equivalent)",
+    "measured_on": "the 0.2.1 source (commit 1d82166); the line numbers of the survivors are that source's. Not run again on 0.2.2, whose Unicode tables, final sigma rule, digit limit and scoped-flag change are covered by the audit tape and unit tests instead"
   },
   "coverage": {
     "tool": "coverage.py 7.18.0 --branch",
@@ -375,6 +385,16 @@
       22
     ],
     "by_tape": {
+      "shadow/audit-tape.jsonl": {
+        "lines": [
+          65,
+          81
+        ],
+        "branches": [
+          6,
+          22
+        ]
+      },
       "shadow/edge-tape.jsonl": {
         "lines": [
           80,

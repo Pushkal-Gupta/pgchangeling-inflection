@@ -250,3 +250,33 @@ fn python_only_pattern_syntax_is_refused_not_misread() {
         assert_eq!(Uncountables::new([word]).err(), Some(PyError::PatternError), "{word:?}");
     }
 }
+
+/// Case mapping, decomposition and character classes come from the reference Python
+/// (3.14.7, Unicode 16.0), not from the Rust toolchain or a crate: these characters are new
+/// in Unicode 17, or their case partner is, and Python 3.14.7 leaves them as they are.
+#[test]
+fn unicode_follows_the_reference_python_not_the_toolchain() {
+    assert_eq!(underscore("\u{a7ce}"), "\u{a7ce}");
+    assert_eq!(titleize("\u{a7d3}"), "\u{a7d3}");
+    assert_eq!(camelize("\u{a7d4}", false).unwrap(), "\u{a7d4}");
+    assert_eq!(camelize("\u{16e9d}_x", true).unwrap(), "\u{16e9d}X");
+    assert_eq!(transliterate("\u{209d}"), "");
+    assert_eq!(parameterize("\u{a7f1}", "-").unwrap(), "");
+    // The final sigma rule, with Python's Cased and Case_Ignorable.
+    assert_eq!(underscore("A\u{3a3}"), "a\u{3c2}");
+    assert_eq!(underscore("A\u{3a3}\u{345}"), "a\u{3c2}\u{345}");
+}
+
+/// Python takes a flag repeated in a scoped group, `(?ii:c)`, as given once; `regex`
+/// refuses the repeat, so the translator drops it. A flag turned on and off is still an
+/// error on both sides.
+#[test]
+fn a_repeated_scoped_flag_is_read_once() {
+    let on = Uncountables::new(["(?ii:c)ats"]).unwrap();
+    assert_eq!(singularize_with("Cats", &on), "Cats");
+    assert_eq!(singularize_with("dogs", &on), "dog");
+    let off = Uncountables::new(["(?-ii:c)ats"]).unwrap();
+    assert_eq!(singularize_with("Cats", &off), "Cat");
+    assert_eq!(singularize_with("cats", &off), "cats");
+    assert_eq!(Uncountables::new(["(?i-i:c)"]).err(), Some(PyError::PatternError));
+}

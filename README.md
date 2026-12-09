@@ -5,7 +5,7 @@
 A Rust port (crate `pgchangeling-inflection`) of the Python package
 [inflection](https://pypi.org/project/inflection/) 0.5.1: `camelize`, `dasherize`,
 `humanize`, `ordinal`, `ordinalize`, `parameterize`, `pluralize`, `singularize`,
-`tableize`, `titleize`, `transliterate` and `underscore`. It is proved by replaying 23,153
+`tableize`, `titleize`, `transliterate` and `underscore`. It is proved by replaying 57,116
 calls recorded from the Python original. It is a worked example of
 [PGchangeling](https://changeling.pgremlin.com), the replay check in PGoblin
 ([pgremlin.com](https://pgremlin.com)): record what the old code really did, replay it on
@@ -61,10 +61,23 @@ replayed with PGchangeling (`pip install pgchangeling`), as the next sections sh
 ## What was ported
 
 The port keeps the Python behaviour that comes from `re` and `str`: `$` also matches before
-a final newline, `(?i)` treats U+0130 and U+0131 as forms of `i`, `\w` and `\b` use
-Python's word characters, `titleize` uses titlecase mappings (the table in
-`src/tables.rs`, generated from Python 3.14, Unicode 16.0), and a `\g<name>` in a
-`parameterize` separator is checked as Python checks an identifier.
+a final newline, `(?i)` treats U+0130 and U+0131 as forms of `i`, `\w`, `\d` and `\s` are
+Python's word, digit and space characters, `str.lower()` keeps Python's final sigma rule,
+`titleize` uses titlecase mappings, and a `\g<name>` in a `parameterize` separator is
+checked as Python checks an identifier.
+
+The reference Python is 3.14.7, whose Unicode database is 16.0.0. Every Unicode table the
+port reads comes from it: case mappings (lower, upper and title), Cased and
+Case_Ignorable, what NFKD leaves in ASCII (for `transliterate`), `str.isalnum()`,
+`str.isdecimal()`, `str.isspace()`, identifier characters, and the decimal digits `int()`
+reads. They are in `src/tables.rs`, written by `shadow/gen_unicode_tables.py` from that
+Python's `str` methods and `unicodedata`, and `./verify.sh --full` checks the file against
+the Python code point by code point. So the answers do not move with the Rust toolchain or
+a crate's Unicode version. Up to 0.2.1 case mapping came from Rust's standard library and
+NFKD from unicode-normalization, both Unicode 17.0 with Rust 1.99.0, and the port answered
+differently from its reference for characters new in Unicode 17 (below). A user on another
+Python version may see different answers for characters that version's Unicode database
+treats differently.
 
 The original's `UNCOUNTABLES` is a mutable module global. Here the built-in set is fixed,
 and `pluralize_with`, `singularize_with` and `tableize_with` take an `Uncountables` set in
@@ -99,17 +112,52 @@ tape holds:
 - An `UNCOUNTABLES` set that holds a word which is not a valid regular expression, such
   as `"("`. The original's `pluralize` and `tableize` only compare words against the set,
   so they still answer (`pluralize("dog")` is `"dogs"`); the port's `Uncountables::new`
-  refuses such a set with `PatternError`, so the adapter raises it for those calls. Both
-  sides raise `PatternError` from `singularize`, which searches with the words.
+  refuses such a set with `PatternError`, so the adapter raises it for those calls. The
+  original's `singularize` compiles the words one at a time, in the set's iteration order,
+  and answers as soon as one matches, so it raises `PatternError` only if it reaches the
+  invalid word first; the port raises it for any call with that set. With
+  `UNCOUNTABLES = {"", "(", "\u017f", "\u03c3"}`, `singularize("people")` is `"people"` in
+  Python (on each of the hash seeds 0 to 40: the empty word comes first and matches) and
+  `PatternError` in the port.
 - An `UNCOUNTABLES` word that uses pattern syntax the `regex` crate does not have:
   lookarounds (`(?=`, `(?!`, `(?<=`, `(?<!`), atomic groups (`(?>`), backreferences
   (`\1`, `(?P=name)`), `\N{name}`, possessive repeats (`a*+`), the flags `a` and `L`, and
   octal escapes other than `\0`. Python's `singularize` answers; the port raises
   `PatternError`. `\b` and `\B` inside such a word use the crate's word characters,
   which differ from Python's only outside letters, numbers and `_` (marks, connector
-  punctuation). A fuzz of 32,000 random pattern words, each tried with `singularize` on
-  eleven words, found 41 words that differ, all of these kinds; before the fix the
-  adapter panicked within the first 13 words of each of its eight batches.
+  punctuation). Under `(?i)`, a non-ASCII character in such a word matches its case
+  partners by the `regex` crate's simple case folding (Unicode 16.0 in regex-syntax
+  0.8.12, the version `Cargo.lock` holds), not by Python's own folding. A fuzz of 32,000
+  random pattern words, each tried with `singularize` on eleven words, found 41 words that
+  differ, all of these kinds; before the fix the adapter panicked within the first 13
+  words of each of its eight batches.
+
+Three divergences were found by an independent audit of 0.2.1 (December 2026), which
+replayed 857,769 calls it generated itself, with seeds the port never used and a sweep of
+every code point of planes 0 to 3, recorded on Python 3.14.7. 0.2.2 fixes them, with a test
+for each in `tests/inflection.rs` or the adapter, and the calls around them on
+`shadow/audit-tape.jsonl` (215 of its 33,963 calls failed on 0.2.1):
+
+- **The 4,300-digit limit of `int()`.** Python's `int()` refuses a string of more than
+  4,300 digits (`sys.int_max_str_digits`) with `ValueError`, so `ordinal("1" * 4301)` and
+  `ordinalize` of it raise; the adapter, which reads strings for these two functions
+  itself (the crate's `ordinal` takes an `i64`), answered `"th"`. Signs, whitespace and
+  `_` separators do not count towards the limit; leading zeros and digits of any script do.
+  `ordinalize` of an int over 4,300 digits now raises too, as Python's `str()` of it does
+  (a tape cannot hold such an int, so an adapter unit test checks it). 34 of the audit's
+  calls.
+- **Unicode 17 tables against a Unicode 16 reference.** Case mapping came from Rust's
+  standard library and NFKD from unicode-normalization, both Unicode 17.0, so characters
+  new in Unicode 17 changed case or decomposed in the port and not in Python 3.14.7:
+  `underscore("\u{a7ce}")` gave `"\u{a7cf}"`, `transliterate("\u{209d}")` gave `"w"`
+  (Python: `""`). 148 of the audit's calls, and 139 more on the audit tape where the
+  final sigma rule read a Unicode 17 Cased or Case_Ignorable property (`underscore("A\u{295}\u{3a3}")`:
+  Python `"a\u{295}\u{3c2}"`, 0.2.1 `"a\u{295}\u{3c3}"`). All tables now come from the
+  reference Python (above), and the crate no longer depends on unicode-normalization.
+- **A repeated flag in a scoped group.** Python reads `(?ii:c)` in an `UNCOUNTABLES` word
+  as `(?i:c)`; the `regex` crate refuses the repeat, so the port raised `PatternError`.
+  The translator now keeps one copy of each flag on each side of the `-`. 48 of the
+  audit's calls.
 
 Three divergences were found and fixed by release testing (below), and
 `tests/inflection.rs` holds a test for each:
@@ -165,6 +213,7 @@ All tapes were recorded from inflection 0.5.1 on Python 3.14.7. Replayed with
 | `shadow/suite-state-tape.jsonl` | 736 | the original's test suite, each call with the value of `UNCOUNTABLES` as it stood before the call | 736 of 736 |
 | `shadow/random-tape.jsonl` | 4,000 | `shadow/gen_random_tape.py`, seed 7: random words and strings, including non-ASCII letters, newlines and wrong argument types; 268 of them end in an exception in the original | 4,000 of 4,000 |
 | `shadow/edge-tape.jsonl` | 8,903 | `shadow/gen_edge_tape.py`: hand-picked calls aimed at what the mutation runs below showed untested (truthiness of arguments, ordinals of floats and of ints and strings of every size and shape, `parameterize` separators with every escape and group reference, quotes, word boundaries and cased characters that are not word characters in `titleize`, the dotted and dotless I before every ending the rules look at, and `UNCOUNTABLES` holding patterns, in Python's pattern syntax too), each with `UNCOUNTABLES` as state | 8,903 of 8,903 |
+| `shadow/audit-tape.jsonl` | 33,963 | `shadow/gen_audit_tape.py`: the defects of the December 2026 audit and the inputs around them: `ordinal` and `ordinalize` of strings past the 4,300-digit limit of `int()` (signs, whitespace, `_` separators, leading zeros, other scripts' digits); every character Python 3.14.7 lowercases, uppercases or titlecases, or that is cased, through `underscore`, `titleize` and `camelize`; every character whose NFKD leaves ASCII through `transliterate` and `parameterize`; every cased or case-ignorable character before and after a capital sigma; every space and decimal digit through `humanize` and `ordinal` | 33,963 of 33,963 |
 | `shadow/kill-tape.jsonl` | 9,514 | `shadow/gen_kill_tape.py`: calls aimed at the mutants of the December 2026 mutation run that no other tape caught (`ordinal` of the character just past each block of decimal digits; `parameterize` with separators whose heads repeat inside themselves, that keep the matched text with `\g<0>`, that stand before a final newline or end in a character of more than one byte, 9,000 of them from a seeded random choice; `UNCOUNTABLES` words with a class whose first member is `]`), each with `UNCOUNTABLES` as state | 9,514 of 9,514 |
 | `shadow/superseded/suite-tape.jsonl` | 736 | the same suite calls without the recorded state | 734 of 736 |
 
@@ -208,8 +257,9 @@ tape was not kept: re-recorded, it holds the same 736 lines, 8 of them in anothe
 | random | 80 of 81 | 21 of 22 |
 | edge | 80 of 81 | 21 of 22 |
 | kill | 59 of 81 | 12 of 22 |
+| audit | 65 of 81 | 6 of 22 |
 | suite | 80 of 81 | 21 of 22 |
-| all five | 80 of 81 | 21 of 22 |
+| all six | 80 of 81 | 21 of 22 |
 
 The one line no tape runs is the last `return word` of `pluralize`, after the loop over
 the rules: the last rule matches every word, so the loop always returns first. coverage.py
@@ -288,6 +338,13 @@ mutants than the runs above:
 Reviewed score, (killed + timeouts judged detected) / (mutants - unviable - equivalent by
 build output - survivors judged equivalent): 437 / 437.
 
+These mutation figures are for the 0.2.1 source. The mutation run was not repeated on
+0.2.2; its changes (the Unicode tables, the final sigma rule, the digit limit and the
+scoped flags) are checked by the audit tape and the unit tests. The audit itself sampled
+10 of the survivors judged equivalent, rebuilt each and replayed its own tapes: all 10
+held. A reviewed score says that each survivor was given a reason. It did not find the
+three defects above, which no tape held.
+
 ### Faults put in on purpose
 
 Four one-line faults were put into the port, one at a time, and every tape replayed, then
@@ -317,8 +374,7 @@ port, LLVM's coverage while every tape replays through the adapter and `cargo te
 --all-features -- -D warnings -W clippy::pedantic` reports nothing; the lints allowed carry
 their reasons in the source. The packaged crate (`cargo package`), unpacked and built on
 its own, answers every tape and passes its doctest, and `cargo audit` finds no advisory for
-its three dependencies. The library itself needs two of them (regex and
-unicode-normalization); serde_json is for the replay adapter alone, which builds only with
+its three dependencies (0.2.1; 0.2.2 has two). The library itself needs only regex; serde_json is for the replay adapter alone, which builds only with
 the `adapter` feature, as does the speed check.
 
 | Technique | Cases | Result | Measure |
@@ -357,9 +413,8 @@ Verdict: pass (2026-12-04).
 - Rule lists changed at run time. The tapes record `UNCOUNTABLES` but not `PLURALS` or
   `SINGULARS`, which the port keeps fixed.
 - `bytes` arguments, NaN and infinity, which JSON cannot carry.
-- Other Python versions. The titlecase table and the word-character rules are Python
-  3.14.7's (Unicode 16.0); the random tape recorded on Python 3.12.3 differs from the one
-  here.
+- Other Python versions. Every Unicode table is Python 3.14.7's (Unicode 16.0); the
+  random tape recorded on Python 3.12.3 differs from the one here.
 - Other platforms: the tapes were recorded and replayed on one arm64 machine under macOS.
 - A clean replay is evidence, not a guarantee: in the December 2026 mutation run 43
   mutants still pass every tape, each judged equivalent in `shadow/verification.json`;
@@ -416,7 +471,8 @@ python -c 'import timeit, inflection as f; W=["post","octopus","person","sheep",
 
 ```
 src/lib.rs                       the port
-src/tables.rs                    the titlecase table, generated from Python
+src/tables.rs                    the Unicode tables, generated from Python 3.14.7
+                                 by shadow/gen_unicode_tables.py
 src/bin/pgchangeling-adapter.rs  the JSON-lines program the replay talks to
 src/bin/bench.rs                 the speed check
 tests/inflection.rs              the unit tests
