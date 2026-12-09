@@ -62,6 +62,7 @@ export PYTHONDONTWRITEBYTECODE=1
         -q -p no:cacheprovider test_inflection.py > /dev/null)
 "$py" shadow/gen_random_tape.py "$work/tests" "$work/tapes/random-tape.jsonl" --coverage
 "$py" shadow/gen_edge_tape.py "$work/tests" "$work/tapes/edge-tape.jsonl" --coverage
+"$py" shadow/gen_kill_tape.py "$work/tests" "$work/tapes/kill-tape.jsonl" --coverage
 
 # The plain suite tape was recorded before the recorder wrote "state": null on calls
 # without state; that field is dropped before comparing it.

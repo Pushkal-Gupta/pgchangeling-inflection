@@ -34,6 +34,7 @@ cargo build --release --features adapter --bin pgchangeling-adapter
 pgchangeling replay shadow/suite-state-tape.jsonl -- ./target/release/pgchangeling-adapter
 pgchangeling replay shadow/random-tape.jsonl -- ./target/release/pgchangeling-adapter
 pgchangeling replay shadow/edge-tape.jsonl -- ./target/release/pgchangeling-adapter
+pgchangeling replay shadow/kill-tape.jsonl -- ./target/release/pgchangeling-adapter
 pgchangeling replay shadow/superseded/suite-tape.jsonl -- ./target/release/pgchangeling-adapter
 ```
 
@@ -44,6 +45,7 @@ pgchangeling replay shadow/superseded/suite-tape.jsonl -- ./target/release/pgcha
 | `shadow/suite-state-tape.jsonl` | 736 of 736 |
 | `shadow/random-tape.jsonl` | 4,000 of 4,000 |
 | `shadow/edge-tape.jsonl` | 8,903 of 8,903 |
+| `shadow/kill-tape.jsonl` | 9,514 of 9,514 |
 | `shadow/superseded/suite-tape.jsonl` | 734 of 736 |
 
 The two calls of `shadow/superseded/suite-tape.jsonl` that differ are expected: they come from a test

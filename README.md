@@ -5,7 +5,7 @@
 A Rust port (crate `pgchangeling-inflection`) of the Python package
 [inflection](https://pypi.org/project/inflection/) 0.5.1: `camelize`, `dasherize`,
 `humanize`, `ordinal`, `ordinalize`, `parameterize`, `pluralize`, `singularize`,
-`tableize`, `titleize`, `transliterate` and `underscore`. It is proved by replaying 13,639
+`tableize`, `titleize`, `transliterate` and `underscore`. It is proved by replaying 23,153
 calls recorded from the Python original. It is a worked example of
 [PGchangeling](https://changeling.pgremlin.com), the replay check in PGoblin
 ([pgremlin.com](https://pgremlin.com)): record what the old code really did, replay it on
@@ -165,6 +165,7 @@ All tapes were recorded from inflection 0.5.1 on Python 3.14.7. Replayed with
 | `shadow/suite-state-tape.jsonl` | 736 | the original's test suite, each call with the value of `UNCOUNTABLES` as it stood before the call | 736 of 736 |
 | `shadow/random-tape.jsonl` | 4,000 | `shadow/gen_random_tape.py`, seed 7: random words and strings, including non-ASCII letters, newlines and wrong argument types; 268 of them end in an exception in the original | 4,000 of 4,000 |
 | `shadow/edge-tape.jsonl` | 8,903 | `shadow/gen_edge_tape.py`: hand-picked calls aimed at what the mutation runs below showed untested (truthiness of arguments, ordinals of floats and of ints and strings of every size and shape, `parameterize` separators with every escape and group reference, quotes, word boundaries and cased characters that are not word characters in `titleize`, the dotted and dotless I before every ending the rules look at, and `UNCOUNTABLES` holding patterns, in Python's pattern syntax too), each with `UNCOUNTABLES` as state | 8,903 of 8,903 |
+| `shadow/kill-tape.jsonl` | 9,514 | `shadow/gen_kill_tape.py`: calls aimed at the mutants of the December 2026 mutation run that no other tape caught (`ordinal` of the character just past each block of decimal digits; `parameterize` with separators whose heads repeat inside themselves, that keep the matched text with `\g<0>`, that stand before a final newline or end in a character of more than one byte, 9,000 of them from a seeded random choice; `UNCOUNTABLES` words with a class whose first member is `]`), each with `UNCOUNTABLES` as state | 9,514 of 9,514 |
 | `shadow/superseded/suite-tape.jsonl` | 736 | the same suite calls without the recorded state | 734 of 736 |
 
 The two calls of the plain suite tape that differ are expected: they come from a test that
@@ -206,8 +207,9 @@ tape was not kept: re-recorded, it holds the same 736 lines, 8 of them in anothe
 | suite-state | 80 of 81 | 21 of 22 |
 | random | 80 of 81 | 21 of 22 |
 | edge | 80 of 81 | 21 of 22 |
+| kill | 59 of 81 | 12 of 22 |
 | suite | 80 of 81 | 21 of 22 |
-| all four | 80 of 81 | 21 of 22 |
+| all five | 80 of 81 | 21 of 22 |
 
 The one line no tape runs is the last `return word` of `pluralize`, after the loop over
 the rules: the last rule matches every word, so the loop always returns first. coverage.py
@@ -254,6 +256,37 @@ Every survivor of each run was looked at and classified:
   `titleize` scan; they count neither as killed nor as survivors.
 
 `shadow/verification.json` lists every survivor with its reason.
+
+The December 2026 run (`goblin changeling mutate`, both source files, every operator, `-j 4`,
+a 10 s call timeout, `--artifact` so a mutant whose release build is byte for byte the
+unchanged one is counted as equivalent) started from the 0.2.0 source, which has more
+mutants than the runs above:
+
+| | Mutants | Killed | Survived | Unviable | Timed out | Equivalent (same build) | Score |
+|---|---|---|---|---|---|---|---|
+| 0.2.0, four tapes | 499 | 391 | 73 | 12 | 23 | not measured | 84.3% |
+| Kill tape added, adapter calls `ordinal(i64)` | 499 | 413 | 43 | 12 | 24 | 7 | 90.6% |
+
+- **Killed by the kill tape** (`shadow/kill-tape.jsonl`, 9,514 calls): the head search of
+  the separator collapse (its failure table), the `n < m`, `p >= free` and end-before-newline
+  tests of the separator trim, four-byte separator characters, `\g<0>` separators before a
+  final newline, the character just past each block of decimal digits in `ordinal`, and a
+  class whose first member is `]` followed by `&&`. The unchanged port matched all of them:
+  no port bug was found.
+- **`ordinal(i64)` and `ordinalize(i64)`** are now what the adapter calls for an int that
+  fits in an i64, so the tapes check the library's own functions; its two survivors of the
+  earlier runs are killed.
+- **The 24 timeouts** each stop a loop from advancing; each was checked to hang, past 5 s,
+  on a recorded call the original answers, so all are counted as detected.
+- **The 43 survivors** are each judged equivalent, with the reason in the manifest:
+  11 buffers and starting capacities, 9 rule insertions that only swap rules no word
+  matches both of, 15 values already fixed by the code around them, 3 adapter answers to
+  requests that are not calls, 2 look-behind checks the `regex` crate refuses either way,
+  and 3 whose argument is longer (a capital sigma in `titleize`, a run of two multi-byte
+  separator characters, the order of the two end checks of the separator trim).
+
+Reviewed score, (killed + timeouts judged detected) / (mutants - unviable - equivalent by
+build output - survivors judged equivalent): 437 / 437.
 
 ### Faults put in on purpose
 
@@ -328,10 +361,9 @@ Verdict: pass (2026-12-04).
   3.14.7's (Unicode 16.0); the random tape recorded on Python 3.12.3 differs from the one
   here.
 - Other platforms: the tapes were recorded and replayed on one arm64 machine under macOS.
-- A clean replay is evidence, not a guarantee: in the last release-testing mutation run
-  (499 mutants, 405 killed, 12 unviable, 26 timed out) 56 still pass every tape, each
-  classified as equivalent or unreachable in `qa/spec.toml`. The mutation table above is
-  from the earlier standalone runs, before the pattern-word fix.
+- A clean replay is evidence, not a guarantee: in the December 2026 mutation run 43
+  mutants still pass every tape, each judged equivalent in `shadow/verification.json`;
+  the judgement is a person's reading, checked by experiment where one was possible.
 
 ### Recording a tape
 
@@ -359,7 +391,7 @@ To measure everything again and rewrite the manifest (fields a person wrote are 
 cargo build --release --features adapter --bin pgchangeling-adapter
 pgchangeling mutate --src src/lib.rs --src src/bin/pgchangeling-adapter.rs \
     --build "cargo build --release --features adapter --bin pgchangeling-adapter" -j 8 --timeout 20 \
-    --out mutation.json -- ./target/release/pgchangeling-adapter
+    --artifact target/release/pgchangeling-adapter --out mutation.json -- ./target/release/pgchangeling-adapter
 pgchangeling manifest write --port inflection --coverage --mutation mutation.json \
     -- ./target/release/pgchangeling-adapter
 ```

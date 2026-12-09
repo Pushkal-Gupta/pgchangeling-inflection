@@ -150,6 +150,12 @@ fn need_str(v: &Value) -> Result<&str, PyError> {
     v.as_str().ok_or(PyError::TypeError)
 }
 
+/// A JSON integer that fits in i64. With `arbitrary_precision`, `as_i64` parses the
+/// number's text, so a float (`1.0`, `1e3`) gives `None`.
+fn small_int(v: &Value) -> Option<i64> {
+    v.as_number().and_then(serde_json::Number::as_i64)
+}
+
 /// The uncountable set named by the request's state, if it carries one.
 fn uncountables_from_state(req: &Value) -> Option<Result<inf::Uncountables, PyError>> {
     let words = req.get("state")?.get("inflection:UNCOUNTABLES")?;
@@ -188,12 +194,17 @@ fn call(name: &str, args: &[Value], kwargs: &Map<String, Value>,
             _ => Err(PyError::AttributeError),
         }),
         "humanize" => one("word").and_then(|w| s(inf::humanize(need_str(&w)?))),
-        "ordinal" => one("number")
-            .and_then(|n| ordinal_arg(&n))
-            .map(|(m, _)| json!(inf::ordinal_suffix_mod100(m))),
-        "ordinalize" => one("number")
-            .and_then(|n| ordinal_arg(&n))
-            .map(|(m, d)| json!(format!("{}{}", d, inf::ordinal_suffix_mod100(m)))),
+        // An int that fits in i64 goes through the library's own ordinal and ordinalize,
+        // so the tapes check them too; any other number, a bool or a string is read here.
+        "ordinal" => one("number").and_then(|n| match small_int(&n) {
+            Some(i) => Ok(json!(inf::ordinal(i))),
+            None => ordinal_arg(&n).map(|(m, _)| json!(inf::ordinal_suffix_mod100(m))),
+        }),
+        "ordinalize" => one("number").and_then(|n| match small_int(&n) {
+            Some(i) => Ok(json!(inf::ordinalize(i))),
+            None => ordinal_arg(&n)
+                .map(|(m, d)| json!(format!("{}{}", d, inf::ordinal_suffix_mod100(m)))),
+        }),
         "parameterize" => (|| {
             let b = bind(&[("string", None), ("separator", Some(json!("-")))], args, kwargs)?;
             let st = need_str(&b[0])?;
