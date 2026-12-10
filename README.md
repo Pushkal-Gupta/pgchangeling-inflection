@@ -277,6 +277,11 @@ tape was not kept: re-recorded, it holds the same 736 lines, 8 of them in anothe
 | suite | 80 of 81 | 21 of 22 |
 | all seven | 80 of 81 | 21 of 22 |
 
+Branches run: 21 of 22 in the measured modules of the original, 21 of 22 in ported code.
+Nothing in the measured modules is declared not ported, so the two figures are the same.
+The manifest lists the one branch of ported code that no tape takes
+(`coverage.ported.missed`) with a verdict and its reason: unreachable through the adapter.
+
 The one line no tape runs is the last `return word` of `pluralize`, after the loop over
 the rules: the last rule matches every word, so the loop always returns first. coverage.py
 counts lines and branches of the Python code, not which alternatives inside the regular

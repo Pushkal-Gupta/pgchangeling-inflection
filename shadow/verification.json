@@ -509,6 +509,25 @@
           22
         ]
       }
+    },
+    "not_ported": [],
+    "ported": {
+      "branches": [
+        21,
+        22
+      ],
+      "of_whole": [
+        21,
+        22
+      ],
+      "missed": [
+        {
+          "where": "inflection/__init__.py:303->306",
+          "function": "pluralize",
+          "verdict": "unreachable",
+          "why": "the loop over PLURALS ending without a match: the last rule is r\"$\", which re.search finds in every string, and inflection only ever inserts rules before it (irregular() uses PLURALS.insert(0, ...)), so the loop always returns first"
+        }
+      ]
     }
   },
   "verified": "2026-12-10"
