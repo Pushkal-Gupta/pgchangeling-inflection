@@ -65,6 +65,7 @@ export PYTHONDONTWRITEBYTECODE=1
 "$py" shadow/gen_edge_tape.py "$work/tests" "$work/tapes/edge-tape.jsonl" --coverage
 "$py" shadow/gen_kill_tape.py "$work/tests" "$work/tapes/kill-tape.jsonl" --coverage
 "$py" shadow/gen_audit_tape.py "$work/tests" "$work/tapes/audit-tape.jsonl" --coverage
+"$py" shadow/gen_review_tape.py "$work/tests" "$work/tapes/review-tape.jsonl" --coverage
 # Every Unicode table the port reads comes from this Python, code point by code point.
 "$py" shadow/gen_unicode_tables.py --check
 

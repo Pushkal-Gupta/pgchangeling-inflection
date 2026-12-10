@@ -1,0 +1,481 @@
+{
+  "review": {
+    "tool": "pgchangeling review",
+    "blind": "the review saw each survivor's place and change, never its reason",
+    "source_sha256": "5e6b938799839ce3428b19fec7bd4fd254e0ed10560b4925a3388a40b3cc3075",
+    "files": [
+      "src/bin/pgchangeling-adapter.rs",
+      "src/lib.rs"
+    ],
+    "tests": [
+      "cargo test --release --quiet --features adapter --lib --bins"
+    ],
+    "probes": {
+      "seed": 0,
+      "sent": {
+        "generated": 300,
+        "compact": 300,
+        "utf-8": 198,
+        "compact utf-8": 300,
+        "keys reversed": 300
+      },
+      "answered": {
+        "generated": 300,
+        "compact": 300,
+        "utf-8": 198,
+        "compact utf-8": 300,
+        "keys reversed": 300
+      }
+    },
+    "counts": {
+      "equivalent": 42,
+      "killed by tests": 1
+    },
+    "stands": {
+      "agrees": 43
+    },
+    "claims": {
+      "equivalent": 42,
+      "in tests": 1
+    },
+    "refuted": 0,
+    "equivalence_claims": 42,
+    "equivalence_refuted": 0,
+    "refutation_rate": 0.0,
+    "reviewed_score": 0.9978,
+    "reviewed_score_rule": "killed / (killed + survived - equivalent by review); out of reach and killed by tests or probe stay as not killed",
+    "all_reviewed": true
+  },
+  "survivors": [
+    {
+      "where": "src/bin/pgchangeling-adapter.rs:82",
+      "change": "'<' -> '<='",
+      "col": 47,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: the exponent form is used only when decpt <= -4 or decpt > 16, so the exponent e = decpt - 1 is never 0",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/bin/pgchangeling-adapter.rs:82",
+      "change": "'0' -> '1'",
+      "col": 49,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: the exponent form is used only when decpt <= -4 or decpt > 16, so the exponent e = decpt - 1 is never 0",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/bin/pgchangeling-adapter.rs:98",
+      "change": "'<' -> '<='",
+      "col": 10,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: t = 9e18 exactly is a whole number below 2**64, so the u64 path and the exact mantissa path give the same remainder (0)",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/bin/pgchangeling-adapter.rs:148",
+      "change": "'0' -> '1'",
+      "col": 42,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: this fold reads only ints that do not fit in an i64 (smaller ones go through the crate's ordinal), so they have at least 19 digits, and starting the fold at 1 adds 10**len to the remainder, which is 0 mod 100 for any len of 2 or more",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/bin/pgchangeling-adapter.rs:216",
+      "change": "removed '!'",
+      "col": 57,
+      "verdict": "killed by tests",
+      "evidence": "cargo test --release --quiet --features adapter --lib --bins fails: tests::the_int_digit_limit | test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s | error: test failed, to rerun pass `--bin...",
+      "claim": "in tests",
+      "why": "killed by the adapter's unit test the_int_digit_limit (cargo test --bins), and out of a replay's reach: only an int of more than 4,300 digits tells it apart, and the recorder cannot write such an int as JSON (Python's own int-to-str limit), so no tape can hold that call",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/bin/pgchangeling-adapter.rs:246",
+      "change": "'true' -> 'false'",
+      "col": 38,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent for the replay: this is the adapter's answer to a request that is not a call of a ported function; `unsupported: false` makes the replay report a protocol error instead of `unsupported`, and neither is a match, so no recorded call can match on one and fail on the other",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/bin/pgchangeling-adapter.rs:250",
+      "change": "'true' -> 'false'",
+      "col": 38,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent for the replay: this is the adapter's answer to a request that is not a call of a ported function; `unsupported: false` makes the replay report a protocol error instead of `unsupported`, and neither is a match, so no recorded call can match on one and fail on the other",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/bin/pgchangeling-adapter.rs:265",
+      "change": "'true' -> 'false'",
+      "col": 39,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent for the replay: this is the adapter's answer to a request that is not a call of a ported function; `unsupported: false` makes the replay report a protocol error instead of `unsupported`, and neither is a match, so no recorded call can match on one and fail on the other",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:285",
+      "change": "'1' -> '2'",
+      "col": 28,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: `dollars` is only ever compared with 0, so counting by two changes nothing",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:335",
+      "change": "'0' -> '1'",
+      "col": 65,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: encode_utf8 writes every byte it uses into the buffer and returns that slice, so a pre-filled or one-byte-longer buffer changes nothing",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:335",
+      "change": "'4' -> '5'",
+      "col": 70,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: encode_utf8 writes every byte it uses into the buffer and returns that slice, so a pre-filled or one-byte-longer buffer changes nothing",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:351",
+      "change": "'2' -> '1'",
+      "col": 24,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: starting one place earlier reads the `0` of `\\0` itself as the first octal digit, which adds 0 to the code, and the loop still stops at k + 4, so the code and the end index are the same",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:402",
+      "change": "'3' -> '2'",
+      "col": 29,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: the comment scan then starts on the `#` of `(?#`, which takes the same one-character step as any other character",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:411",
+      "change": "'3' -> '4'",
+      "col": 33,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: this only decides whether a `(?<=` or `(?<!` group is refused here or passed on; passed on, the regex crate refuses it (no look-around), so both give PatternError (the listed divergence for look-around in UNCOUNTABLES)",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:411",
+      "change": "'3' -> '2'",
+      "col": 33,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: this only decides whether a `(?<=` or `(?<!` group is refused here or passed on; passed on, the regex crate refuses it (no look-around), so both give PatternError (the listed divergence for look-around in UNCOUNTABLES)",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:413",
+      "change": "'2' -> '3'",
+      "col": 29,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: the character at k + 2 is already known to be one of the flag letters (the match arm), so starting the flag scan one later ends at the same place",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:503",
+      "change": "'8' -> '9'",
+      "col": 55,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: only the starting capacity of the output string changes",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:503",
+      "change": "'8' -> '7'",
+      "col": 55,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: only the starting capacity of the output string changes",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:505",
+      "change": "'false' -> 'true'",
+      "col": 36,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: the flag is read after the loop only when the loop found no match; then the search at the end of the string finds none either, so the extra replacement is never added",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:763",
+      "change": "'0' -> '1'",
+      "col": 24,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:764",
+      "change": "'0' -> '1'",
+      "col": 24,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:765",
+      "change": "'0' -> '1'",
+      "col": 26,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:767",
+      "change": "'0' -> '1'",
+      "col": 24,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:769",
+      "change": "'0' -> '1'",
+      "col": 24,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:771",
+      "change": "'0' -> '1'",
+      "col": 24,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:773",
+      "change": "'0' -> '1'",
+      "col": 24,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:775",
+      "change": "'0' -> '1'",
+      "col": 26,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:777",
+      "change": "'0' -> '1'",
+      "col": 26,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:886",
+      "change": "'0' -> '1'",
+      "col": 56,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: encode_utf8 writes every byte it uses into the buffer and returns that slice, so a pre-filled or one-byte-longer buffer changes nothing",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:886",
+      "change": "'4' -> '5'",
+      "col": 61,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: encode_utf8 writes every byte it uses into the buffer and returns that slice, so a pre-filled or one-byte-longer buffer changes nothing",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:906",
+      "change": "'1' -> '0'",
+      "col": 54,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: the pattern ([a-z\\d]*) is one group around the whole match, so group 0 and group 1 are the same text",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:913",
+      "change": "'11' -> '10'",
+      "col": 9,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: 10 ends in th through the general rule as well",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:913",
+      "change": "'13' -> '14'",
+      "col": 14,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: 14 ends in th through the general rule as well",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:1101",
+      "change": "'1' -> '2'",
+      "col": 46,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: one more slot at the end of `run`, which is 0 and is never read (indexes go up to bytes.len())",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:1116",
+      "change": "'*' -> '/'",
+      "col": 33,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: n * step and n / step differ only when the separator's last character is more than one byte and at least two of it follow the separator's head. The text there holds only ASCII (transliterate) and separator expansions, each the separator's template expanded once, so a run of two such characters after the head would need the template of the head to produce the head and the character again; 6,000 seeded random calls with such separators (with \\g<0>, octal escapes and two-byte characters) found none",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:1182",
+      "change": "'0' -> '1'",
+      "col": 32,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: encode_utf8 writes every byte it uses into the buffer and returns that slice, so a pre-filled or one-byte-longer buffer changes nothing",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:1182",
+      "change": "'4' -> '5'",
+      "col": 37,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: encode_utf8 writes every byte it uses into the buffer and returns that slice, so a pre-filled or one-byte-longer buffer changes nothing",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:1188",
+      "change": "'0' -> '1'",
+      "col": 49,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: encode_utf8 writes every byte it uses into the buffer and returns that slice, so a pre-filled or one-byte-longer buffer changes nothing",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:1188",
+      "change": "'4' -> '5'",
+      "col": 54,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: encode_utf8 writes every byte it uses into the buffer and returns that slice, so a pre-filled or one-byte-longer buffer changes nothing",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:1201",
+      "change": "'0' -> '1'",
+      "col": 21,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: only the order in which the two end positions are tried changes. Both can match only if the separator equals itself shifted by one and ends in the final newline, so it is all newlines; then the text would need one more newline than the separator at its end, which the collapse of repeats has already cut to the separator. With one match the result is the same in either order",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:1204",
+      "change": "'0' -> '1'",
+      "col": 39,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: the test that reads `free` also requires p > 0, so p >= 1 and p >= 0 agree when no cut was made at the start",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:1205",
+      "change": "'>' -> '>='",
+      "col": 27,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: p = 0 is tried again only when the start was not cut (else free = m > 0), and eq_at(0) then gives the same false it gave at the start",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/lib.rs:1287",
+      "change": "'>' -> '>='",
+      "col": 27,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent in the release build the replay uses: p - 1 wraps for p = 0, and word_at of that index is false, as p > 0 && ... was (a debug build would panic)",
+      "stands": "agrees"
+    }
+  ]
+}

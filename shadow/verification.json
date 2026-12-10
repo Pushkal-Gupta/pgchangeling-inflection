@@ -58,6 +58,13 @@
       "origin": "python shadow/gen_random_tape.py <folder> OUT, seed 7 in the script; Python 3.14.7 gives these bytes, 3.12.3 does not"
     },
     {
+      "file": "shadow/review-tape.jsonl",
+      "role": "edge",
+      "sha256": "81112240aba276c43ecc78ea26983e2436c94192d63cc16f94669cd02b5703fe",
+      "calls": 799,
+      "matched": 799
+    },
+    {
       "file": "shadow/suite-state-tape.jsonl",
       "role": "suite",
       "sha256": "16ad0a5bac926c98dab7e6f7687cf024a8edcccdbf910868ae2a6d74ec676591",
@@ -125,21 +132,27 @@
   },
   "reproduce": "./verify.sh (cargo test, every tape replayed with pgchangeling, hashes and counts checked) or ./verify.sh --full (also records the tapes again from inflection 0.5.1 and compares them, with coverage)",
   "mutation": {
+    "timeouts_judged": "counted as detected: each of the 24 stopped answering for 10 s on a recorded call (every tape call is one the original answered); they were not checked one by one to be endless loops on 0.2.2",
+    "reviewed_score": 0.9979,
+    "reviewed_score_rule": "(killed + timeouts judged detected) / (mutants - unviable - equivalent by build output - survivors judged equivalent)",
+    "measured_on": "the 0.2.2 source, every tape in shadow/*.jsonl including the review tape (2026-12-10)",
     "tool": "changeling mutate",
     "driven_by": "tape replay only",
-    "mutants": 499,
-    "killed": 413,
+    "mutants": 549,
+    "killed": 445,
     "survived": 43,
-    "unviable": 12,
+    "unviable": 14,
     "timeout": 24,
-    "equivalent": 7,
-    "score": 0.9057,
+    "equivalent": 23,
+    "score": 0.9119,
     "equivalence": "by identical build output",
     "by_tape": {
-      "shadow/edge-tape.jsonl": 412,
-      "shadow/kill-tape.jsonl": 197,
-      "shadow/random-tape.jsonl": 239,
-      "shadow/suite-state-tape.jsonl": 185
+      "shadow/audit-tape.jsonl": 170,
+      "shadow/edge-tape.jsonl": 436,
+      "shadow/kill-tape.jsonl": 203,
+      "shadow/random-tape.jsonl": 251,
+      "shadow/review-tape.jsonl": 95,
+      "shadow/suite-state-tape.jsonl": 186
     },
     "operators": [
       "arithmetic",
@@ -153,223 +166,264 @@
       {
         "where": "src/bin/pgchangeling-adapter.rs:82",
         "change": "'<' -> '<='",
+        "col": 47,
         "why": "equivalent: the exponent form is used only when decpt <= -4 or decpt > 16, so the exponent e = decpt - 1 is never 0"
       },
       {
         "where": "src/bin/pgchangeling-adapter.rs:82",
         "change": "'0' -> '1'",
+        "col": 49,
         "why": "equivalent: the exponent form is used only when decpt <= -4 or decpt > 16, so the exponent e = decpt - 1 is never 0"
       },
       {
         "where": "src/bin/pgchangeling-adapter.rs:98",
         "change": "'<' -> '<='",
+        "col": 10,
         "why": "equivalent: t = 9e18 exactly is a whole number below 2**64, so the u64 path and the exact mantissa path give the same remainder (0)"
       },
       {
-        "where": "src/bin/pgchangeling-adapter.rs:231",
-        "change": "'true' -> 'false'",
-        "why": "equivalent for the replay: this is the adapter's answer to a request that is not a call of a ported function; `unsupported: false` makes the replay report a protocol error instead of `unsupported`, and neither is a match, so no recorded call can match on one and fail on the other"
+        "where": "src/bin/pgchangeling-adapter.rs:148",
+        "change": "'0' -> '1'",
+        "col": 42,
+        "why": "equivalent: this fold reads only ints that do not fit in an i64 (smaller ones go through the crate's ordinal), so they have at least 19 digits, and starting the fold at 1 adds 10**len to the remainder, which is 0 mod 100 for any len of 2 or more"
       },
       {
-        "where": "src/bin/pgchangeling-adapter.rs:235",
+        "where": "src/bin/pgchangeling-adapter.rs:216",
+        "change": "removed '!'",
+        "col": 57,
+        "why": "killed by the adapter's unit test the_int_digit_limit (cargo test --bins), and out of a replay's reach: only an int of more than 4,300 digits tells it apart, and the recorder cannot write such an int as JSON (Python's own int-to-str limit), so no tape can hold that call"
+      },
+      {
+        "where": "src/bin/pgchangeling-adapter.rs:246",
         "change": "'true' -> 'false'",
+        "col": 38,
         "why": "equivalent for the replay: this is the adapter's answer to a request that is not a call of a ported function; `unsupported: false` makes the replay report a protocol error instead of `unsupported`, and neither is a match, so no recorded call can match on one and fail on the other"
       },
       {
         "where": "src/bin/pgchangeling-adapter.rs:250",
         "change": "'true' -> 'false'",
+        "col": 38,
         "why": "equivalent for the replay: this is the adapter's answer to a request that is not a call of a ported function; `unsupported: false` makes the replay report a protocol error instead of `unsupported`, and neither is a match, so no recorded call can match on one and fail on the other"
       },
       {
-        "where": "src/lib.rs:132",
+        "where": "src/bin/pgchangeling-adapter.rs:265",
         "change": "'true' -> 'false'",
-        "why": "equivalent: under (?i) has_i adds i, I, U+0130 and U+0131 to the class, and the \\w class already holds all four (they are letters, \\p{L})"
+        "col": 39,
+        "why": "equivalent for the replay: this is the adapter's answer to a request that is not a call of a ported function; `unsupported: false` makes the replay report a protocol error instead of `unsupported`, and neither is a match, so no recorded call can match on one and fail on the other"
       },
       {
-        "where": "src/lib.rs:255",
+        "where": "src/lib.rs:285",
         "change": "'1' -> '2'",
+        "col": 28,
         "why": "equivalent: `dollars` is only ever compared with 0, so counting by two changes nothing"
       },
       {
-        "where": "src/lib.rs:305",
+        "where": "src/lib.rs:335",
         "change": "'0' -> '1'",
+        "col": 65,
         "why": "equivalent: encode_utf8 writes every byte it uses into the buffer and returns that slice, so a pre-filled or one-byte-longer buffer changes nothing"
       },
       {
-        "where": "src/lib.rs:305",
+        "where": "src/lib.rs:335",
         "change": "'4' -> '5'",
+        "col": 70,
         "why": "equivalent: encode_utf8 writes every byte it uses into the buffer and returns that slice, so a pre-filled or one-byte-longer buffer changes nothing"
       },
       {
-        "where": "src/lib.rs:321",
+        "where": "src/lib.rs:351",
         "change": "'2' -> '1'",
+        "col": 24,
         "why": "equivalent: starting one place earlier reads the `0` of `\\0` itself as the first octal digit, which adds 0 to the code, and the loop still stops at k + 4, so the code and the end index are the same"
       },
       {
-        "where": "src/lib.rs:372",
+        "where": "src/lib.rs:402",
         "change": "'3' -> '2'",
+        "col": 29,
         "why": "equivalent: the comment scan then starts on the `#` of `(?#`, which takes the same one-character step as any other character"
       },
       {
-        "where": "src/lib.rs:381",
+        "where": "src/lib.rs:411",
         "change": "'3' -> '4'",
+        "col": 33,
         "why": "equivalent: this only decides whether a `(?<=` or `(?<!` group is refused here or passed on; passed on, the regex crate refuses it (no look-around), so both give PatternError (the listed divergence for look-around in UNCOUNTABLES)"
       },
       {
-        "where": "src/lib.rs:381",
+        "where": "src/lib.rs:411",
         "change": "'3' -> '2'",
+        "col": 33,
         "why": "equivalent: this only decides whether a `(?<=` or `(?<!` group is refused here or passed on; passed on, the regex crate refuses it (no look-around), so both give PatternError (the listed divergence for look-around in UNCOUNTABLES)"
       },
       {
-        "where": "src/lib.rs:383",
+        "where": "src/lib.rs:413",
         "change": "'2' -> '3'",
+        "col": 29,
         "why": "equivalent: the character at k + 2 is already known to be one of the flag letters (the match arm), so starting the flag scan one later ends at the same place"
       },
       {
-        "where": "src/lib.rs:460",
+        "where": "src/lib.rs:503",
         "change": "'8' -> '9'",
+        "col": 55,
         "why": "equivalent: only the starting capacity of the output string changes"
       },
       {
-        "where": "src/lib.rs:460",
+        "where": "src/lib.rs:503",
         "change": "'8' -> '7'",
+        "col": 55,
         "why": "equivalent: only the starting capacity of the output string changes"
       },
       {
-        "where": "src/lib.rs:462",
+        "where": "src/lib.rs:505",
         "change": "'false' -> 'true'",
+        "col": 36,
         "why": "equivalent: the flag is read after the loop only when the loop found no match; then the search at the end of the string finds none either, so the extra replacement is never added"
       },
       {
-        "where": "src/lib.rs:510",
+        "where": "src/lib.rs:763",
         "change": "'0' -> '1'",
+        "col": 24,
+        "why": "equivalent: inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently"
+      },
+      {
+        "where": "src/lib.rs:764",
+        "change": "'0' -> '1'",
+        "col": 24,
+        "why": "equivalent: inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently"
+      },
+      {
+        "where": "src/lib.rs:765",
+        "change": "'0' -> '1'",
+        "col": 26,
+        "why": "equivalent: inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently"
+      },
+      {
+        "where": "src/lib.rs:767",
+        "change": "'0' -> '1'",
+        "col": 24,
+        "why": "equivalent: inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently"
+      },
+      {
+        "where": "src/lib.rs:769",
+        "change": "'0' -> '1'",
+        "col": 24,
+        "why": "equivalent: inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently"
+      },
+      {
+        "where": "src/lib.rs:771",
+        "change": "'0' -> '1'",
+        "col": 24,
+        "why": "equivalent: inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently"
+      },
+      {
+        "where": "src/lib.rs:773",
+        "change": "'0' -> '1'",
+        "col": 24,
+        "why": "equivalent: inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently"
+      },
+      {
+        "where": "src/lib.rs:775",
+        "change": "'0' -> '1'",
+        "col": 26,
+        "why": "equivalent: inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently"
+      },
+      {
+        "where": "src/lib.rs:777",
+        "change": "'0' -> '1'",
+        "col": 26,
+        "why": "equivalent: inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently"
+      },
+      {
+        "where": "src/lib.rs:886",
+        "change": "'0' -> '1'",
+        "col": 56,
         "why": "equivalent: encode_utf8 writes every byte it uses into the buffer and returns that slice, so a pre-filled or one-byte-longer buffer changes nothing"
       },
       {
-        "where": "src/lib.rs:510",
+        "where": "src/lib.rs:886",
         "change": "'4' -> '5'",
+        "col": 61,
         "why": "equivalent: encode_utf8 writes every byte it uses into the buffer and returns that slice, so a pre-filled or one-byte-longer buffer changes nothing"
       },
       {
-        "where": "src/lib.rs:532",
-        "change": "'!=' -> '=='",
-        "why": "equivalent through titleize, the only caller among the ported functions: underscore lowercases the text first, so no character whose lowercase is more than one character (U+0130) reaches lower_in_context, and a capital sigma does so only right after a quote or at the start of a word, where Python and both branches give small sigma. py_title and py_capitalize are public helpers and would differ on U+0130 when called directly; inflection has no such function, so no recorded call reaches them"
-      },
-      {
-        "where": "src/lib.rs:698",
-        "change": "'0' -> '1'",
-        "why": "equivalent: inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently"
-      },
-      {
-        "where": "src/lib.rs:699",
-        "change": "'0' -> '1'",
-        "why": "equivalent: inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently"
-      },
-      {
-        "where": "src/lib.rs:700",
-        "change": "'0' -> '1'",
-        "why": "equivalent: inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently"
-      },
-      {
-        "where": "src/lib.rs:702",
-        "change": "'0' -> '1'",
-        "why": "equivalent: inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently"
-      },
-      {
-        "where": "src/lib.rs:704",
-        "change": "'0' -> '1'",
-        "why": "equivalent: inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently"
-      },
-      {
-        "where": "src/lib.rs:706",
-        "change": "'0' -> '1'",
-        "why": "equivalent: inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently"
-      },
-      {
-        "where": "src/lib.rs:708",
-        "change": "'0' -> '1'",
-        "why": "equivalent: inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently"
-      },
-      {
-        "where": "src/lib.rs:710",
-        "change": "'0' -> '1'",
-        "why": "equivalent: inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently"
-      },
-      {
-        "where": "src/lib.rs:712",
-        "change": "'0' -> '1'",
-        "why": "equivalent: inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently"
-      },
-      {
-        "where": "src/lib.rs:841",
+        "where": "src/lib.rs:906",
         "change": "'1' -> '0'",
-        "why": "equivalent: the pattern is one group around the whole match, so group 1 and group 0 are the same text"
+        "col": 54,
+        "why": "equivalent: the pattern ([a-z\\d]*) is one group around the whole match, so group 0 and group 1 are the same text"
       },
       {
-        "where": "src/lib.rs:848",
+        "where": "src/lib.rs:913",
         "change": "'11' -> '10'",
+        "col": 9,
         "why": "equivalent: 10 ends in th through the general rule as well"
       },
       {
-        "where": "src/lib.rs:848",
+        "where": "src/lib.rs:913",
         "change": "'13' -> '14'",
+        "col": 14,
         "why": "equivalent: 14 ends in th through the general rule as well"
       },
       {
-        "where": "src/lib.rs:1035",
+        "where": "src/lib.rs:1101",
         "change": "'1' -> '2'",
+        "col": 46,
         "why": "equivalent: one more slot at the end of `run`, which is 0 and is never read (indexes go up to bytes.len())"
       },
       {
-        "where": "src/lib.rs:1050",
+        "where": "src/lib.rs:1116",
         "change": "'*' -> '/'",
+        "col": 33,
         "why": "equivalent: n * step and n / step differ only when the separator's last character is more than one byte and at least two of it follow the separator's head. The text there holds only ASCII (transliterate) and separator expansions, each the separator's template expanded once, so a run of two such characters after the head would need the template of the head to produce the head and the character again; 6,000 seeded random calls with such separators (with \\g<0>, octal escapes and two-byte characters) found none"
       },
       {
-        "where": "src/lib.rs:1116",
+        "where": "src/lib.rs:1182",
         "change": "'0' -> '1'",
+        "col": 32,
         "why": "equivalent: encode_utf8 writes every byte it uses into the buffer and returns that slice, so a pre-filled or one-byte-longer buffer changes nothing"
       },
       {
-        "where": "src/lib.rs:1116",
+        "where": "src/lib.rs:1182",
         "change": "'4' -> '5'",
+        "col": 37,
         "why": "equivalent: encode_utf8 writes every byte it uses into the buffer and returns that slice, so a pre-filled or one-byte-longer buffer changes nothing"
       },
       {
-        "where": "src/lib.rs:1122",
+        "where": "src/lib.rs:1188",
         "change": "'0' -> '1'",
+        "col": 49,
         "why": "equivalent: encode_utf8 writes every byte it uses into the buffer and returns that slice, so a pre-filled or one-byte-longer buffer changes nothing"
       },
       {
-        "where": "src/lib.rs:1122",
+        "where": "src/lib.rs:1188",
         "change": "'4' -> '5'",
+        "col": 54,
         "why": "equivalent: encode_utf8 writes every byte it uses into the buffer and returns that slice, so a pre-filled or one-byte-longer buffer changes nothing"
       },
       {
-        "where": "src/lib.rs:1135",
+        "where": "src/lib.rs:1201",
         "change": "'0' -> '1'",
+        "col": 21,
         "why": "equivalent: only the order in which the two end positions are tried changes. Both can match only if the separator equals itself shifted by one and ends in the final newline, so it is all newlines; then the text would need one more newline than the separator at its end, which the collapse of repeats has already cut to the separator. With one match the result is the same in either order"
       },
       {
-        "where": "src/lib.rs:1138",
+        "where": "src/lib.rs:1204",
         "change": "'0' -> '1'",
+        "col": 39,
         "why": "equivalent: the test that reads `free` also requires p > 0, so p >= 1 and p >= 0 agree when no cut was made at the start"
       },
       {
-        "where": "src/lib.rs:1139",
+        "where": "src/lib.rs:1205",
         "change": "'>' -> '>='",
+        "col": 27,
         "why": "equivalent: p = 0 is tried again only when the start was not cut (else free = m > 0), and eq_at(0) then gives the same false it gave at the start"
       },
       {
-        "where": "src/lib.rs:1221",
+        "where": "src/lib.rs:1287",
         "change": "'>' -> '>='",
+        "col": 27,
         "why": "equivalent in the release build the replay uses: p - 1 wraps for p = 0, and word_at of that index is false, as p > 0 && ... was (a debug build would panic)"
       }
     ],
-    "timeouts_judged": "all detected: each stops a loop from advancing (a counter that no longer moves or moves back); each hangs, past 5 s, on a call the original answers, from the suite, edge or kill tape",
-    "reviewed_score": 1.0,
-    "reviewed_score_rule": "(killed + timeouts judged detected) / (mutants - unviable - equivalent by build output - survivors judged equivalent)",
-    "measured_on": "the 0.2.1 source (commit 1d82166); the line numbers of the survivors are that source's. Not run again on 0.2.2, whose Unicode tables, final sigma rule, digit limit and scoped-flag change are covered by the audit tape and unit tests instead"
+    "killed_by_unit_tests": 1,
+    "equivalent_by_review": 42
   },
   "coverage": {
     "tool": "coverage.py 7.18.0 --branch",
@@ -422,6 +476,16 @@
         ],
         "branches": [
           21,
+          22
+        ]
+      },
+      "shadow/review-tape.jsonl": {
+        "lines": [
+          53,
+          81
+        ],
+        "branches": [
+          13,
           22
         ]
       },

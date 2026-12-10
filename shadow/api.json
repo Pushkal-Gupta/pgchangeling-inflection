@@ -1,0 +1,302 @@
+{
+  "api": {
+    "tool": "changeling api",
+    "original": {
+      "python": "/private/tmp/claude-501/s/565772230616/scratchpad/port-audit/venv314/bin/python",
+      "modules": [
+        "inflection"
+      ]
+    },
+    "source_sha256": "b347d2b00afc2d8bdadc0a6f07af32a6f5834b11930d6eb4229b15973fc30cbe",
+    "files": [
+      "src/lib.rs",
+      "src/tables.rs"
+    ],
+    "counts": {
+      "constant": {
+        "names": 3,
+        "ported": 1,
+        "through_adapter_only": 0,
+        "called_by_name": 0
+      },
+      "function": {
+        "names": 12,
+        "ported": 12,
+        "through_adapter_only": 0,
+        "called_by_name": 12
+      }
+    },
+    "line": "API coverage: 12 of 12 public callables of the original ported, 12 called by name on a tape",
+    "adapter_logic_flags": [
+      "ordinal",
+      "ordinalize"
+    ]
+  },
+  "names": [
+    {
+      "module": "inflection",
+      "name": "PLURALS",
+      "kind": "constant",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "inflection",
+      "name": "SINGULARS",
+      "kind": "constant",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "inflection",
+      "name": "UNCOUNTABLES",
+      "kind": "constant",
+      "status": "ported",
+      "via": "port",
+      "port": "src/lib.rs: UNCOUNTABLES",
+      "tape_calls": 0
+    },
+    {
+      "module": "inflection",
+      "name": "camelize",
+      "kind": "function",
+      "status": "ported",
+      "via": "port",
+      "port": "src/lib.rs: camelize",
+      "tape_calls": 5033
+    },
+    {
+      "module": "inflection",
+      "name": "dasherize",
+      "kind": "function",
+      "status": "ported",
+      "via": "port",
+      "port": "src/lib.rs: dasherize",
+      "tape_calls": 403
+    },
+    {
+      "module": "inflection",
+      "name": "humanize",
+      "kind": "function",
+      "status": "ported",
+      "via": "port",
+      "port": "src/lib.rs: humanize",
+      "tape_calls": 1153
+    },
+    {
+      "module": "inflection",
+      "name": "ordinal",
+      "kind": "function",
+      "status": "ported",
+      "via": "port",
+      "port": "src/lib.rs: ordinal",
+      "tape_calls": 2315
+    },
+    {
+      "module": "inflection",
+      "name": "ordinalize",
+      "kind": "function",
+      "status": "ported",
+      "via": "port",
+      "port": "src/lib.rs: ordinalize",
+      "tape_calls": 1541
+    },
+    {
+      "module": "inflection",
+      "name": "parameterize",
+      "kind": "function",
+      "status": "ported",
+      "via": "port",
+      "port": "src/lib.rs: parameterize",
+      "tape_calls": 12558
+    },
+    {
+      "module": "inflection",
+      "name": "pluralize",
+      "kind": "function",
+      "status": "ported",
+      "via": "port",
+      "port": "src/lib.rs: pluralize",
+      "tape_calls": 2744
+    },
+    {
+      "module": "inflection",
+      "name": "singularize",
+      "kind": "function",
+      "status": "ported",
+      "via": "port",
+      "port": "src/lib.rs: singularize",
+      "tape_calls": 3103
+    },
+    {
+      "module": "inflection",
+      "name": "tableize",
+      "kind": "function",
+      "status": "ported",
+      "via": "port",
+      "port": "src/lib.rs: tableize",
+      "tape_calls": 1486
+    },
+    {
+      "module": "inflection",
+      "name": "titleize",
+      "kind": "function",
+      "status": "ported",
+      "via": "port",
+      "port": "src/lib.rs: titleize",
+      "tape_calls": 4991
+    },
+    {
+      "module": "inflection",
+      "name": "transliterate",
+      "kind": "function",
+      "status": "ported",
+      "via": "port",
+      "port": "src/lib.rs: transliterate",
+      "tape_calls": 2611
+    },
+    {
+      "module": "inflection",
+      "name": "underscore",
+      "kind": "function",
+      "status": "ported",
+      "via": "port",
+      "port": "src/lib.rs: underscore",
+      "tape_calls": 19178
+    }
+  ],
+  "adapter_logic": [
+    {
+      "name": "camelize",
+      "function": "src/lib.rs: camelize",
+      "calls": 2000,
+      "matched_before": 2000,
+      "results_without_function": 0,
+      "errors_without_function": 0,
+      "through": "function",
+      "adapter_only_results": 0,
+      "flag": false
+    },
+    {
+      "name": "dasherize",
+      "function": "src/lib.rs: dasherize",
+      "calls": 403,
+      "matched_before": 403,
+      "results_without_function": 0,
+      "errors_without_function": 0,
+      "through": "function",
+      "adapter_only_results": 0,
+      "flag": false
+    },
+    {
+      "name": "humanize",
+      "function": "src/lib.rs: humanize",
+      "calls": 1153,
+      "matched_before": 1153,
+      "results_without_function": 0,
+      "errors_without_function": 0,
+      "through": "function",
+      "adapter_only_results": 0,
+      "flag": false
+    },
+    {
+      "name": "ordinal",
+      "function": "src/lib.rs: ordinal",
+      "calls": 2000,
+      "matched_before": 2000,
+      "results_without_function": 2,
+      "errors_without_function": 1,
+      "through": "partial",
+      "adapter_only_results": 0,
+      "flag": true
+    },
+    {
+      "name": "ordinalize",
+      "function": "src/lib.rs: ordinalize",
+      "calls": 1541,
+      "matched_before": 1541,
+      "results_without_function": 9,
+      "errors_without_function": 8,
+      "through": "partial",
+      "adapter_only_results": 0,
+      "flag": true
+    },
+    {
+      "name": "parameterize",
+      "function": "src/lib.rs: parameterize",
+      "calls": 2000,
+      "matched_before": 2000,
+      "results_without_function": 0,
+      "errors_without_function": 0,
+      "through": "function",
+      "adapter_only_results": 0,
+      "flag": false
+    },
+    {
+      "name": "pluralize",
+      "function": "src/lib.rs: pluralize",
+      "calls": 2000,
+      "matched_before": 2000,
+      "results_without_function": 1994,
+      "errors_without_function": 6,
+      "through": "bypass",
+      "adapter_only_results": 0,
+      "flag": false
+    },
+    {
+      "name": "singularize",
+      "function": "src/lib.rs: singularize",
+      "calls": 2000,
+      "matched_before": 2000,
+      "results_without_function": 1966,
+      "errors_without_function": 34,
+      "through": "bypass",
+      "adapter_only_results": 0,
+      "flag": false
+    },
+    {
+      "name": "tableize",
+      "function": "src/lib.rs: tableize",
+      "calls": 1486,
+      "matched_before": 1486,
+      "results_without_function": 1480,
+      "errors_without_function": 6,
+      "through": "bypass",
+      "adapter_only_results": 0,
+      "flag": false
+    },
+    {
+      "name": "titleize",
+      "function": "src/lib.rs: titleize",
+      "calls": 2000,
+      "matched_before": 2000,
+      "results_without_function": 0,
+      "errors_without_function": 0,
+      "through": "function",
+      "adapter_only_results": 0,
+      "flag": false
+    },
+    {
+      "name": "transliterate",
+      "function": "src/lib.rs: transliterate",
+      "calls": 2000,
+      "matched_before": 2000,
+      "results_without_function": 0,
+      "errors_without_function": 0,
+      "through": "function",
+      "adapter_only_results": 0,
+      "flag": false
+    },
+    {
+      "name": "underscore",
+      "function": "src/lib.rs: underscore",
+      "calls": 2000,
+      "matched_before": 2000,
+      "results_without_function": 0,
+      "errors_without_function": 0,
+      "through": "function",
+      "adapter_only_results": 0,
+      "flag": false
+    }
+  ]
+}

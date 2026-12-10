@@ -1,0 +1,57 @@
+{
+  "spec": "inflection.py",
+  "seed": 228348783647272,
+  "reference": {
+    "python": "3.14.7",
+    "implementation": "cpython",
+    "unicode": "16.0.0",
+    "int_max_str_digits": 4300,
+    "recursion_limit": 1000
+  },
+  "exact": false,
+  "sweep": "default",
+  "calls": 3461183,
+  "matched": 3461183,
+  "agreement": 1.0,
+  "wilson95": [
+    0.9999988901324903,
+    1.0
+  ],
+  "unsupported": 0,
+  "calls_by_fn": {
+    "inflection:dasherize": 266392,
+    "inflection:humanize": 266392,
+    "inflection:pluralize": 266392,
+    "inflection:singularize": 266392,
+    "inflection:tableize": 266392,
+    "inflection:titleize": 266392,
+    "inflection:transliterate": 266392,
+    "inflection:underscore": 266392,
+    "inflection:camelize": 266401,
+    "inflection:parameterize": 530784,
+    "inflection:ordinal": 266431,
+    "inflection:ordinalize": 266431
+  },
+  "sources": {
+    "probe:bool-as-int": 6,
+    "probe:control": 132,
+    "probe:empty-negative": 88,
+    "probe:float-edge": 52,
+    "probe:int-big": 52,
+    "probe:int-digit-limit": 26,
+    "probe:long": 33,
+    "probe:non-bmp": 143,
+    "probe:numstr-edge": 84,
+    "probe:unicode-case": 198,
+    "probe:unicode-digits": 998,
+    "probe:whitespace": 792,
+    "probe:wrong-type": 83,
+    "random": 24000,
+    "sweep": 3434496
+  },
+  "skipped": {},
+  "groups": [],
+  "verdict": "pass",
+  "reasons": [],
+  "seconds": 68.0
+}

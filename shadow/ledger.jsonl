@@ -1,0 +1,7 @@
+{"date": "2026-12-10", "event": "release", "port": "inflection", "version": "0.2.0", "gated": false, "note": "released before the gate existed; recorded after the fact from tags and registries"}
+{"date": "2026-12-10", "event": "release", "port": "inflection", "version": "0.2.1", "gated": false, "note": "released before the gate existed; recorded after the fact from tags and registries"}
+{"date": "2026-12-10", "event": "defect", "port": "inflection", "version": "0.2.1", "what": "ordinal('1'*4301) answers 'th'; Python raises ValueError (audit 2026-12-10)"}
+{"date": "2026-12-10", "event": "defect", "port": "inflection", "version": "0.2.1", "what": "Unicode 17 case and NFKD tables against a Unicode 16 reference: underscore('꟎') (audit 2026-12-10)"}
+{"date": "2026-12-10", "event": "gate", "port": "inflection", "version": "0.2.2", "allowed": false, "stages": {"manifest": "pass", "fresh differential": "pass", "blind review": "fail", "API coverage": "pass", "README check": "fail"}}
+{"date": "2026-12-10", "event": "gate", "port": "inflection", "version": "0.2.2", "allowed": false, "stages": {"manifest": "pass", "fresh differential": "pass", "blind review": "fail", "API coverage": "pass", "README check": "fail"}}
+{"date": "2026-12-10", "event": "gate", "port": "inflection", "version": "0.2.2", "allowed": true, "stages": {"manifest": "pass", "fresh differential": "pass", "blind review": "pass", "API coverage": "pass", "README check": "pass"}}

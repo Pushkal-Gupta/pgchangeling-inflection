@@ -5,7 +5,7 @@
 A Rust port (crate `pgchangeling-inflection`) of the Python package
 [inflection](https://pypi.org/project/inflection/) 0.5.1: `camelize`, `dasherize`,
 `humanize`, `ordinal`, `ordinalize`, `parameterize`, `pluralize`, `singularize`,
-`tableize`, `titleize`, `transliterate` and `underscore`. It is proved by replaying 57,116
+`tableize`, `titleize`, `transliterate` and `underscore`. It is proved by replaying 57,915
 calls recorded from the Python original. It is a worked example of
 [PGchangeling](https://changeling.pgremlin.com), the replay check in PGoblin
 ([pgremlin.com](https://pgremlin.com)): record what the old code really did, replay it on
@@ -82,6 +82,20 @@ treats differently.
 The original's `UNCOUNTABLES` is a mutable module global. Here the built-in set is fixed,
 and `pluralize_with`, `singularize_with` and `tableize_with` take an `Uncountables` set in
 its place, so a caller can reproduce a changed global. The rule lists are still fixed.
+
+`ordinal` and `ordinalize` in the crate take an `i64`, and Python's take any number or
+numeric string, so for these two the adapter does part of the work. An int that fits in
+an `i64` goes through the crate's `ordinal` and `ordinalize`. For anything else (a string,
+a float, a bool, or an int outside `i64`) the adapter reads the number itself as Python's
+`int()` would, raising the same errors (the 4,300-digit limit included), passes only its
+remainder mod 100 to the crate's `ordinal_suffix_mod100`, and for `ordinalize` writes the
+number's text itself. So on those arguments the tapes check the adapter's reading of the number,
+not the crate's `ordinal` and `ordinalize`. `pgchangeling api` (run on Python 3.14.7; the
+report is `shadow/api.json`) found this by knocking each function out: 2 of 2,000 `ordinal`
+calls and 9 of 1,541 `ordinalize` calls still matched without the crate's function. Its
+line for the whole API:
+
+API coverage: 12 of 12 public callables of the original ported, 12 called by name on a tape
 
 ## Proof
 
@@ -215,6 +229,7 @@ All tapes were recorded from inflection 0.5.1 on Python 3.14.7. Replayed with
 | `shadow/edge-tape.jsonl` | 8,903 | `shadow/gen_edge_tape.py`: hand-picked calls aimed at what the mutation runs below showed untested (truthiness of arguments, ordinals of floats and of ints and strings of every size and shape, `parameterize` separators with every escape and group reference, quotes, word boundaries and cased characters that are not word characters in `titleize`, the dotted and dotless I before every ending the rules look at, and `UNCOUNTABLES` holding patterns, in Python's pattern syntax too), each with `UNCOUNTABLES` as state | 8,903 of 8,903 |
 | `shadow/audit-tape.jsonl` | 33,963 | `shadow/gen_audit_tape.py`: the defects of the December 2026 audit and the inputs around them: `ordinal` and `ordinalize` of strings past the 4,300-digit limit of `int()` (signs, whitespace, `_` separators, leading zeros, other scripts' digits); every character Python 3.14.7 lowercases, uppercases or titlecases, or that is cased, through `underscore`, `titleize` and `camelize`; every character whose NFKD leaves ASCII through `transliterate` and `parameterize`; every cased or case-ignorable character before and after a capital sigma; every space and decimal digit through `humanize` and `ordinal` | 33,963 of 33,963 |
 | `shadow/kill-tape.jsonl` | 9,514 | `shadow/gen_kill_tape.py`: calls aimed at the mutants of the December 2026 mutation run that no other tape caught (`ordinal` of the character just past each block of decimal digits; `parameterize` with separators whose heads repeat inside themselves, that keep the matched text with `\g<0>`, that stand before a final newline or end in a character of more than one byte, 9,000 of them from a seeded random choice; `UNCOUNTABLES` words with a class whose first member is `]`), each with `UNCOUNTABLES` as state | 9,514 of 9,514 |
+| `shadow/review-tape.jsonl` | 799 | `shadow/gen_review_tape.py`: calls aimed at four mutants of the 0.2.2 mutation run that every other tape let through (`ordinal` and `ordinalize` of ints of 4,299 and 4,300 digits; `camelize(..., False)` of a first character of one to four bytes; `UNCOUNTABLES` words with a class holding an escape such as `\n`, `\x41` or `\q`, or holding `\d`, `\s` or `\w`, tried on words with `i`, `I` and the dotted and dotless I), each with `UNCOUNTABLES` as state | 799 of 799 |
 | `shadow/superseded/suite-tape.jsonl` | 736 | the same suite calls without the recorded state | 734 of 736 |
 
 The two calls of the plain suite tape that differ are expected: they come from a test that
@@ -258,8 +273,9 @@ tape was not kept: re-recorded, it holds the same 736 lines, 8 of them in anothe
 | edge | 80 of 81 | 21 of 22 |
 | kill | 59 of 81 | 12 of 22 |
 | audit | 65 of 81 | 6 of 22 |
+| review | 53 of 81 | 13 of 22 |
 | suite | 80 of 81 | 21 of 22 |
-| all six | 80 of 81 | 21 of 22 |
+| all seven | 80 of 81 | 21 of 22 |
 
 The one line no tape runs is the last `return word` of `pluralize`, after the loop over
 the rules: the last rule matches every word, so the loop always returns first. coverage.py
@@ -338,12 +354,41 @@ mutants than the runs above:
 Reviewed score, (killed + timeouts judged detected) / (mutants - unviable - equivalent by
 build output - survivors judged equivalent): 437 / 437.
 
-These mutation figures are for the 0.2.1 source. The mutation run was not repeated on
-0.2.2; its changes (the Unicode tables, the final sigma rule, the digit limit and the
-scoped flags) are checked by the audit tape and the unit tests. The audit itself sampled
-10 of the survivors judged equivalent, rebuilt each and replayed its own tapes: all 10
-held. A reviewed score says that each survivor was given a reason. It did not find the
-three defects above, which no tape held.
+The figures above are for the 0.2.1 source. The 0.2.2 source (new Unicode tables, the
+final sigma rule, the digit limit and the scoped flags) was mutated again on 10 December
+with every tape (`-j 8` and `-j 10`, a 10 s call timeout, `--artifact`; `src/tables.rs`,
+generated, left out). The 39 survivors at moved line numbers were stale, so all were
+reviewed again:
+
+| | Mutants | Killed | Survived | Unviable | Timed out | Equivalent (same build) | Score |
+|---|---|---|---|---|---|---|---|
+| 0.2.2, the five tapes | 549 | 441 | 47 | 14 | 24 | 23 | 90.4% |
+| 0.2.2, review tape added | 549 | 445 | 43 | 14 | 24 | 23 | 91.2% |
+
+- **Blind review.** `pgchangeling review` rebuilt each of the 47 survivors without reading
+  a reason, sent it 300 generated calls and recorded calls in spellings the replay never
+  sends, and ran the unit tests: 45 equivalent, 2 killed by the adapter's tests. Three of
+  the 45 were not equivalent all the same, found by reading the code: `camelize(s, False)`
+  with a buffer of 3 bytes panics on a first character of 4 (`src/lib.rs:886`), a class
+  escape check with its `!` removed refuses `[\n]` in an `UNCOUNTABLES` word
+  (`src/lib.rs:176`), and `==` turned to `!=` at `src/lib.rs:162` makes a
+  case-insensitive `[\d]` match `i`. The review's probes vary one argument of a recorded
+  call, and none of them reached these.
+- **The review tape** (`shadow/review-tape.jsonl`, 799 calls) records those calls from the
+  original, and ordinalize of ints of 4,299 and 4,300 digits for one of the two the tests
+  killed. The unchanged port matched all 799, and the run with it kills the 4 mutants.
+- **The 43 left** were reviewed blind again: 42 equivalent and 1 killed by the adapter's
+  unit test `the_int_digit_limit` (`src/bin/pgchangeling-adapter.rs:216`, which only an int
+  of more than 4,300 digits tells apart, and the recorder cannot write such an int as JSON).
+  Every reason in `shadow/verification.json` agrees with the review (`shadow/review.json`).
+- **The 24 timeouts** each stopped answering for 10 s on a recorded call; they are counted
+  as detected, but were not checked one by one on 0.2.2.
+
+Reviewed score, (killed + timeouts counted as detected) / (mutants - unviable - equivalent
+by build output - survivors judged equivalent): 469 / 470. A reviewed score says that each
+survivor was given a reason that a review could not refute. It did not find the three
+defects of 0.2.1 above, which no tape held, and the review itself missed three mutants a
+hand-written call kills.
 
 ### Faults put in on purpose
 
@@ -416,9 +461,10 @@ Verdict: pass (2026-12-04).
 - Other Python versions. Every Unicode table is Python 3.14.7's (Unicode 16.0); the
   random tape recorded on Python 3.12.3 differs from the one here.
 - Other platforms: the tapes were recorded and replayed on one arm64 machine under macOS.
-- A clean replay is evidence, not a guarantee: in the December 2026 mutation run 43
-  mutants still pass every tape, each judged equivalent in `shadow/verification.json`;
-  the judgement is a person's reading, checked by experiment where one was possible.
+- A clean replay is evidence, not a guarantee: in the 0.2.2 mutation run 43 mutants
+  still pass every tape, 42 judged equivalent and 1 killed only by a unit test, each with
+  its reason in `shadow/verification.json`; the judgement is a person's reading, checked
+  by a blind review.
 
 ### Recording a tape
 
