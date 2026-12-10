@@ -381,6 +381,15 @@ reviewed again:
   unit test `the_int_digit_limit` (`src/bin/pgchangeling-adapter.rs:216`, which only an int
   of more than 4,300 digits tells apart, and the recorder cannot write such an int as JSON).
   Every reason in `shadow/verification.json` agrees with the review (`shadow/review.json`).
+- **A wider review.** The review's probes now also put probe-library values (a character
+  of each UTF-8 length at each place in a text, regular expression syntax and classes) into
+  the call's state and into two places at once, and call every function the fresh-input
+  spec lists. Run again on the 43 with 5,000 generated calls (seed 0) and the unit tests,
+  it gave the same answer: 42 equivalent, 1 killed by the adapter's test, every reason
+  agreeing (`shadow/review.json`). `qa/spec.toml` now lists the same 43 survivors with
+  the manifest's reasons; it had held 53 from an older run, 49 of them no longer in the
+  source, three that run found equivalent by build output, and one whose place now names
+  a mutant the tapes kill.
 - **The 24 timeouts** each stopped answering for 10 s on a recorded call; they are counted
   as detected, but were not checked one by one on 0.2.2.
 

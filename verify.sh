@@ -22,7 +22,9 @@ cargo test --release --features adapter
 cargo build --release --features adapter --bin pgchangeling-adapter
 # shadow/superseded/suite-tape.jsonl holds the suite calls without the global they read;
 # two of its calls differ by design (README, "Tapes"), so its replay is printed, not gated.
+# shadow/ledger.jsonl is the release gate's ledger, not a tape.
 for tape in shadow/*.jsonl shadow/superseded/*.jsonl; do
+    [ "$tape" = shadow/ledger.jsonl ] && continue
     $pgchangeling replay "$tape" -- ./target/release/pgchangeling-adapter | head -1 |
         sed "s#^#$tape: #"
 done
@@ -74,6 +76,7 @@ export PYTHONDONTWRITEBYTECODE=1
 sed 's/,"state":null}$/}/' "$work/tapes/suite-tape.jsonl" > "$work/tapes/suite-tape.cmp"
 mv "$work/tapes/suite-tape.cmp" "$work/tapes/suite-tape.jsonl"
 for tape in shadow/*.jsonl shadow/superseded/*.jsonl; do
+    [ "$tape" = shadow/ledger.jsonl ] && continue
     name=$(basename "$tape")
     if cmp -s "$work/tapes/$name" "$tape"; then
         echo "$name: re-recorded tape is identical"

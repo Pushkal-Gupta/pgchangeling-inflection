@@ -5,3 +5,4 @@
 {"date": "2026-12-10", "event": "gate", "port": "inflection", "version": "0.2.2", "allowed": false, "stages": {"manifest": "pass", "fresh differential": "pass", "blind review": "fail", "API coverage": "pass", "README check": "fail"}}
 {"date": "2026-12-10", "event": "gate", "port": "inflection", "version": "0.2.2", "allowed": false, "stages": {"manifest": "pass", "fresh differential": "pass", "blind review": "fail", "API coverage": "pass", "README check": "fail"}}
 {"date": "2026-12-10", "event": "gate", "port": "inflection", "version": "0.2.2", "allowed": true, "stages": {"manifest": "pass", "fresh differential": "pass", "blind review": "pass", "API coverage": "pass", "README check": "pass"}}
+{"date": "2026-12-10", "event": "gate", "port": "inflection", "version": "0.2.2", "allowed": true, "stages": {"manifest": "pass", "fresh differential": "pass", "blind review": "pass", "API coverage": "pass", "README check": "pass"}}

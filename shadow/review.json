@@ -13,14 +13,14 @@
     "probes": {
       "seed": 0,
       "sent": {
-        "generated": 300,
+        "generated": 5000,
         "compact": 300,
         "utf-8": 198,
         "compact utf-8": 300,
         "keys reversed": 300
       },
       "answered": {
-        "generated": 300,
+        "generated": 5000,
         "compact": 300,
         "utf-8": 198,
         "compact utf-8": 300,
@@ -92,7 +92,7 @@
       "change": "removed '!'",
       "col": 57,
       "verdict": "killed by tests",
-      "evidence": "cargo test --release --quiet --features adapter --lib --bins fails: tests::the_int_digit_limit | test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s | error: test failed, to rerun pass `--bin...",
+      "evidence": "cargo test --release --quiet --features adapter --lib --bins fails: tests::the_int_digit_limit | test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s | error: test failed, to rerun pass `--bin...",
       "claim": "in tests",
       "why": "killed by the adapter's unit test the_int_digit_limit (cargo test --bins), and out of a replay's reach: only an int of more than 4,300 digits tells it apart, and the recorder cannot write such an int as JSON (Python's own int-to-str limit), so no tape can hold that call",
       "stands": "agrees"

@@ -1063,343 +1063,265 @@ cases = [{ fn = "inflection:parameterize", args = ["Donald E. Knuth", "aaaaaaaaa
          { fn = "inflection:parameterize", args = ["aababcc", "aabc"] }]
 
 # --- mutation survivors (pgchangeling mutate over src/lib.rs and the adapter) -----------
-# Each was looked at; the same mutants survived the run recorded in shadow/verification.json
-# (at other line numbers), with the same reasons.
-
-[[survivor]]
-where = "src/bin/pgchangeling-adapter.rs:57"
-change = "'>' -> '>='"
-class = "unreachable"
-why = "Only an infinite float reaches it, and a JSON tape cannot carry one."
+# The 43 survivors of the mutation run on the 0.2.2 source recorded in
+# shadow/verification.json, with the reasons written there. A table names a mutant by its
+# line and change only; where one line holds two mutants with the same change, the
+# manifest's column tells them apart.
 
 [[survivor]]
 where = "src/bin/pgchangeling-adapter.rs:82"
 change = "'<' -> '<='"
 class = "equivalent"
-why = "The exponent form is used only for exponents below -4 or above 15, so the exponent is never 0 here."
+why = "The exponent form is used only when decpt <= -4 or decpt > 16, so the exponent e = decpt - 1 is never 0."
 
 [[survivor]]
 where = "src/bin/pgchangeling-adapter.rs:82"
 change = "'0' -> '1'"
 class = "equivalent"
-why = "The exponent form is used only for exponents below -4 or above 15, so the exponent is never 0 or 1 here."
+why = "The exponent form is used only when decpt <= -4 or decpt > 16, so the exponent e = decpt - 1 is never 0."
 
 [[survivor]]
 where = "src/bin/pgchangeling-adapter.rs:98"
 change = "'<' -> '<='"
 class = "equivalent"
-why = "9e18 is below 2**64, so the direct path and the bit-by-bit path give the same remainder for it."
+why = "T = 9e18 exactly is a whole number below 2**64, so the u64 path and the exact mantissa path give the same remainder (0)."
 
 [[survivor]]
-where = "src/bin/pgchangeling-adapter.rs:104"
+where = "src/bin/pgchangeling-adapter.rs:148"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "This fold reads only ints that do not fit in an i64 (smaller ones go through the crate's ordinal), so they have at least 19 digits, and starting the fold at 1 adds 10**len to the remainder, which is 0 mod 100 for any len of 2 or more."
+
+[[survivor]]
+where = "src/bin/pgchangeling-adapter.rs:216"
+change = "removed '!'"
+class = "unreachable"
+why = "Killed by the adapter's unit test the_int_digit_limit (cargo test --bins), and out of a replay's reach: only an int of more than 4,300 digits tells it apart, and the recorder cannot write such an int as JSON (Python's own int-to-str limit), so no tape can hold that call."
+
+[[survivor]]
+where = "src/bin/pgchangeling-adapter.rs:246"
+change = "'true' -> 'false'"
+class = "equivalent"
+why = "Equivalent for the replay: this is the adapter's answer to a request that is not a call of a ported function; `unsupported: false` makes the replay report a protocol error instead of `unsupported`, and neither is a match, so no recorded call can match on one and fail on the other."
+
+[[survivor]]
+where = "src/bin/pgchangeling-adapter.rs:250"
+change = "'true' -> 'false'"
+class = "equivalent"
+why = "Equivalent for the replay: this is the adapter's answer to a request that is not a call of a ported function; `unsupported: false` makes the replay report a protocol error instead of `unsupported`, and neither is a match, so no recorded call can match on one and fail on the other."
+
+[[survivor]]
+where = "src/bin/pgchangeling-adapter.rs:265"
+change = "'true' -> 'false'"
+class = "equivalent"
+why = "Equivalent for the replay: this is the adapter's answer to a request that is not a call of a ported function; `unsupported: false` makes the replay report a protocol error instead of `unsupported`, and neither is a match, so no recorded call can match on one and fail on the other."
+
+[[survivor]]
+where = "src/lib.rs:285"
 change = "'1' -> '2'"
 class = "equivalent"
-why = "The wider mask only keeps bit 52, which the following | (1 << 52) sets anyway."
+why = "`dollars` is only ever compared with 0, so counting by two changes nothing."
 
 [[survivor]]
-where = "src/bin/pgchangeling-adapter.rs:104"
-change = "'52' -> '53'"
+where = "src/lib.rs:335"
+change = "'0' -> '1'"
 class = "equivalent"
-why = "The wider mask only keeps bit 52, which the following | (1 << 52) sets anyway."
+why = "Encode_utf8 writes every byte it uses into the buffer and returns that slice, so a pre-filled or one-byte-longer buffer changes nothing."
 
 [[survivor]]
-where = "src/bin/pgchangeling-adapter.rs:220"
-change = "'true' -> 'false'"
-class = "unreachable"
-why = "It answers a request that is not JSON; every recorded call is JSON."
-
-[[survivor]]
-where = "src/bin/pgchangeling-adapter.rs:224"
-change = "'true' -> 'false'"
-class = "unreachable"
-why = "It answers a function name outside inflection:, which no recorded call has."
-
-[[survivor]]
-where = "src/bin/pgchangeling-adapter.rs:239"
-change = "'true' -> 'false'"
-class = "unreachable"
-why = "It answers an unknown function of inflection:, which no recorded call names."
-
-[[survivor]]
-where = "src/lib.rs:132"
-change = "'true' -> 'false'"
+where = "src/lib.rs:335"
+change = "'4' -> '5'"
 class = "equivalent"
-why = "Python's \\w class already holds U+0130 and U+0131, so the flag changes nothing there."
+why = "Encode_utf8 writes every byte it uses into the buffer and returns that slice, so a pre-filled or one-byte-longer buffer changes nothing."
 
 [[survivor]]
-where = "src/lib.rs:460"
+where = "src/lib.rs:351"
+change = "'2' -> '1'"
+class = "equivalent"
+why = "Starting one place earlier reads the `0` of `\\0` itself as the first octal digit, which adds 0 to the code, and the loop still stops at k + 4, so the code and the end index are the same."
+
+[[survivor]]
+where = "src/lib.rs:402"
+change = "'3' -> '2'"
+class = "equivalent"
+why = "The comment scan then starts on the `#` of `(?#`, which takes the same one-character step as any other character."
+
+[[survivor]]
+where = "src/lib.rs:411"
+change = "'3' -> '4'"
+class = "equivalent"
+why = "This only decides whether a `(?<=` or `(?<!` group is refused here or passed on; passed on, the regex crate refuses it (no look-around), so both give PatternError (the listed divergence for look-around in UNCOUNTABLES)."
+
+[[survivor]]
+where = "src/lib.rs:411"
+change = "'3' -> '2'"
+class = "equivalent"
+why = "This only decides whether a `(?<=` or `(?<!` group is refused here or passed on; passed on, the regex crate refuses it (no look-around), so both give PatternError (the listed divergence for look-around in UNCOUNTABLES)."
+
+[[survivor]]
+where = "src/lib.rs:413"
+change = "'2' -> '3'"
+class = "equivalent"
+why = "The character at k + 2 is already known to be one of the flag letters (the match arm), so starting the flag scan one later ends at the same place."
+
+[[survivor]]
+where = "src/lib.rs:503"
 change = "'8' -> '9'"
 class = "equivalent"
 why = "Only the starting capacity of the output string changes."
 
 [[survivor]]
-where = "src/lib.rs:460"
+where = "src/lib.rs:503"
 change = "'8' -> '7'"
 class = "equivalent"
 why = "Only the starting capacity of the output string changes."
 
 [[survivor]]
-where = "src/lib.rs:462"
+where = "src/lib.rs:505"
 change = "'false' -> 'true'"
 class = "equivalent"
-why = "When the loop found no match, the search at the end of the string finds none either."
+why = "The flag is read after the loop only when the loop found no match; then the search at the end of the string finds none either, so the extra replacement is never added."
 
 [[survivor]]
-where = "src/lib.rs:510"
+where = "src/lib.rs:763"
 change = "'0' -> '1'"
 class = "equivalent"
-why = "encode_utf8 writes every byte it uses, so a pre-filled buffer changes nothing."
+why = "Inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently."
 
 [[survivor]]
-where = "src/lib.rs:510"
+where = "src/lib.rs:764"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "Inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently."
+
+[[survivor]]
+where = "src/lib.rs:765"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "Inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently."
+
+[[survivor]]
+where = "src/lib.rs:767"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "Inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently."
+
+[[survivor]]
+where = "src/lib.rs:769"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "Inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently."
+
+[[survivor]]
+where = "src/lib.rs:771"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "Inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently."
+
+[[survivor]]
+where = "src/lib.rs:773"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "Inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently."
+
+[[survivor]]
+where = "src/lib.rs:775"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "Inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently."
+
+[[survivor]]
+where = "src/lib.rs:777"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "Inserting this irregular-word rule at index 1 instead of 0 only swaps pairs of rules no word matches both of (checked on the original by applying the same change to inflection's _irregular and listing every pair whose order flips: man$/people$, human$/men$, moves$/(database)s$, C[oO][wW]$/c[oO][wW]$ and the like, each pair with different literal endings); no word in any tape answers differently."
+
+[[survivor]]
+where = "src/lib.rs:886"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "Encode_utf8 writes every byte it uses into the buffer and returns that slice, so a pre-filled or one-byte-longer buffer changes nothing."
+
+[[survivor]]
+where = "src/lib.rs:886"
 change = "'4' -> '5'"
 class = "equivalent"
-why = "encode_utf8 writes every byte it uses, so a larger buffer changes nothing."
+why = "Encode_utf8 writes every byte it uses into the buffer and returns that slice, so a pre-filled or one-byte-longer buffer changes nothing."
 
 [[survivor]]
-where = "src/lib.rs:532"
-change = "'!=' -> '=='"
-class = "equivalent"
-why = "titleize lowercases the text first, so the only character whose lowering depends on its context is the capital sigma, which never reaches this point."
-
-[[survivor]]
-where = "src/lib.rs:698"
-change = "'0' -> '1'"
-class = "equivalent"
-why = "Inserting an irregular word's rule one place later puts it behind only the rule added just before it, and no word matches both."
-
-[[survivor]]
-where = "src/lib.rs:699"
-change = "'0' -> '1'"
-class = "equivalent"
-why = "Inserting an irregular word's rule one place later puts it behind only the rule added just before it, and no word matches both."
-
-[[survivor]]
-where = "src/lib.rs:700"
-change = "'0' -> '1'"
-class = "equivalent"
-why = "Inserting an irregular word's rule one place later puts it behind only the rule added just before it, and no word matches both."
-
-[[survivor]]
-where = "src/lib.rs:702"
-change = "'0' -> '1'"
-class = "equivalent"
-why = "Inserting an irregular word's rule one place later puts it behind only the rule added just before it, and no word matches both."
-
-[[survivor]]
-where = "src/lib.rs:704"
-change = "'0' -> '1'"
-class = "equivalent"
-why = "Inserting an irregular word's rule one place later puts it behind only the rule added just before it, and no word matches both."
-
-[[survivor]]
-where = "src/lib.rs:706"
-change = "'0' -> '1'"
-class = "equivalent"
-why = "Inserting an irregular word's rule one place later puts it behind only the rule added just before it, and no word matches both."
-
-[[survivor]]
-where = "src/lib.rs:708"
-change = "'0' -> '1'"
-class = "equivalent"
-why = "Inserting an irregular word's rule one place later puts it behind only the rule added just before it, and no word matches both."
-
-[[survivor]]
-where = "src/lib.rs:710"
-change = "'0' -> '1'"
-class = "equivalent"
-why = "Inserting an irregular word's rule one place later puts it behind only the rule added just before it, and no word matches both."
-
-[[survivor]]
-where = "src/lib.rs:712"
-change = "'0' -> '1'"
-class = "equivalent"
-why = "Inserting an irregular word's rule one place later puts it behind only the rule added just before it, and no word matches both."
-
-[[survivor]]
-where = "src/lib.rs:841"
+where = "src/lib.rs:906"
 change = "'1' -> '0'"
 class = "equivalent"
-why = "The pattern is one group around the whole match, so group 1 and group 0 are the same text."
+why = "The pattern ([a-z\\d]*) is one group around the whole match, so group 0 and group 1 are the same text."
 
 [[survivor]]
-where = "src/lib.rs:848"
+where = "src/lib.rs:913"
 change = "'11' -> '10'"
 class = "equivalent"
 why = "10 ends in th through the general rule as well."
 
 [[survivor]]
-where = "src/lib.rs:848"
+where = "src/lib.rs:913"
 change = "'13' -> '14'"
 class = "equivalent"
 why = "14 ends in th through the general rule as well."
 
 [[survivor]]
-where = "src/lib.rs:875"
-change = "'100' -> '101'"
-class = "unreachable"
-why = "lib::ordinal takes an i64 and the adapter never calls it (it computes the remainder itself for Python ints of any size); cargo test checks ordinal directly."
-
-[[survivor]]
-where = "src/lib.rs:875"
-change = "'100' -> '99'"
-class = "unreachable"
-why = "lib::ordinal takes an i64 and the adapter never calls it (it computes the remainder itself for Python ints of any size); cargo test checks ordinal directly."
-
-[[survivor]]
-where = "src/lib.rs:940"
-change = "'8' -> '9'"
-class = "equivalent"
-why = "to_digit runs only on characters already checked to be 0 to 7."
-
-[[survivor]]
-where = "src/lib.rs:952"
-change = "'8' -> '9'"
-class = "equivalent"
-why = "to_digit runs only on characters already checked to be 0 to 7."
-
-[[survivor]]
-where = "src/lib.rs:953"
-change = "'8' -> '9'"
-class = "equivalent"
-why = "to_digit runs only on characters already checked to be 0 to 7."
-
-[[survivor]]
-where = "src/lib.rs:954"
-change = "'8' -> '9'"
-class = "equivalent"
-why = "to_digit runs only on characters already checked to be 0 to 7."
-
-[[survivor]]
-where = "src/lib.rs:1221"
-change = "'>' -> '>='"
-class = "equivalent"
-why = "In the release build p - 1 wraps for p = 0, and word_at of that index is false, as p > 0 && ... was."
-
-# Survivors in the separator matching that replaced the two generated patterns.
-
-[[survivor]]
-where = "src/lib.rs:1035"
+where = "src/lib.rs:1101"
 change = "'1' -> '2'"
 class = "equivalent"
-why = "The run table only gains a slot past the end that is never read."
+why = "One more slot at the end of `run`, which is 0 and is never read (indexes go up to bytes.len())."
 
 [[survivor]]
-where = "src/lib.rs:1049"
-change = "'2' -> '1'"
-class = "equivalent"
-why = "A run of one means the match is the separator's own text, replaced by the separator's expansion, which equals that text unless the separator holds a backslash escape; the text being searched never holds such an escape's text. A search of 4,000 random strings and separators built from escapes, group references and non-ASCII letters, replayed on this mutant, found no answer that changes."
-
-[[survivor]]
-where = "src/lib.rs:1050"
+where = "src/lib.rs:1116"
 change = "'*' -> '/'"
 class = "equivalent"
-why = "It differs only for a non-ASCII last character repeated two or more times after the separator's head, which never occurs: the searched text is ASCII outside the separator's expansions, which are never adjacent. The same 4,000 random cases found no answer that changes."
+why = "N * step and n / step differ only when the separator's last character is more than one byte and at least two of it follow the separator's head. The text there holds only ASCII (transliterate) and separator expansions, each the separator's template expanded once, so a run of two such characters after the head would need the template of the head to produce the head and the character again; 6,000 seeded random calls with such separators (with \\g<0>, octal escapes and two-byte characters) found none."
 
 [[survivor]]
-where = "src/lib.rs:1116"
+where = "src/lib.rs:1182"
 change = "'0' -> '1'"
 class = "equivalent"
-why = "encode_utf8 writes every byte it uses, so a pre-filled buffer changes nothing."
+why = "Encode_utf8 writes every byte it uses into the buffer and returns that slice, so a pre-filled or one-byte-longer buffer changes nothing."
 
 [[survivor]]
-where = "src/lib.rs:1116"
+where = "src/lib.rs:1182"
 change = "'4' -> '5'"
 class = "equivalent"
-why = "encode_utf8 writes every byte it uses, so a larger buffer changes nothing."
+why = "Encode_utf8 writes every byte it uses into the buffer and returns that slice, so a pre-filled or one-byte-longer buffer changes nothing."
 
 [[survivor]]
-where = "src/lib.rs:1122"
+where = "src/lib.rs:1188"
 change = "'0' -> '1'"
 class = "equivalent"
-why = "encode_utf8 writes every byte it uses, so a pre-filled buffer changes nothing."
+why = "Encode_utf8 writes every byte it uses into the buffer and returns that slice, so a pre-filled or one-byte-longer buffer changes nothing."
 
 [[survivor]]
-where = "src/lib.rs:1122"
+where = "src/lib.rs:1188"
 change = "'4' -> '5'"
 class = "equivalent"
-why = "encode_utf8 writes every byte it uses, so a larger buffer changes nothing."
+why = "Encode_utf8 writes every byte it uses into the buffer and returns that slice, so a pre-filled or one-byte-longer buffer changes nothing."
 
 [[survivor]]
-where = "src/lib.rs:1122"
-change = "'4' -> '3'"
-class = "unreachable"
-why = "Only a character four bytes long overflows a three-byte buffer, and the characters compared here that differ from the separator's come from the ASCII transliterated text or from the separator's expansion, whose four-byte characters are the separator's own and so never differ."
-
-[[survivor]]
-where = "src/lib.rs:1135"
-change = "'0' -> '1'"
-class = "unreachable"
-why = "Both end positions match only when the text ends in one more newline than the separator holds, and parameterize never makes that: a newline in the input is replaced first, so every newline comes from one expansion of the separator."
-
-[[survivor]]
-where = "src/lib.rs:1135"
-change = "'1' -> '0'"
-class = "unreachable"
-why = "The place just before a final newline never matches in parameterize: a newline in the input is replaced first, so a final newline is the separator's own last character, and the separator can end one character earlier as well only if it is all newlines, which its expansion never supplies one more of."
-
-[[survivor]]
-where = "src/lib.rs:1138"
+where = "src/lib.rs:1201"
 change = "'0' -> '1'"
 class = "equivalent"
-why = "With no cut yet every candidate is above 0 anyway (p > 0 is checked), so starting from 1 changes nothing."
+why = "Only the order in which the two end positions are tried changes. Both can match only if the separator equals itself shifted by one and ends in the final newline, so it is all newlines; then the text would need one more newline than the separator at its end, which the collapse of repeats has already cut to the separator. With one match the result is the same in either order."
 
 [[survivor]]
-where = "src/lib.rs:1139"
+where = "src/lib.rs:1204"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "The test that reads `free` also requires p > 0, so p >= 1 and p >= 0 agree when no cut was made at the start."
+
+[[survivor]]
+where = "src/lib.rs:1205"
 change = "'>' -> '>='"
 class = "equivalent"
-why = "p is 0 only when the text is exactly as long as the separator, and then the start check has already compared the same characters: if they matched, p is below the free point; if not, they fail again."
+why = "P = 0 is tried again only when the start was not cut (else free = m > 0), and eq_at(0) then gives the same false it gave at the start."
 
 [[survivor]]
-where = "src/lib.rs:120"
-change = "'true' -> 'false'"
+where = "src/lib.rs:1287"
+change = "'>' -> '>='"
 class = "equivalent"
-why = "A ']' right after '[' then closes an empty class, and the ']' and the rest are copied as they are, so regex reads the same characters, and it too reads a ']' first in a class as a member."
-
-[[survivor]]
-where = "src/lib.rs:255"
-change = "'1' -> '2'"
-class = "equivalent"
-why = "Only whether the count is 0 is read: the first '$' names its newline group, every later one does not."
-
-[[survivor]]
-where = "src/lib.rs:305"
-change = "'0' -> '1'"
-class = "equivalent"
-why = "The buffer's starting bytes are written over by encode_utf8 before they are read."
-
-[[survivor]]
-where = "src/lib.rs:305"
-change = "'4' -> '5'"
-class = "equivalent"
-why = "A larger buffer than the four bytes any character needs changes nothing."
-
-[[survivor]]
-where = "src/lib.rs:372"
-change = "'3' -> '2'"
-class = "equivalent"
-why = "chars[k + 2] is the '#', which is neither ')' nor '\\', so starting the scan on it only steps over it."
-
-[[survivor]]
-where = "src/lib.rs:381"
-change = "'3' -> '4'"
-class = "equivalent"
-why = "Every '(?<' group is refused either way: by this guard, or by regex, which has no lookbehind; a '=' or '!' after a one-letter name is no valid regex name either."
-
-[[survivor]]
-where = "src/lib.rs:381"
-change = "'3' -> '2'"
-class = "equivalent"
-why = "chars[k + 2] is '<', so the guard refuses every '(?<' group, and the ones it let through before (lookbehinds) are refused by regex, which has none."
-
-[[survivor]]
-where = "src/lib.rs:383"
-change = "'2' -> '3'"
-class = "equivalent"
-why = "chars[k + 2] is already known to be a flag letter or '-', so the loop would step over it anyway."
-
-[[survivor]]
-where = "src/lib.rs:321"
-change = "'2' -> '1'"
-class = "equivalent"
-why = "Starting one place earlier reads the '0' of the escape as the first octal digit: it adds nothing to the code, and the loop still stops at index k + 4, so code and end come out the same."
+why = "Equivalent in the release build the replay uses: p - 1 wraps for p = 0, and word_at of that index is false, as p > 0 && ... was (a debug build would panic)."

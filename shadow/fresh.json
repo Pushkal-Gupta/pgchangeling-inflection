@@ -1,34 +1,35 @@
 {
   "spec": "inflection.py",
-  "seed": 228348783647272,
+  "seed": 151355893791665,
   "reference": {
     "python": "3.14.7",
     "implementation": "cpython",
     "unicode": "16.0.0",
     "int_max_str_digits": 4300,
-    "recursion_limit": 1000
+    "recursion_limit": 1000,
+    "caller_frames": 0
   },
   "exact": false,
   "sweep": "default",
-  "calls": 3461183,
-  "matched": 3461183,
+  "calls": 3462041,
+  "matched": 3462041,
   "agreement": 1.0,
   "wilson95": [
-    0.9999988901324903,
+    0.9999988904075493,
     1.0
   ],
   "unsupported": 0,
   "calls_by_fn": {
-    "inflection:dasherize": 266392,
-    "inflection:humanize": 266392,
-    "inflection:pluralize": 266392,
-    "inflection:singularize": 266392,
-    "inflection:tableize": 266392,
-    "inflection:titleize": 266392,
-    "inflection:transliterate": 266392,
-    "inflection:underscore": 266392,
-    "inflection:camelize": 266401,
-    "inflection:parameterize": 530784,
+    "inflection:dasherize": 266470,
+    "inflection:humanize": 266470,
+    "inflection:pluralize": 266470,
+    "inflection:singularize": 266470,
+    "inflection:tableize": 266470,
+    "inflection:titleize": 266470,
+    "inflection:transliterate": 266470,
+    "inflection:underscore": 266470,
+    "inflection:camelize": 266479,
+    "inflection:parameterize": 530940,
     "inflection:ordinal": 266431,
     "inflection:ordinalize": 266431
   },
@@ -40,9 +41,11 @@
     "probe:int-big": 52,
     "probe:int-digit-limit": 26,
     "probe:long": 33,
+    "probe:multi-byte": 275,
     "probe:non-bmp": 143,
     "probe:numstr-edge": 84,
-    "probe:unicode-case": 198,
+    "probe:regex": 561,
+    "probe:unicode-case": 220,
     "probe:unicode-digits": 998,
     "probe:whitespace": 792,
     "probe:wrong-type": 83,
@@ -53,5 +56,5 @@
   "groups": [],
   "verdict": "pass",
   "reasons": [],
-  "seconds": 68.0
+  "seconds": 365.0
 }
